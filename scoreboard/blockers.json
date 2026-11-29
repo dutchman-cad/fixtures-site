@@ -1,7 +1,7 @@
 {
  "schema": "dutchman-scoreboard-blockers/1",
  "note": "Why cells of the Dutchman fixture scoreboard stop, per program: reason codes ranked by how many cells each blocks. Each cell counts once, under its first stop. Static, read-only, public.",
- "solidcraft": "0.51.1",
+ "solidcraft": "0.52.0",
  "programs_order": [
   "inventor",
   "fusion",
@@ -255,7 +255,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 51,
+     "cells": 52,
      "examples": [
       {
        "recipe": "P04d",
@@ -278,9 +278,9 @@
        "page": "#c-P14b-inventor"
       },
       {
-       "recipe": "X10e",
-       "cell": "cells/X10e/inventor.json",
-       "page": "#c-X10e-inventor"
+       "recipe": "X10c",
+       "cell": "cells/X10c/inventor.json",
+       "page": "#c-X10c-inventor"
       }
      ]
     },
@@ -346,36 +346,6 @@
     },
     {
      "rank": 4,
-     "code": "sc-step-import-empty",
-     "owner": "SolidCraft",
-     "title": "SolidCraft imported no body",
-     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
-     "cells": 4,
-     "examples": [
-      {
-       "recipe": "X10a",
-       "cell": "cells/X10a/inventor.json",
-       "page": "#c-X10a-inventor"
-      },
-      {
-       "recipe": "X10b",
-       "cell": "cells/X10b/inventor.json",
-       "page": "#c-X10b-inventor"
-      },
-      {
-       "recipe": "X10c",
-       "cell": "cells/X10c/inventor.json",
-       "page": "#c-X10c-inventor"
-      },
-      {
-       "recipe": "X10d",
-       "cell": "cells/X10d/inventor.json",
-       "page": "#c-X10d-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 5,
      "code": "body-reference-missing",
      "owner": "Dutchman mapping",
      "title": "Body or topology reference missing",
@@ -396,6 +366,31 @@
        "recipe": "E03a",
        "cell": "cells/E03a/inventor.json",
        "page": "#c-E03a-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "code": "sc-step-import-empty",
+     "owner": "SolidCraft",
+     "title": "SolidCraft imported no body",
+     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
+      },
+      {
+       "recipe": "X10d",
+       "cell": "cells/X10d/inventor.json",
+       "page": "#c-X10d-inventor"
       }
      ]
     },
@@ -739,26 +734,6 @@
     },
     {
      "rank": 9,
-     "code": "no-reference-shape",
-     "owner": "Dutchman mapping",
-     "title": "Original shape cannot be compared",
-     "explain": "The original geometry opens as empty shells, so the rebuilt shape cannot be checked against it.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "F13a",
-       "cell": "cells/F13a/fusion.json",
-       "page": "#c-F13a-fusion"
-      },
-      {
-       "recipe": "F13b",
-       "cell": "cells/F13b/fusion.json",
-       "page": "#c-F13b-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 10,
      "code": "no-solids",
      "owner": "cadmpeg decode",
      "title": "No solids or surfaces read",
@@ -778,7 +753,7 @@
      ]
     },
     {
-     "rank": 11,
+     "rank": 10,
      "code": "pattern-unsupported",
      "owner": "Dutchman mapping",
      "title": "Pattern not supported",
@@ -798,7 +773,7 @@
      ]
     },
     {
-     "rank": 12,
+     "rank": 11,
      "code": "sc-refused-fillet",
      "owner": "SolidCraft",
      "title": "SolidCraft: fillet does not fit",
@@ -818,7 +793,7 @@
      ]
     },
     {
-     "rank": 13,
+     "rank": 12,
      "code": "sc-refused-thread",
      "owner": "SolidCraft",
      "title": "SolidCraft: thread start unclear",
@@ -838,7 +813,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 13,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -858,7 +833,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 14,
      "code": "sheet-metal-unsupported",
      "owner": "Dutchman mapping",
      "title": "Sheet-metal profile not supported",
@@ -874,6 +849,21 @@
        "recipe": "F39b",
        "cell": "cells/F39b/fusion.json",
        "page": "#c-F39b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 15,
+     "code": "no-reference-shape",
+     "owner": "Dutchman mapping",
+     "title": "Original shape cannot be compared",
+     "explain": "The original geometry opens as empty shells, so the rebuilt shape cannot be checked against it.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "F13a",
+       "cell": "cells/F13a/fusion.json",
+       "page": "#c-F13a-fusion"
       }
      ]
     },
@@ -909,6 +899,21 @@
     },
     {
      "rank": 18,
+     "code": "shape-differs",
+     "owner": "unclassified",
+     "title": "Every feature rebuilt, shape differs",
+     "explain": "All features rebuilt, yet the written shape differs from the original; the cause is not traced yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "F13b",
+       "cell": "cells/F13b/fusion.json",
+       "page": "#c-F13b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 19,
      "code": "thread-unsupported",
      "owner": "Dutchman mapping",
      "title": "Modeled thread not supported",
@@ -923,7 +928,7 @@
      ]
     },
     {
-     "rank": 19,
+     "rank": 20,
      "code": "undecoded-pattern",
      "owner": "cadmpeg decode",
      "title": "Repeat not decoded",
@@ -1967,7 +1972,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 190
+   "cells": 191
   },
   {
    "code": "unclassified",
@@ -2060,11 +2065,6 @@
    "cells": 4
   },
   {
-   "code": "no-reference-shape",
-   "owner": "Dutchman mapping",
-   "cells": 4
-  },
-  {
    "code": "pattern-unsupported",
    "owner": "Dutchman mapping",
    "cells": 4
@@ -2075,14 +2075,24 @@
    "cells": 4
   },
   {
-   "code": "sc-step-import-empty",
-   "owner": "SolidCraft",
-   "cells": 4
-  },
-  {
    "code": "sweep-path",
    "owner": "Dutchman mapping",
    "cells": 4
+  },
+  {
+   "code": "no-reference-shape",
+   "owner": "Dutchman mapping",
+   "cells": 3
+  },
+  {
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
+   "cells": 3
+  },
+  {
+   "code": "shape-differs",
+   "owner": "unclassified",
+   "cells": 3
   },
   {
    "code": "chamfer-unresolved",
@@ -2102,11 +2112,6 @@
   {
    "code": "sc-refused-thread",
    "owner": "SolidCraft",
-   "cells": 2
-  },
-  {
-   "code": "shape-differs",
-   "owner": "unclassified",
    "cells": 2
   },
   {

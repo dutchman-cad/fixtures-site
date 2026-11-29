@@ -15,10 +15,10 @@
  "stopped": true,
  "first_stop": null,
  "reason": {
-  "code": "no-reference-shape",
-  "owner": "Dutchman mapping",
-  "title": "Original shape cannot be compared",
-  "explain": "The original geometry opens as empty shells, so the rebuilt shape cannot be checked against it.",
+  "code": "shape-differs",
+  "owner": "unclassified",
+  "title": "Every feature rebuilt, shape differs",
+  "explain": "All features rebuilt, yet the written shape differs from the original; the cause is not traced yet.",
   "text": null
  },
  "others": [],
