@@ -39,8 +39,8 @@
   },
   {
    "app": "solidworks-2026",
-   "status": "Geometry only",
-   "rebuilt": 0,
+   "status": "Partial history",
+   "rebuilt": 2,
    "total": 3
   }
  ],

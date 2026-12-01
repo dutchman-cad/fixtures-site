@@ -1055,7 +1055,7 @@
      "owner": "Dutchman mapping",
      "title": "Edge identity not resolved",
      "explain": "A fillet or chamfer edge cannot be tied back to geometry in the source file.",
-     "cells": 11,
+     "cells": 12,
      "examples": [
       {
        "recipe": "P04a",
@@ -1290,13 +1290,8 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 2,
+     "cells": 1,
      "examples": [
-      {
-       "recipe": "A20b",
-       "cell": "cells/A20b/solidworks.json",
-       "page": "#c-A20b-solidworks"
-      },
       {
        "recipe": "D05a",
        "cell": "cells/D05a/solidworks.json",
@@ -1961,7 +1956,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 95
+   "cells": 94
   },
   {
    "code": "parts-placed-only",
@@ -1996,7 +1991,7 @@
   {
    "code": "edge-identity",
    "owner": "Dutchman mapping",
-   "cells": 11
+   "cells": 12
   },
   {
    "code": "face-edge-ref",
