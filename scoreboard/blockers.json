@@ -211,12 +211,6 @@
    "title": "Sheet-metal profile not supported",
    "explain": "A sheet-metal flange whose profile is native, not sketch lines and arcs, is not mapped yet."
   },
-  "sketch-no-curve": {
-   "code": "sketch-no-curve",
-   "owner": "Dutchman mapping",
-   "title": "Sketch curve not resolved",
-   "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft."
-  },
   "sweep-path": {
    "code": "sweep-path",
    "owner": "Dutchman mapping",
@@ -1292,27 +1286,17 @@
     },
     {
      "rank": 13,
-     "code": "sketch-no-curve",
-     "owner": "Dutchman mapping",
-     "title": "Sketch curve not resolved",
-     "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft.",
-     "cells": 1,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 2,
      "examples": [
       {
        "recipe": "A20b",
        "cell": "cells/A20b/solidworks.json",
        "page": "#c-A20b-solidworks"
-      }
-     ]
-    },
-    {
-     "rank": 14,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 1,
-     "examples": [
+      },
       {
        "recipe": "D05a",
        "cell": "cells/D05a/solidworks.json",
@@ -1977,7 +1961,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 94
+   "cells": 95
   },
   {
    "code": "parts-placed-only",
@@ -2118,11 +2102,6 @@
    "code": "sheet-metal-unsupported",
    "owner": "Dutchman mapping",
    "cells": 2
-  },
-  {
-   "code": "sketch-no-curve",
-   "owner": "Dutchman mapping",
-   "cells": 1
   },
   {
    "code": "thread-unsupported",
