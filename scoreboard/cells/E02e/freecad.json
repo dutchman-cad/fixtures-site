@@ -13,15 +13,12 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "extrude, through all",
-  "index": 4
- },
+ "first_stop": null,
  "reason": {
-  "code": "body-reference-missing",
-  "owner": "Dutchman mapping",
-  "title": "Body or topology reference missing",
-  "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
