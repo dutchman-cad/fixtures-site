@@ -21,9 +21,9 @@
    "content-type": "text/html; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
-  "/builders/alibre/build_alibre.ps1": {
+  "/builders/alibre/build_alibre.py": {
    "cache-control": "no-cache",
-   "content-disposition": "attachment; filename=\"build_alibre.ps1\"",
+   "content-disposition": "attachment; filename=\"build_alibre.py\"",
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
