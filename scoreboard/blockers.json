@@ -219,18 +219,8 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 52,
+     "cells": 50,
      "examples": [
-      {
-       "recipe": "P04d",
-       "cell": "cells/P04d/inventor.json",
-       "page": "#c-P04d-inventor"
-      },
-      {
-       "recipe": "P04e",
-       "cell": "cells/P04e/inventor.json",
-       "page": "#c-P04e-inventor"
-      },
       {
        "recipe": "P05e",
        "cell": "cells/P05e/inventor.json",
@@ -245,6 +235,16 @@
        "recipe": "P06a",
        "cell": "cells/P06a/inventor.json",
        "page": "#c-P06a-inventor"
+      },
+      {
+       "recipe": "P06b",
+       "cell": "cells/P06b/inventor.json",
+       "page": "#c-P06b-inventor"
+      },
+      {
+       "recipe": "P08a",
+       "cell": "cells/P08a/inventor.json",
+       "page": "#c-P08a-inventor"
       }
      ]
     },
@@ -254,8 +254,18 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 13,
+     "cells": 15,
      "examples": [
+      {
+       "recipe": "P04d",
+       "cell": "cells/P04d/inventor.json",
+       "page": "#c-P04d-inventor"
+      },
+      {
+       "recipe": "P04e",
+       "cell": "cells/P04e/inventor.json",
+       "page": "#c-P04e-inventor"
+      },
       {
        "recipe": "E03b",
        "cell": "cells/E03b/inventor.json",
@@ -270,16 +280,6 @@
        "recipe": "E03d",
        "cell": "cells/E03d/inventor.json",
        "page": "#c-E03d-inventor"
-      },
-      {
-       "recipe": "S02d",
-       "cell": "cells/S02d/inventor.json",
-       "page": "#c-S02d-inventor"
-      },
-      {
-       "recipe": "S02f",
-       "cell": "cells/S02f/inventor.json",
-       "page": "#c-S02f-inventor"
       }
      ]
     },
@@ -1521,7 +1521,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 299
+   "cells": 297
   },
   {
    "code": "no-reader",
@@ -1531,7 +1531,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 75
+   "cells": 77
   },
   {
    "code": "revolve-unresolved",
