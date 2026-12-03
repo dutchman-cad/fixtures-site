@@ -49,6 +49,12 @@
    "title": "Base feature gives no solid",
    "explain": "The first feature produced no solid body that SolidCraft can import."
   },
+  "body-reference-missing": {
+   "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "title": "Body or topology reference missing",
+   "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet."
+  },
   "edge-identity": {
    "code": "edge-identity",
    "owner": "Dutchman mapping",
@@ -213,7 +219,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 56,
+     "cells": 55,
      "examples": [
       {
        "recipe": "P04d",
@@ -319,6 +325,21 @@
     },
     {
      "rank": 5,
+     "code": "body-reference-missing",
+     "owner": "Dutchman mapping",
+     "title": "Body or topology reference missing",
+     "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "E03a",
+       "cell": "cells/E03a/inventor.json",
+       "page": "#c-E03a-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 6,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -1535,7 +1556,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 303
+   "cells": 302
   },
   {
    "code": "no-reader",
@@ -1651,6 +1672,11 @@
    "code": "sc-replay-position",
    "owner": "SolidCraft",
    "cells": 2
+  },
+  {
+   "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "cells": 1
   },
   {
    "code": "no-reference-shape",
