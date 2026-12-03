@@ -219,7 +219,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 55,
+     "cells": 52,
      "examples": [
       {
        "recipe": "P04d",
@@ -254,8 +254,23 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 10,
+     "cells": 13,
      "examples": [
+      {
+       "recipe": "E03b",
+       "cell": "cells/E03b/inventor.json",
+       "page": "#c-E03b-inventor"
+      },
+      {
+       "recipe": "E03c",
+       "cell": "cells/E03c/inventor.json",
+       "page": "#c-E03c-inventor"
+      },
+      {
+       "recipe": "E03d",
+       "cell": "cells/E03d/inventor.json",
+       "page": "#c-E03d-inventor"
+      },
       {
        "recipe": "S02d",
        "cell": "cells/S02d/inventor.json",
@@ -265,21 +280,6 @@
        "recipe": "S02f",
        "cell": "cells/S02f/inventor.json",
        "page": "#c-S02f-inventor"
-      },
-      {
-       "recipe": "S02g",
-       "cell": "cells/S02g/inventor.json",
-       "page": "#c-S02g-inventor"
-      },
-      {
-       "recipe": "S02h",
-       "cell": "cells/S02h/inventor.json",
-       "page": "#c-S02h-inventor"
-      },
-      {
-       "recipe": "S04a",
-       "cell": "cells/S04a/inventor.json",
-       "page": "#c-S04a-inventor"
       }
      ]
     },
@@ -816,8 +816,8 @@
   "solidworks": {
    "name": "SolidWorks",
    "cells": 150,
-   "full": 14,
-   "stopped": 136,
+   "full": 39,
+   "stopped": 111,
    "blockers": [
     {
      "rank": 1,
@@ -825,7 +825,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 53,
+     "cells": 56,
      "examples": [
       {
        "recipe": "P02a",
@@ -856,41 +856,6 @@
     },
     {
      "rank": 2,
-     "code": "sc-replay-bodies",
-     "owner": "SolidCraft",
-     "title": "Rebuilt body count differs",
-     "explain": "SolidCraft's replay made a different number of bodies than the original has.",
-     "cells": 28,
-     "examples": [
-      {
-       "recipe": "A11a",
-       "cell": "cells/A11a/solidworks.json",
-       "page": "#c-A11a-solidworks"
-      },
-      {
-       "recipe": "A11b",
-       "cell": "cells/A11b/solidworks.json",
-       "page": "#c-A11b-solidworks"
-      },
-      {
-       "recipe": "A11c",
-       "cell": "cells/A11c/solidworks.json",
-       "page": "#c-A11c-solidworks"
-      },
-      {
-       "recipe": "A14a",
-       "cell": "cells/A14a/solidworks.json",
-       "page": "#c-A14a-solidworks"
-      },
-      {
-       "recipe": "A14b",
-       "cell": "cells/A14b/solidworks.json",
-       "page": "#c-A14b-solidworks"
-      }
-     ]
-    },
-    {
-     "rank": 3,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -925,7 +890,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 3,
      "code": "edge-identity",
      "owner": "Dutchman mapping",
      "title": "Edge identity not resolved",
@@ -960,7 +925,7 @@
      ]
     },
     {
-     "rank": 5,
+     "rank": 4,
      "code": "feature-not-mapped",
      "owner": "Dutchman mapping",
      "title": "Feature not mapped yet",
@@ -995,7 +960,7 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 5,
      "code": "face-unresolved",
      "owner": "Dutchman mapping",
      "title": "Face not resolved",
@@ -1030,7 +995,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 6,
      "code": "sweep-path",
      "owner": "Dutchman mapping",
      "title": "Sweep path not resolved",
@@ -1060,7 +1025,7 @@
      ]
     },
     {
-     "rank": 8,
+     "rank": 7,
      "code": "face-edge-ref",
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
@@ -1080,7 +1045,7 @@
      ]
     },
     {
-     "rank": 9,
+     "rank": 8,
      "code": "fillet-unsupported",
      "owner": "Dutchman mapping",
      "title": "Fillet kind not supported",
@@ -1100,7 +1065,7 @@
      ]
     },
     {
-     "rank": 10,
+     "rank": 9,
      "code": "loft-sections",
      "owner": "Dutchman mapping",
      "title": "Loft section count",
@@ -1120,7 +1085,7 @@
      ]
     },
     {
-     "rank": 11,
+     "rank": 10,
      "code": "pattern-unsupported",
      "owner": "Dutchman mapping",
      "title": "Pattern not supported",
@@ -1140,7 +1105,7 @@
      ]
     },
     {
-     "rank": 12,
+     "rank": 11,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -1160,7 +1125,7 @@
      ]
     },
     {
-     "rank": 13,
+     "rank": 12,
      "code": "unclassified",
      "owner": "unclassified",
      "title": "Not classified yet",
@@ -1556,7 +1521,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 302
+   "cells": 299
   },
   {
    "code": "no-reader",
@@ -1566,12 +1531,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 69
-  },
-  {
-   "code": "sc-replay-bodies",
-   "owner": "SolidCraft",
-   "cells": 29
+   "cells": 75
   },
   {
    "code": "revolve-unresolved",
@@ -1681,6 +1641,11 @@
   {
    "code": "no-reference-shape",
    "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
+   "code": "sc-replay-bodies",
+   "owner": "SolidCraft",
    "cells": 1
   },
   {

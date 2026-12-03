@@ -3,7 +3,7 @@
  "recipe": "A01e",
  "program": "solidworks",
  "program_name": "SolidWorks",
- "app": "solidworks-2024",
+ "app": "solidworks-2023",
  "status": "Full history",
  "numbers_only": true,
  "features": {
@@ -17,13 +17,13 @@
  "reason": null,
  "others": [
   {
-   "app": "solidworks-2021",
-   "status": "Partial history",
-   "rebuilt": 1,
+   "app": "solidworks-2024",
+   "status": "Full history",
+   "rebuilt": 2,
    "total": 2
   },
   {
-   "app": "solidworks-2023",
+   "app": "solidworks-2021",
    "status": "Partial history",
    "rebuilt": 1,
    "total": 2
