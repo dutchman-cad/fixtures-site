@@ -266,18 +266,8 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 27,
+     "cells": 25,
      "examples": [
-      {
-       "recipe": "P08a",
-       "cell": "cells/P08a/inventor.json",
-       "page": "#c-P08a-inventor"
-      },
-      {
-       "recipe": "P08b",
-       "cell": "cells/P08b/inventor.json",
-       "page": "#c-P08b-inventor"
-      },
       {
        "recipe": "X02c",
        "cell": "cells/X02c/inventor.json",
@@ -292,6 +282,16 @@
        "recipe": "X11b",
        "cell": "cells/X11b/inventor.json",
        "page": "#c-X11b-inventor"
+      },
+      {
+       "recipe": "X12a",
+       "cell": "cells/X12a/inventor.json",
+       "page": "#c-X12a-inventor"
+      },
+      {
+       "recipe": "X12b",
+       "cell": "cells/X12b/inventor.json",
+       "page": "#c-X12b-inventor"
       }
      ]
     },
@@ -322,6 +322,31 @@
     },
     {
      "rank": 4,
+     "code": "sc-replay-shape",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body shape differs",
+     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "P08a",
+       "cell": "cells/P08a/inventor.json",
+       "page": "#c-P08a-inventor"
+      },
+      {
+       "recipe": "P08b",
+       "cell": "cells/P08b/inventor.json",
+       "page": "#c-P08b-inventor"
+      },
+      {
+       "recipe": "S08b",
+       "cell": "cells/S08b/inventor.json",
+       "page": "#c-S08b-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 5,
      "code": "sc-step-import-empty",
      "owner": "SolidCraft",
      "title": "SolidCraft imported no body",
@@ -346,7 +371,7 @@
      ]
     },
     {
-     "rank": 5,
+     "rank": 6,
      "code": "chamfer-unresolved",
      "owner": "Dutchman mapping",
      "title": "Chamfer not resolved",
@@ -366,7 +391,7 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 7,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -382,21 +407,6 @@
        "recipe": "P11b",
        "cell": "cells/P11b/inventor.json",
        "page": "#c-P11b-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 7,
-     "code": "sc-replay-shape",
-     "owner": "SolidCraft",
-     "title": "Rebuilt body shape differs",
-     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "S08b",
-       "cell": "cells/S08b/inventor.json",
-       "page": "#c-S08b-inventor"
       }
      ]
     }
@@ -1828,7 +1838,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 176
+   "cells": 174
   },
   {
    "code": "native-not-mapped",
@@ -1843,7 +1853,7 @@
   {
    "code": "sc-replay-shape",
    "owner": "SolidCraft",
-   "cells": 19
+   "cells": 21
   },
   {
    "code": "revolve-unresolved",
