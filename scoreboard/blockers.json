@@ -181,6 +181,12 @@
    "title": "Rebuilt body shape differs",
    "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original."
   },
+  "sc-step-import-empty": {
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
+   "title": "SolidCraft imported no body",
+   "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies."
+  },
   "shape-differs": {
    "code": "shape-differs",
    "owner": "unclassified",
@@ -225,7 +231,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 36,
+     "cells": 33,
      "examples": [
       {
        "recipe": "P08a",
@@ -243,14 +249,14 @@
        "page": "#c-X02c-inventor"
       },
       {
-       "recipe": "X10a",
-       "cell": "cells/X10a/inventor.json",
-       "page": "#c-X10a-inventor"
+       "recipe": "X10d",
+       "cell": "cells/X10d/inventor.json",
+       "page": "#c-X10d-inventor"
       },
       {
-       "recipe": "X10b",
-       "cell": "cells/X10b/inventor.json",
-       "page": "#c-X10b-inventor"
+       "recipe": "X10e",
+       "cell": "cells/X10e/inventor.json",
+       "page": "#c-X10e-inventor"
       }
      ]
     },
@@ -260,7 +266,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 25,
+     "cells": 26,
      "examples": [
       {
        "recipe": "P04d",
@@ -283,9 +289,9 @@
        "page": "#c-P14b-inventor"
       },
       {
-       "recipe": "E03b",
-       "cell": "cells/E03b/inventor.json",
-       "page": "#c-E03b-inventor"
+       "recipe": "X10c",
+       "cell": "cells/X10c/inventor.json",
+       "page": "#c-X10c-inventor"
       }
      ]
     },
@@ -356,6 +362,26 @@
     },
     {
      "rank": 6,
+     "code": "sc-step-import-empty",
+     "owner": "SolidCraft",
+     "title": "SolidCraft imported no body",
+     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 7,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -375,7 +401,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 8,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -1557,7 +1583,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 283
+   "cells": 280
   },
   {
    "code": "no-reader",
@@ -1567,7 +1593,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 87
+   "cells": 88
   },
   {
    "code": "revolve-unresolved",
@@ -1676,6 +1702,11 @@
   },
   {
    "code": "sc-replay-position",
+   "owner": "SolidCraft",
+   "cells": 2
+  },
+  {
+   "code": "sc-step-import-empty",
    "owner": "SolidCraft",
    "cells": 2
   },
