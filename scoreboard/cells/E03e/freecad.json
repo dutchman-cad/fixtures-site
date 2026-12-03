@@ -13,12 +13,15 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "extrude, two sides, blind and blind",
+  "index": 5
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "extrude-unsupported",
+  "owner": "Dutchman mapping",
+  "title": "Extrude kind not supported",
+  "explain": "This extrude end, face or profile region is not mapped or could not be confirmed yet.",
   "text": null
  },
  "others": [],
