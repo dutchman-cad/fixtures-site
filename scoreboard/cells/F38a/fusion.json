@@ -13,7 +13,10 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "sheet metal edge flange",
+  "index": 3
+ },
  "reason": {
   "code": "unclassified",
   "owner": "unclassified",
