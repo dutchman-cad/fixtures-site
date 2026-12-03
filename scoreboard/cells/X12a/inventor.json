@@ -21,7 +21,14 @@
   "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
- "others": [],
+ "others": [
+  {
+   "app": "inventor-2026",
+   "status": "Partial history",
+   "rebuilt": 2,
+   "total": 5
+  }
+ ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X12a-inventor",
  "downloads": []
 }

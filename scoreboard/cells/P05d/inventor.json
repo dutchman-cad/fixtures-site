@@ -15,7 +15,14 @@
  "stopped": false,
  "first_stop": null,
  "reason": null,
- "others": [],
+ "others": [
+  {
+   "app": "inventor-2026",
+   "status": "Full history",
+   "rebuilt": 3,
+   "total": 3
+  }
+ ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P05d-inventor",
  "downloads": []
 }
