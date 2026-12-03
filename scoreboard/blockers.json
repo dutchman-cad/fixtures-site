@@ -231,7 +231,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 31,
+     "cells": 32,
      "examples": [
       {
        "recipe": "P04d",
@@ -266,7 +266,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 25,
+     "cells": 24,
      "examples": [
       {
        "recipe": "X02c",
@@ -1838,12 +1838,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 174
+   "cells": 173
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 129
+   "cells": 130
   },
   {
    "code": "parts-placed-only",
