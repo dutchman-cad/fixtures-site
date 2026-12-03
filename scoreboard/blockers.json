@@ -37,12 +37,6 @@
   }
  ],
  "reasons": {
-  "assembly-no-parts": {
-   "code": "assembly-no-parts",
-   "owner": "Dutchman mapping",
-   "title": "Assembly places no parts",
-   "explain": "The assembly has no placed parts, so there is nothing to rebuild."
-  },
   "base-feature-empty": {
    "code": "base-feature-empty",
    "owner": "Dutchman mapping",
@@ -222,51 +216,16 @@
   "inventor": {
    "name": "Inventor",
    "cells": 208,
-   "full": 137,
-   "stopped": 71,
+   "full": 139,
+   "stopped": 69,
    "blockers": [
     {
      "rank": 1,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 33,
-     "examples": [
-      {
-       "recipe": "P08a",
-       "cell": "cells/P08a/inventor.json",
-       "page": "#c-P08a-inventor"
-      },
-      {
-       "recipe": "P08b",
-       "cell": "cells/P08b/inventor.json",
-       "page": "#c-P08b-inventor"
-      },
-      {
-       "recipe": "X02c",
-       "cell": "cells/X02c/inventor.json",
-       "page": "#c-X02c-inventor"
-      },
-      {
-       "recipe": "X10d",
-       "cell": "cells/X10d/inventor.json",
-       "page": "#c-X10d-inventor"
-      },
-      {
-       "recipe": "X10e",
-       "cell": "cells/X10e/inventor.json",
-       "page": "#c-X10e-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 2,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 26,
+     "cells": 30,
      "examples": [
       {
        "recipe": "P04d",
@@ -292,6 +251,41 @@
        "recipe": "X10c",
        "cell": "cells/X10c/inventor.json",
        "page": "#c-X10c-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 28,
+     "examples": [
+      {
+       "recipe": "P08a",
+       "cell": "cells/P08a/inventor.json",
+       "page": "#c-P08a-inventor"
+      },
+      {
+       "recipe": "P08b",
+       "cell": "cells/P08b/inventor.json",
+       "page": "#c-P08b-inventor"
+      },
+      {
+       "recipe": "X02c",
+       "cell": "cells/X02c/inventor.json",
+       "page": "#c-X02c-inventor"
+      },
+      {
+       "recipe": "X11a",
+       "cell": "cells/X11a/inventor.json",
+       "page": "#c-X11a-inventor"
+      },
+      {
+       "recipe": "X11b",
+       "cell": "cells/X11b/inventor.json",
+       "page": "#c-X11b-inventor"
       }
      ]
     },
@@ -322,21 +316,26 @@
     },
     {
      "rank": 4,
-     "code": "assembly-no-parts",
-     "owner": "Dutchman mapping",
-     "title": "Assembly places no parts",
-     "explain": "The assembly has no placed parts, so there is nothing to rebuild.",
-     "cells": 2,
+     "code": "sc-step-import-empty",
+     "owner": "SolidCraft",
+     "title": "SolidCraft imported no body",
+     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+     "cells": 3,
      "examples": [
       {
-       "recipe": "A08a",
-       "cell": "cells/A08a/inventor.json",
-       "page": "#c-A08a-inventor"
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
       },
       {
-       "recipe": "A08b",
-       "cell": "cells/A08b/inventor.json",
-       "page": "#c-A08b-inventor"
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
+      },
+      {
+       "recipe": "X10d",
+       "cell": "cells/X10d/inventor.json",
+       "page": "#c-X10d-inventor"
       }
      ]
     },
@@ -362,26 +361,6 @@
     },
     {
      "rank": 6,
-     "code": "sc-step-import-empty",
-     "owner": "SolidCraft",
-     "title": "SolidCraft imported no body",
-     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "X10a",
-       "cell": "cells/X10a/inventor.json",
-       "page": "#c-X10a-inventor"
-      },
-      {
-       "recipe": "X10b",
-       "cell": "cells/X10b/inventor.json",
-       "page": "#c-X10b-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 7,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -401,7 +380,7 @@
      ]
     },
     {
-     "rank": 8,
+     "rank": 7,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -1583,7 +1562,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 280
+   "cells": 275
   },
   {
    "code": "no-reader",
@@ -1593,7 +1572,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 88
+   "cells": 92
   },
   {
    "code": "revolve-unresolved",
@@ -1666,14 +1645,14 @@
    "cells": 3
   },
   {
-   "code": "shape-differs",
-   "owner": "unclassified",
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
    "cells": 3
   },
   {
-   "code": "assembly-no-parts",
-   "owner": "Dutchman mapping",
-   "cells": 2
+   "code": "shape-differs",
+   "owner": "unclassified",
+   "cells": 3
   },
   {
    "code": "chamfer-unresolved",
@@ -1702,11 +1681,6 @@
   },
   {
    "code": "sc-replay-position",
-   "owner": "SolidCraft",
-   "cells": 2
-  },
-  {
-   "code": "sc-step-import-empty",
    "owner": "SolidCraft",
    "cells": 2
   },
