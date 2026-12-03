@@ -55,6 +55,12 @@
    "title": "Body or topology reference missing",
    "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet."
   },
+  "chamfer-unresolved": {
+   "code": "chamfer-unresolved",
+   "owner": "Dutchman mapping",
+   "title": "Chamfer not resolved",
+   "explain": "The chamfer's dimensions cannot be resolved against the model yet."
+  },
   "edge-identity": {
    "code": "edge-identity",
    "owner": "Dutchman mapping",
@@ -219,32 +225,32 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 50,
+     "cells": 43,
      "examples": [
-      {
-       "recipe": "P05e",
-       "cell": "cells/P05e/inventor.json",
-       "page": "#c-P05e-inventor"
-      },
-      {
-       "recipe": "P05f",
-       "cell": "cells/P05f/inventor.json",
-       "page": "#c-P05f-inventor"
-      },
-      {
-       "recipe": "P06a",
-       "cell": "cells/P06a/inventor.json",
-       "page": "#c-P06a-inventor"
-      },
-      {
-       "recipe": "P06b",
-       "cell": "cells/P06b/inventor.json",
-       "page": "#c-P06b-inventor"
-      },
       {
        "recipe": "P08a",
        "cell": "cells/P08a/inventor.json",
        "page": "#c-P08a-inventor"
+      },
+      {
+       "recipe": "P08b",
+       "cell": "cells/P08b/inventor.json",
+       "page": "#c-P08b-inventor"
+      },
+      {
+       "recipe": "X02c",
+       "cell": "cells/X02c/inventor.json",
+       "page": "#c-X02c-inventor"
+      },
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
       }
      ]
     },
@@ -254,7 +260,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 15,
+     "cells": 18,
      "examples": [
       {
        "recipe": "P04d",
@@ -267,24 +273,49 @@
        "page": "#c-P04e-inventor"
       },
       {
+       "recipe": "P14a",
+       "cell": "cells/P14a/inventor.json",
+       "page": "#c-P14a-inventor"
+      },
+      {
+       "recipe": "P14b",
+       "cell": "cells/P14b/inventor.json",
+       "page": "#c-P14b-inventor"
+      },
+      {
        "recipe": "E03b",
        "cell": "cells/E03b/inventor.json",
        "page": "#c-E03b-inventor"
-      },
-      {
-       "recipe": "E03c",
-       "cell": "cells/E03c/inventor.json",
-       "page": "#c-E03c-inventor"
-      },
-      {
-       "recipe": "E03d",
-       "cell": "cells/E03d/inventor.json",
-       "page": "#c-E03d-inventor"
       }
      ]
     },
     {
      "rank": 3,
+     "code": "body-reference-missing",
+     "owner": "Dutchman mapping",
+     "title": "Body or topology reference missing",
+     "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "P06a",
+       "cell": "cells/P06a/inventor.json",
+       "page": "#c-P06a-inventor"
+      },
+      {
+       "recipe": "P06b",
+       "cell": "cells/P06b/inventor.json",
+       "page": "#c-P06b-inventor"
+      },
+      {
+       "recipe": "E03a",
+       "cell": "cells/E03a/inventor.json",
+       "page": "#c-E03a-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 4,
      "code": "assembly-no-parts",
      "owner": "Dutchman mapping",
      "title": "Assembly places no parts",
@@ -304,7 +335,27 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 5,
+     "code": "chamfer-unresolved",
+     "owner": "Dutchman mapping",
+     "title": "Chamfer not resolved",
+     "explain": "The chamfer's dimensions cannot be resolved against the model yet.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "P05e",
+       "cell": "cells/P05e/inventor.json",
+       "page": "#c-P05e-inventor"
+      },
+      {
+       "recipe": "P05f",
+       "cell": "cells/P05f/inventor.json",
+       "page": "#c-P05f-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 6,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -324,22 +375,7 @@
      ]
     },
     {
-     "rank": 5,
-     "code": "body-reference-missing",
-     "owner": "Dutchman mapping",
-     "title": "Body or topology reference missing",
-     "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "E03a",
-       "cell": "cells/E03a/inventor.json",
-       "page": "#c-E03a-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 6,
+     "rank": 7,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -1521,7 +1557,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 297
+   "cells": 290
   },
   {
    "code": "no-reader",
@@ -1531,7 +1567,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 77
+   "cells": 80
   },
   {
    "code": "revolve-unresolved",
@@ -1594,6 +1630,11 @@
    "cells": 4
   },
   {
+   "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "cells": 3
+  },
+  {
    "code": "sc-replay-shape",
    "owner": "SolidCraft",
    "cells": 3
@@ -1605,6 +1646,11 @@
   },
   {
    "code": "assembly-no-parts",
+   "owner": "Dutchman mapping",
+   "cells": 2
+  },
+  {
+   "code": "chamfer-unresolved",
    "owner": "Dutchman mapping",
    "cells": 2
   },
@@ -1632,11 +1678,6 @@
    "code": "sc-replay-position",
    "owner": "SolidCraft",
    "cells": 2
-  },
-  {
-   "code": "body-reference-missing",
-   "owner": "Dutchman mapping",
-   "cells": 1
   },
   {
    "code": "no-reference-shape",
