@@ -17,13 +17,13 @@
  "reason": null,
  "others": [
   {
-   "app": "solidworks-2021",
-   "status": "Partial history",
-   "rebuilt": 1,
+   "app": "solidworks-2026",
+   "status": "Full history",
+   "rebuilt": 2,
    "total": 2
   },
   {
-   "app": "solidworks-2026",
+   "app": "solidworks-2021",
    "status": "Partial history",
    "rebuilt": 1,
    "total": 2

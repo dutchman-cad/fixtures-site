@@ -26,13 +26,13 @@
  },
  "others": [
   {
-   "app": "solidworks-2021",
+   "app": "solidworks-2026",
    "status": "Partial history",
-   "rebuilt": 5,
+   "rebuilt": 6,
    "total": 8
   },
   {
-   "app": "solidworks-2026",
+   "app": "solidworks-2021",
    "status": "Partial history",
    "rebuilt": 5,
    "total": 8

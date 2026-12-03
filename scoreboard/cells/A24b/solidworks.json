@@ -18,8 +18,8 @@
  "others": [
   {
    "app": "solidworks-2026",
-   "status": "Partial history",
-   "rebuilt": 3,
+   "status": "Full history",
+   "rebuilt": 4,
    "total": 4
   }
  ],
