@@ -1355,7 +1355,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 100,
+     "cells": 96,
      "examples": [
       {
        "recipe": "P06a",
@@ -1381,6 +1381,46 @@
        "recipe": "P08a",
        "cell": "cells/P08a/freecad.json",
        "page": "#c-P08a-freecad"
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "code": "native-not-mapped",
+     "owner": "cadmpeg decode",
+     "title": "Native feature not read",
+     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "S03c",
+       "cell": "cells/S03c/freecad.json",
+       "page": "#c-S03c-freecad"
+      },
+      {
+       "recipe": "S04c",
+       "cell": "cells/S04c/freecad.json",
+       "page": "#c-S04c-freecad"
+      },
+      {
+       "recipe": "S12a",
+       "cell": "cells/S12a/freecad.json",
+       "page": "#c-S12a-freecad"
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "code": "feature-not-mapped",
+     "owner": "Dutchman mapping",
+     "title": "Feature not mapped yet",
+     "explain": "Dutchman has no rule for this feature type yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "X10f",
+       "cell": "cells/X10f/freecad.json",
+       "page": "#c-X10f-freecad"
       }
      ]
     }
@@ -1562,7 +1602,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 275
+   "cells": 271
   },
   {
    "code": "no-reader",
@@ -1572,7 +1612,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 92
+   "cells": 95
   },
   {
    "code": "revolve-unresolved",
@@ -1585,12 +1625,12 @@
    "cells": 16
   },
   {
-   "code": "edge-identity",
+   "code": "feature-not-mapped",
    "owner": "Dutchman mapping",
-   "cells": 12
+   "cells": 13
   },
   {
-   "code": "feature-not-mapped",
+   "code": "edge-identity",
    "owner": "Dutchman mapping",
    "cells": 12
   },
