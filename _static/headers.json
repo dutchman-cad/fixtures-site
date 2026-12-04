@@ -2825,6 +2825,9 @@
   "/scoreboard/cells/F41a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/F42a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/M01a/fusion.json": {
    "cache-control": "public, max-age=300"
   },

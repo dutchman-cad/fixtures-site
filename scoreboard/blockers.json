@@ -1683,9 +1683,9 @@
   },
   "solidedge": {
    "name": "Solid Edge",
-   "cells": 244,
+   "cells": 245,
    "full": 0,
-   "stopped": 244,
+   "stopped": 245,
    "blockers": [
     {
      "rank": 1,
@@ -1693,7 +1693,7 @@
      "owner": "cadmpeg decode",
      "title": "No reader for this file type",
      "explain": "Dutchman cannot open this kind of file yet, so no feature was even tried.",
-     "cells": 217,
+     "cells": 218,
      "examples": [
       {
        "recipe": "P01a",
@@ -1887,7 +1887,7 @@
   {
    "code": "no-reader",
    "owner": "cadmpeg decode",
-   "cells": 263
+   "cells": 264
   },
   {
    "code": "native-not-mapped",
