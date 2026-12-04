@@ -13,15 +13,12 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "stored geometry",
-  "index": 1
- },
+ "first_stop": null,
  "reason": {
-  "code": "base-feature-empty",
-  "owner": "Dutchman mapping",
-  "title": "Base feature gives no solid",
-  "explain": "The first feature produced no solid body that SolidCraft can import.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
