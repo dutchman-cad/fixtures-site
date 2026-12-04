@@ -8,7 +8,7 @@
  "numbers_only": true,
  "features": {
   "rebuilt": 1,
-  "total": 11
+  "total": 10
  },
  "matches": null,
  "wrong_bodies": null,
@@ -18,10 +18,10 @@
   "index": 2
  },
  "reason": {
-  "code": "sc-refused-profile",
+  "code": "sc-replay-position",
   "owner": "SolidCraft",
-  "title": "SolidCraft: no closed profile",
-  "explain": "SolidCraft refused the feature because its sketch has no closed profile.",
+  "title": "Rebuilt body sits elsewhere",
+  "explain": "SolidCraft's replay put a body in a different place than the original.",
   "text": null
  },
  "others": [],

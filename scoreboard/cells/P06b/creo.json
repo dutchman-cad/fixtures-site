@@ -7,21 +7,21 @@
  "status": "Partial history",
  "numbers_only": true,
  "features": {
-  "rebuilt": 1,
-  "total": 4
+  "rebuilt": 2,
+  "total": 3
  },
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
  "first_stop": {
-  "kind": "extrude, blind",
-  "index": 2
+  "kind": "native feature",
+  "index": 3
  },
  "reason": {
-  "code": "sc-refused-profile",
-  "owner": "SolidCraft",
-  "title": "SolidCraft: no closed profile",
-  "explain": "SolidCraft refused the feature because its sketch has no closed profile.",
+  "code": "native-not-mapped",
+  "owner": "cadmpeg decode",
+  "title": "Native feature not read",
+  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
   "text": null
  },
  "others": [],

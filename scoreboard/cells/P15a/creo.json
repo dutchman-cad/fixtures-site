@@ -4,26 +4,17 @@
  "program": "creo",
  "program_name": "Creo",
  "app": "creo-7",
- "status": "Partial history",
+ "status": "Full history",
  "numbers_only": true,
  "features": {
-  "rebuilt": 1,
-  "total": 3
+  "rebuilt": 2,
+  "total": 2
  },
- "matches": null,
+ "matches": true,
  "wrong_bodies": null,
- "stopped": true,
- "first_stop": {
-  "kind": "extrude, blind",
-  "index": 2
- },
- "reason": {
-  "code": "sc-refused-profile",
-  "owner": "SolidCraft",
-  "title": "SolidCraft: no closed profile",
-  "explain": "SolidCraft refused the feature because its sketch has no closed profile.",
-  "text": null
- },
+ "stopped": false,
+ "first_stop": null,
+ "reason": null,
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P15a-creo",
  "downloads": []

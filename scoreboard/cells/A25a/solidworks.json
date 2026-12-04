@@ -8,20 +8,20 @@
  "numbers_only": true,
  "features": {
   "rebuilt": 6,
-  "total": 8
+  "total": 7
  },
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
  "first_stop": {
-  "kind": "native feature",
+  "kind": "revolve",
   "index": 5
  },
  "reason": {
-  "code": "native-not-mapped",
-  "owner": "cadmpeg decode",
-  "title": "Native feature not read",
-  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+  "code": "revolve-unresolved",
+  "owner": "Dutchman mapping",
+  "title": "Revolve not resolved",
+  "explain": "The revolve's profile, axis or two-sided turn directions cannot be resolved.",
   "text": null
  },
  "others": [
