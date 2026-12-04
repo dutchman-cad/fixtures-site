@@ -169,6 +169,47 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/solidworks-cam/": {
+   "cache-control": "no-cache",
+   "content-type": "text/html; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks-cam/API-COVERAGE.md": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"API-COVERAGE.md\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks-cam/CamApiProbe.bas": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"CamApiProbe.bas\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks-cam/FixtureBuilder-CAM.bas": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilder-CAM.bas\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks-cam/RUN-ME-FIRST.txt": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"RUN-ME-FIRST.txt\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks-cam/SPEC.md": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"SPEC.md\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks-cam/controlled-pairs.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"controlled-pairs.json\"",
+   "content-type": "application/json",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/solidworks/": {
    "cache-control": "no-cache",
    "content-type": "text/html; charset=utf-8",
@@ -6338,6 +6379,10 @@
   },
   "/builders/solidedge/repro/README.md": {
    "location": "/builders/solidedge/repro/",
+   "status": 301
+  },
+  "/builders/solidworks-cam/README.md": {
+   "location": "/builders/solidworks-cam/",
    "status": 301
   },
   "/builders/solidworks/README.md": {
