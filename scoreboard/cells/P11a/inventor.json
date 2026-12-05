@@ -23,12 +23,6 @@
  },
  "others": [
   {
-   "app": "inventor-2027",
-   "status": "Partial history",
-   "rebuilt": 3,
-   "total": 3
-  },
-  {
    "app": "inventor-2016",
    "status": "Partial history",
    "rebuilt": 2,
@@ -36,6 +30,12 @@
   },
   {
    "app": "inventor-2026",
+   "status": "Partial history",
+   "rebuilt": 2,
+   "total": 3
+  },
+  {
+   "app": "inventor-2027",
    "status": "Partial history",
    "rebuilt": 2,
    "total": 3
