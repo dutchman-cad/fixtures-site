@@ -3,7 +3,7 @@
  "recipe": "X01b",
  "program": "solidedge",
  "program_name": "Solid Edge",
- "app": "solid-edge-2026",
+ "app": "solidedge-2026",
  "status": "Geometry only",
  "numbers_only": true,
  "features": {
@@ -24,14 +24,7 @@
   "explain": "The fixture file holds a shape but no feature history, so there is nothing to rebuild.",
   "text": null
  },
- "others": [
-  {
-   "app": "solidedge-2026",
-   "status": "Geometry only",
-   "rebuilt": 0,
-   "total": 0
-  }
- ],
+ "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X01b-solidedge",
  "downloads": []
 }

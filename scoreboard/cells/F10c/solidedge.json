@@ -3,7 +3,7 @@
  "recipe": "F10c",
  "program": "solidedge",
  "program_name": "Solid Edge",
- "app": "solid-edge-2026",
+ "app": "solidedge-2026",
  "status": "Failing",
  "numbers_only": true,
  "features": {
@@ -18,10 +18,10 @@
   "index": null
  },
  "reason": {
-  "code": "no-solids",
-  "owner": "cadmpeg decode",
-  "title": "No solids or surfaces read",
-  "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],

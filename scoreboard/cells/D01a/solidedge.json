@@ -3,7 +3,7 @@
  "recipe": "D01a",
  "program": "solidedge",
  "program_name": "Solid Edge",
- "app": "solid-edge-2026",
+ "app": "solidedge-2026",
  "status": "Failing",
  "numbers_only": true,
  "features": {
@@ -18,10 +18,10 @@
   "index": null
  },
  "reason": {
-  "code": "drawing-not-decoded",
-  "owner": "cadmpeg decode",
-  "title": "Drawing format not read yet",
-  "explain": "Dutchman recognizes this kind of drawing, but cadmpeg cannot read its contents yet.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],

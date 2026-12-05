@@ -3962,6 +3962,15 @@
   "/scoreboard/cells/P16a/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P17a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P17c/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P17f/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P18a/inventor.json": {
    "cache-control": "public, max-age=300"
   },

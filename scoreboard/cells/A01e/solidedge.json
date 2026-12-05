@@ -3,7 +3,7 @@
  "recipe": "A01e",
  "program": "solidedge",
  "program_name": "Solid Edge",
- "app": "solid-edge-2026",
+ "app": "solidedge-2026",
  "status": "Failing",
  "numbers_only": true,
  "features": {
@@ -24,14 +24,7 @@
   "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import.",
   "text": null
  },
- "others": [
-  {
-   "app": "solidedge-2026",
-   "status": "Failing",
-   "rebuilt": 0,
-   "total": 0
-  }
- ],
+ "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A01e-solidedge",
  "downloads": []
 }
