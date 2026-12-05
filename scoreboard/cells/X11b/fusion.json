@@ -18,10 +18,10 @@
   "index": 4
  },
  "reason": {
-  "code": "extrude-unsupported",
-  "owner": "Dutchman mapping",
-  "title": "Extrude kind not supported",
-  "explain": "This extrude end, face or profile region is not mapped or could not be confirmed yet.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [

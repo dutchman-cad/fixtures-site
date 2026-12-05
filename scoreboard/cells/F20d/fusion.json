@@ -18,10 +18,10 @@
   "index": 2
  },
  "reason": {
-  "code": "extrude-unsupported",
-  "owner": "Dutchman mapping",
-  "title": "Extrude kind not supported",
-  "explain": "This extrude end, face or profile region is not mapped or could not be confirmed yet.",
+  "code": "sc-replay-shape",
+  "owner": "SolidCraft",
+  "title": "Rebuilt body shape differs",
+  "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
   "text": null
  },
  "others": [],

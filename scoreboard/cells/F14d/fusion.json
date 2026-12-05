@@ -18,10 +18,10 @@
   "index": 2
  },
  "reason": {
-  "code": "sc-replay-shape",
-  "owner": "SolidCraft",
-  "title": "Rebuilt body shape differs",
-  "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
