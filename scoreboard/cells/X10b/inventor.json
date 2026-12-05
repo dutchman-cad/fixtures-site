@@ -30,6 +30,12 @@
    "status": "Failing",
    "rebuilt": 0,
    "total": 2
+  },
+  {
+   "app": "inventor-2027",
+   "status": "Failing",
+   "rebuilt": 0,
+   "total": 2
   }
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X10b-inventor",
