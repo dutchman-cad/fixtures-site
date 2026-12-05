@@ -1398,7 +1398,7 @@
      "owner": "builder",
      "title": "File carries no feature history",
      "explain": "The fixture file holds a shape but no feature history, so there is nothing to rebuild.",
-     "cells": 137,
+     "cells": 143,
      "examples": [
       {
        "recipe": "P01a",
@@ -1433,17 +1433,12 @@
      "owner": "cadmpeg decode",
      "title": "No reader for this file type",
      "explain": "Dutchman cannot open this kind of file yet, so no feature was even tried.",
-     "cells": 58,
+     "cells": 52,
      "examples": [
       {
        "recipe": "X10f",
        "cell": "cells/X10f/solidedge.json",
        "page": "#c-X10f-solidedge"
-      },
-      {
-       "recipe": "E03e",
-       "cell": "cells/E03e/solidedge.json",
-       "page": "#c-E03e-solidedge"
       },
       {
        "recipe": "A11a",
@@ -1459,6 +1454,11 @@
        "recipe": "A11c",
        "cell": "cells/A11c/solidedge.json",
        "page": "#c-A11c-solidedge"
+      },
+      {
+       "recipe": "A12a",
+       "cell": "cells/A12a/solidedge.json",
+       "page": "#c-A12a-solidedge"
       }
      ]
     },
@@ -1707,7 +1707,7 @@
   {
    "code": "no-history-in-file",
    "owner": "builder",
-   "cells": 137
+   "cells": 143
   },
   {
    "code": "native-not-mapped",
@@ -1717,7 +1717,7 @@
   {
    "code": "no-reader",
    "owner": "cadmpeg decode",
-   "cells": 81
+   "cells": 75
   },
   {
    "code": "no-solids",
