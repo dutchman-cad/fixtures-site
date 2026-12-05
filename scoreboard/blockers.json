@@ -1503,7 +1503,7 @@
      "owner": "cadmpeg decode",
      "title": "Drawing format not read yet",
      "explain": "Dutchman recognizes this kind of drawing, but cadmpeg cannot read its contents yet.",
-     "cells": 17,
+     "cells": 18,
      "examples": [
       {
        "recipe": "D01a",
@@ -1538,17 +1538,12 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 10,
+     "cells": 9,
      "examples": [
       {
        "recipe": "D10a",
        "cell": "cells/D10a/solidedge.json",
        "page": "#c-D10a-solidedge"
-      },
-      {
-       "recipe": "D11a",
-       "cell": "cells/D11a/solidedge.json",
-       "page": "#c-D11a-solidedge"
       },
       {
        "recipe": "D12a",
@@ -1564,6 +1559,11 @@
        "recipe": "D14a",
        "cell": "cells/D14a/solidedge.json",
        "page": "#c-D14a-solidedge"
+      },
+      {
+       "recipe": "D15a",
+       "cell": "cells/D15a/solidedge.json",
+       "page": "#c-D15a-solidedge"
       }
      ]
     }
@@ -1702,7 +1702,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 257
+   "cells": 256
   },
   {
    "code": "no-history-in-file",
@@ -1732,7 +1732,7 @@
   {
    "code": "drawing-not-decoded",
    "owner": "cadmpeg decode",
-   "cells": 18
+   "cells": 19
   },
   {
    "code": "face-edge-ref",
