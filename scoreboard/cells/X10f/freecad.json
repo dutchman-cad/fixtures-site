@@ -13,12 +13,15 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "helix",
+  "index": 2
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "feature-not-mapped",
+  "owner": "Dutchman mapping",
+  "title": "Feature not mapped yet",
+  "explain": "Dutchman has no rule for this feature type yet.",
   "text": null
  },
  "others": [],
