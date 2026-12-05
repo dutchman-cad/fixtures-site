@@ -32,6 +32,12 @@
    "total": 3
   },
   {
+   "app": "solidworks-2026",
+   "status": "Partial history",
+   "rebuilt": 2,
+   "total": 3
+  },
+  {
    "app": "solidworks-2024",
    "status": "Partial history",
    "rebuilt": 1,
@@ -42,12 +48,6 @@
    "status": "Partial history",
    "rebuilt": 1,
    "total": 2
-  },
-  {
-   "app": "solidworks-2026",
-   "status": "Partial history",
-   "rebuilt": 2,
-   "total": 4
   }
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P02a-solidworks",
