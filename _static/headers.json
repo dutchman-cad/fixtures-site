@@ -3968,6 +3968,9 @@
   "/scoreboard/cells/P17c/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P17e/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P17f/inventor.json": {
    "cache-control": "public, max-age=300"
   },

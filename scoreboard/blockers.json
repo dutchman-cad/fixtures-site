@@ -233,9 +233,9 @@
  "programs": {
   "inventor": {
    "name": "Inventor",
-   "cells": 212,
+   "cells": 213,
    "full": 142,
-   "stopped": 70,
+   "stopped": 71,
    "blockers": [
     {
      "rank": 1,
@@ -278,7 +278,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 4,
+     "cells": 5,
      "examples": [
       {
        "recipe": "P17a",
@@ -289,6 +289,11 @@
        "recipe": "P17c",
        "cell": "cells/P17c/inventor.json",
        "page": "#c-P17c-inventor"
+      },
+      {
+       "recipe": "P17e",
+       "cell": "cells/P17e/inventor.json",
+       "page": "#c-P17e-inventor"
       },
       {
        "recipe": "P17f",
@@ -2055,7 +2060,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 150
+   "cells": 151
   },
   {
    "code": "no-history-in-file",
