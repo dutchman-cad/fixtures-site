@@ -18,10 +18,10 @@
   "index": null
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "scale-wrong",
+  "owner": "builder",
+  "title": "Builder output has the wrong scale",
+  "explain": "The exported shape is at a different scale than the recipe says, so the build is not used.",
   "text": null
  },
  "others": [],
