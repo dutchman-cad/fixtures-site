@@ -239,6 +239,12 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/solidworks/latest.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"latest.json\"",
+   "content-type": "application/json",
+   "x-content-type-options": "nosniff"
+  },
   "/cam-recipes.json": {
    "content-type": "application/json"
   },
