@@ -4667,6 +4667,27 @@
   "/scoreboard/cells/W01h/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/W02a/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W02b/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W02c/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W02d/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W02e/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W02f/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W02g/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/X01a/freecad.json": {
    "cache-control": "public, max-age=300"
   },

@@ -894,9 +894,9 @@
   },
   "solidworks": {
    "name": "SolidWorks",
-   "cells": 150,
+   "cells": 157,
    "full": 39,
-   "stopped": 111,
+   "stopped": 118,
    "blockers": [
     {
      "rank": 1,
@@ -904,7 +904,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 37,
+     "cells": 44,
      "examples": [
       {
        "recipe": "S01a",
@@ -2035,7 +2035,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 172
+   "cells": 179
   },
   {
    "code": "unclassified",
