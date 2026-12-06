@@ -317,7 +317,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 45,
+     "cells": 46,
      "examples": [
       {
        "recipe": "X11a",
@@ -628,26 +628,6 @@
     },
     {
      "rank": 12,
-     "code": "sc-replay-shape",
-     "owner": "SolidCraft",
-     "title": "Rebuilt body shape differs",
-     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "E03d",
-       "cell": "cells/E03d/fusion.json",
-       "page": "#c-E03d-fusion"
-      },
-      {
-       "recipe": "F20d",
-       "cell": "cells/F20d/fusion.json",
-       "page": "#c-F20d-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 13,
      "code": "extrude-unsupported",
      "owner": "Dutchman mapping",
      "title": "Extrude kind not supported",
@@ -662,7 +642,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 13,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -677,7 +657,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 14,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -688,6 +668,21 @@
        "recipe": "F15b",
        "cell": "cells/F15b/fusion.json",
        "page": "#c-F15b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 15,
+     "code": "sc-replay-shape",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body shape differs",
+     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "E03d",
+       "cell": "cells/E03d/fusion.json",
+       "page": "#c-E03d-fusion"
       }
      ]
     },
@@ -1616,7 +1611,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 358
+   "cells": 359
   },
   {
    "code": "no-history-in-file",
@@ -1724,11 +1719,6 @@
    "cells": 2
   },
   {
-   "code": "sc-replay-shape",
-   "owner": "SolidCraft",
-   "cells": 2
-  },
-  {
    "code": "drawing-not-decoded",
    "owner": "cadmpeg decode",
    "cells": 1
@@ -1741,6 +1731,11 @@
   {
    "code": "no-reference-shape",
    "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
+   "code": "sc-replay-shape",
+   "owner": "SolidCraft",
    "cells": 1
   },
   {
