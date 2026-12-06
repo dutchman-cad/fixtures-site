@@ -18,10 +18,10 @@
   "index": null
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "model-check-fails",
+  "owner": "cadmpeg decode",
+  "title": "Read model fails its checks",
+  "explain": "cadmpeg read the file, but its model of it fails internal consistency checks.",
   "text": null
  },
  "others": [],

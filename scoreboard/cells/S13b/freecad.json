@@ -18,10 +18,10 @@
   "index": null
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "no-history-in-file",
+  "owner": "builder",
+  "title": "File carries no feature history",
+  "explain": "The fixture file holds a shape but no feature history, so there is nothing to rebuild.",
   "text": null
  },
  "others": [],
