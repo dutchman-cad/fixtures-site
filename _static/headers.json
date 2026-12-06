@@ -130,6 +130,17 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/nx/": {
+   "cache-control": "no-cache",
+   "content-type": "text/html; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/nx/FixtureBuilderNX.py": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilderNX.py\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/onshape/": {
    "cache-control": "no-cache",
    "content-type": "text/html; charset=utf-8",
@@ -6418,6 +6429,10 @@
   },
   "/builders/inventor/README.md": {
    "location": "/builders/inventor/",
+   "status": 301
+  },
+  "/builders/nx/README.md": {
+   "location": "/builders/nx/",
    "status": 301
   },
   "/builders/onshape/README.md": {
