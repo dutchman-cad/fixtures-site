@@ -13,12 +13,15 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "hole, simple drilled, through all",
+  "index": 4
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "hole-unresolved",
+  "owner": "Dutchman mapping",
+  "title": "Hole placement not resolved",
+  "explain": "The hole's face, end or placement cannot be resolved against the model.",
   "text": null
  },
  "others": [],
