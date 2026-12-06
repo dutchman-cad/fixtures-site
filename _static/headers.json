@@ -3977,6 +3977,12 @@
   "/scoreboard/cells/P18a/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P20a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P20b/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/S01a/creo.json": {
    "cache-control": "public, max-age=300"
   },
