@@ -13,10 +13,7 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "cosmetic thread",
-  "index": 5
- },
+ "first_stop": null,
  "reason": {
   "code": "unclassified",
   "owner": "unclassified",
