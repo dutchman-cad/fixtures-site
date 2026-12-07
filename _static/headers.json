@@ -27,6 +27,17 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/catia/": {
+   "cache-control": "no-cache",
+   "content-type": "text/html; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/catia/FixtureBuilder.CATScript": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilder.CATScript\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/coverage.json": {
    "cache-control": "no-cache",
    "content-type": "application/json",
@@ -6413,6 +6424,10 @@
  "redirects": {
   "/builders/alibre/README.md": {
    "location": "/builders/alibre/",
+   "status": 301
+  },
+  "/builders/catia/README.md": {
+   "location": "/builders/catia/",
    "status": 301
   },
   "/builders/creo/README.md": {
