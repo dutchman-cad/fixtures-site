@@ -38,6 +38,12 @@
    "total": 3
   },
   {
+   "app": "solidworks-2027",
+   "status": "Partial history",
+   "rebuilt": 2,
+   "total": 3
+  },
+  {
    "app": "solidworks-2024",
    "status": "Partial history",
    "rebuilt": 1,

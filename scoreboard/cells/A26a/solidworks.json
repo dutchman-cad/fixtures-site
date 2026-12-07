@@ -27,6 +27,12 @@
    "status": "Full history",
    "rebuilt": 4,
    "total": 4
+  },
+  {
+   "app": "solidworks-2027",
+   "status": "Full history",
+   "rebuilt": 2,
+   "total": 2
   }
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A26a-solidworks",

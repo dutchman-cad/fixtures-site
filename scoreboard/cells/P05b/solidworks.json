@@ -48,6 +48,12 @@
    "status": "Partial history",
    "rebuilt": 2,
    "total": 3
+  },
+  {
+   "app": "solidworks-2027",
+   "status": "Geometry only",
+   "rebuilt": 0,
+   "total": 3
   }
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P05b-solidworks",

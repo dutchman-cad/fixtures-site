@@ -33,6 +33,12 @@
    "status": "Full history",
    "rebuilt": 2,
    "total": 2
+  },
+  {
+   "app": "solidworks-2027",
+   "status": "Full history",
+   "rebuilt": 2,
+   "total": 2
   }
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P16a-solidworks",

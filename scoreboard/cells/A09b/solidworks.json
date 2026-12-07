@@ -42,6 +42,12 @@
    "status": "Partial history",
    "rebuilt": 3,
    "total": 5
+  },
+  {
+   "app": "solidworks-2027",
+   "status": "Partial history",
+   "rebuilt": 1,
+   "total": 5
   }
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A09b-solidworks",
