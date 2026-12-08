@@ -2856,6 +2856,36 @@
   "/scoreboard/cells/F42a/solidedge.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/F44a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F44b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F46a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F46b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F46c/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F47a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F47b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F47c/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F50a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F50b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/M01a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
