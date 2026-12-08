@@ -24,7 +24,14 @@
   "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
   "text": null
  },
- "others": [],
+ "others": [
+  {
+   "app": "alibre-29",
+   "status": "Partial history",
+   "rebuilt": 1,
+   "total": 9
+  }
+ ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P15a-alibre",
  "downloads": []
 }

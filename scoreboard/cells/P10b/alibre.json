@@ -24,7 +24,14 @@
   "explain": "The fixture file holds a shape but no feature history, so there is nothing to rebuild.",
   "text": null
  },
- "others": [],
+ "others": [
+  {
+   "app": "alibre-29",
+   "status": "Geometry only",
+   "rebuilt": 0,
+   "total": 0
+  }
+ ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P10b-alibre",
  "downloads": []
 }

@@ -1844,12 +1844,47 @@
   },
   "alibre": {
    "name": "Alibre Design",
-   "cells": 46,
+   "cells": 77,
    "full": 0,
-   "stopped": 46,
+   "stopped": 77,
    "blockers": [
     {
      "rank": 1,
+     "code": "no-reader",
+     "owner": "cadmpeg decode",
+     "title": "No reader for this file type",
+     "explain": "Dutchman cannot open this kind of file yet, so no feature was even tried.",
+     "cells": 48,
+     "examples": [
+      {
+       "recipe": "A01a",
+       "cell": "cells/A01a/alibre.json",
+       "page": "#c-A01a-alibre"
+      },
+      {
+       "recipe": "A01b",
+       "cell": "cells/A01b/alibre.json",
+       "page": "#c-A01b-alibre"
+      },
+      {
+       "recipe": "A01c",
+       "cell": "cells/A01c/alibre.json",
+       "page": "#c-A01c-alibre"
+      },
+      {
+       "recipe": "A01d",
+       "cell": "cells/A01d/alibre.json",
+       "page": "#c-A01d-alibre"
+      },
+      {
+       "recipe": "A01e",
+       "cell": "cells/A01e/alibre.json",
+       "page": "#c-A01e-alibre"
+      }
+     ]
+    },
+    {
+     "rank": 2,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
@@ -1880,41 +1915,6 @@
        "recipe": "P03a",
        "cell": "cells/P03a/alibre.json",
        "page": "#c-P03a-alibre"
-      }
-     ]
-    },
-    {
-     "rank": 2,
-     "code": "no-reader",
-     "owner": "cadmpeg decode",
-     "title": "No reader for this file type",
-     "explain": "Dutchman cannot open this kind of file yet, so no feature was even tried.",
-     "cells": 17,
-     "examples": [
-      {
-       "recipe": "A01a",
-       "cell": "cells/A01a/alibre.json",
-       "page": "#c-A01a-alibre"
-      },
-      {
-       "recipe": "A01b",
-       "cell": "cells/A01b/alibre.json",
-       "page": "#c-A01b-alibre"
-      },
-      {
-       "recipe": "A01c",
-       "cell": "cells/A01c/alibre.json",
-       "page": "#c-A01c-alibre"
-      },
-      {
-       "recipe": "A01d",
-       "cell": "cells/A01d/alibre.json",
-       "page": "#c-A01d-alibre"
-      },
-      {
-       "recipe": "A01e",
-       "cell": "cells/A01e/alibre.json",
-       "page": "#c-A01e-alibre"
       }
      ]
     },
@@ -2053,6 +2053,11 @@
    "cells": 72
   },
   {
+   "code": "no-reader",
+   "owner": "cadmpeg decode",
+   "cells": 48
+  },
+  {
    "code": "model-check-fails",
    "owner": "cadmpeg decode",
    "cells": 34
@@ -2076,11 +2081,6 @@
    "code": "feature-not-mapped",
    "owner": "Dutchman mapping",
    "cells": 20
-  },
-  {
-   "code": "no-reader",
-   "owner": "cadmpeg decode",
-   "cells": 17
   },
   {
    "code": "edge-identity",
