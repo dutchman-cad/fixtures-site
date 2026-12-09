@@ -1250,36 +1250,6 @@
    "content-type": "image/png",
    "x-content-type-options": "nosniff"
   },
-  "/drawings/volunteer/P01a-cvl.pdf": {
-   "cache-control": "no-cache",
-   "content-type": "application/pdf",
-   "x-content-type-options": "nosniff"
-  },
-  "/drawings/volunteer/P01b-cvl.pdf": {
-   "cache-control": "no-cache",
-   "content-type": "application/pdf",
-   "x-content-type-options": "nosniff"
-  },
-  "/drawings/volunteer/P02a-cvl.pdf": {
-   "cache-control": "no-cache",
-   "content-type": "application/pdf",
-   "x-content-type-options": "nosniff"
-  },
-  "/drawings/volunteer/P02b-cvl.pdf": {
-   "cache-control": "no-cache",
-   "content-type": "application/pdf",
-   "x-content-type-options": "nosniff"
-  },
-  "/drawings/volunteer/P03a-cvl.pdf": {
-   "cache-control": "no-cache",
-   "content-type": "application/pdf",
-   "x-content-type-options": "nosniff"
-  },
-  "/drawings/volunteer/P03b-cvl.pdf": {
-   "cache-control": "no-cache",
-   "content-type": "application/pdf",
-   "x-content-type-options": "nosniff"
-  },
   "/og.png": {
    "cache-control": "public, max-age=86400",
    "content-type": "image/png"
