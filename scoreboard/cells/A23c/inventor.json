@@ -15,7 +15,14 @@
  "stopped": false,
  "first_stop": null,
  "reason": null,
- "others": [],
+ "others": [
+  {
+   "app": "inventor-2025",
+   "status": "Failing",
+   "rebuilt": 0,
+   "total": 0
+  }
+ ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A23c-inventor",
  "downloads": []
 }

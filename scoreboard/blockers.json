@@ -205,6 +205,12 @@
    "title": "Sheet-metal profile not supported",
    "explain": "A sheet-metal flange whose profile is native, not sketch lines and arcs, is not mapped yet."
   },
+  "sketch-no-curve": {
+   "code": "sketch-no-curve",
+   "owner": "Dutchman mapping",
+   "title": "Sketch curve not resolved",
+   "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft."
+  },
   "sweep-path": {
    "code": "sweep-path",
    "owner": "Dutchman mapping",
@@ -234,8 +240,8 @@
   "inventor": {
    "name": "Inventor",
    "cells": 215,
-   "full": 144,
-   "stopped": 71,
+   "full": 141,
+   "stopped": 74,
    "blockers": [
     {
      "rank": 1,
@@ -243,7 +249,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 51,
+     "cells": 55,
      "examples": [
       {
        "recipe": "P04d",
@@ -256,19 +262,19 @@
        "page": "#c-P04e-inventor"
       },
       {
-       "recipe": "P14a",
-       "cell": "cells/P14a/inventor.json",
-       "page": "#c-P14a-inventor"
+       "recipe": "P10a",
+       "cell": "cells/P10a/inventor.json",
+       "page": "#c-P10a-inventor"
       },
       {
-       "recipe": "P14b",
-       "cell": "cells/P14b/inventor.json",
-       "page": "#c-P14b-inventor"
+       "recipe": "P10b",
+       "cell": "cells/P10b/inventor.json",
+       "page": "#c-P10b-inventor"
       },
       {
-       "recipe": "X10c",
-       "cell": "cells/X10c/inventor.json",
-       "page": "#c-X10c-inventor"
+       "recipe": "P11a",
+       "cell": "cells/P11a/inventor.json",
+       "page": "#c-P11a-inventor"
       }
      ]
     },
@@ -424,21 +430,16 @@
     },
     {
      "rank": 8,
-     "code": "shape-differs",
-     "owner": "unclassified",
-     "title": "Every feature rebuilt, shape differs",
-     "explain": "All features rebuilt, yet the written shape differs from the original; the cause is not traced yet.",
-     "cells": 2,
+     "code": "sketch-no-curve",
+     "owner": "Dutchman mapping",
+     "title": "Sketch curve not resolved",
+     "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft.",
+     "cells": 1,
      "examples": [
       {
-       "recipe": "P11a",
-       "cell": "cells/P11a/inventor.json",
-       "page": "#c-P11a-inventor"
-      },
-      {
-       "recipe": "P11b",
-       "cell": "cells/P11b/inventor.json",
-       "page": "#c-P11b-inventor"
+       "recipe": "X09a",
+       "cell": "cells/X09a/inventor.json",
+       "page": "#c-X09a-inventor"
       }
      ]
     }
@@ -2035,7 +2036,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 182
+   "cells": 186
   },
   {
    "code": "unclassified",
@@ -2143,11 +2144,6 @@
    "cells": 3
   },
   {
-   "code": "shape-differs",
-   "owner": "unclassified",
-   "cells": 3
-  },
-  {
    "code": "assembly-no-parts",
    "owner": "Dutchman mapping",
    "cells": 2
@@ -2179,6 +2175,16 @@
   },
   {
    "code": "extrude-unsupported",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
+   "code": "shape-differs",
+   "owner": "unclassified",
+   "cells": 1
+  },
+  {
+   "code": "sketch-no-curve",
    "owner": "Dutchman mapping",
    "cells": 1
   },

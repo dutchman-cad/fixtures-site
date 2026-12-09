@@ -26,6 +26,12 @@
  },
  "others": [
   {
+   "app": "inventor-2025",
+   "status": "Partial history",
+   "rebuilt": 2,
+   "total": 5
+  },
+  {
    "app": "inventor-2026",
    "status": "Partial history",
    "rebuilt": 2,

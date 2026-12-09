@@ -3,27 +3,30 @@
  "recipe": "P11a",
  "program": "inventor",
  "program_name": "Inventor",
- "app": "inventor-2025",
+ "app": "inventor-2016",
  "status": "Partial history",
  "numbers_only": true,
  "features": {
-  "rebuilt": 3,
+  "rebuilt": 2,
   "total": 3
  },
- "matches": false,
- "wrong_bodies": 1,
+ "matches": null,
+ "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "native feature",
+  "index": 3
+ },
  "reason": {
-  "code": "shape-differs",
-  "owner": "unclassified",
-  "title": "Every feature rebuilt, shape differs",
-  "explain": "All features rebuilt, yet the written shape differs from the original; the cause is not traced yet.",
+  "code": "native-not-mapped",
+  "owner": "cadmpeg decode",
+  "title": "Native feature not read",
+  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
   "text": null
  },
  "others": [
   {
-   "app": "inventor-2016",
+   "app": "inventor-2025",
    "status": "Partial history",
    "rebuilt": 2,
    "total": 3

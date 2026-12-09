@@ -26,6 +26,12 @@
  },
  "others": [
   {
+   "app": "inventor-2025",
+   "status": "Failing",
+   "rebuilt": 0,
+   "total": 2
+  },
+  {
    "app": "inventor-2026",
    "status": "Failing",
    "rebuilt": 0,

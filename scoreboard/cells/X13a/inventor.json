@@ -17,6 +17,12 @@
  "reason": null,
  "others": [
   {
+   "app": "inventor-2025",
+   "status": "Full history",
+   "rebuilt": 2,
+   "total": 2
+  },
+  {
    "app": "inventor-2026",
    "status": "Full history",
    "rebuilt": 2,

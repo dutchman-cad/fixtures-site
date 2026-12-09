@@ -18,9 +18,9 @@
  "others": [
   {
    "app": "inventor-2025",
-   "status": "Full history",
-   "rebuilt": 4,
-   "total": 4
+   "status": "Failing",
+   "rebuilt": 0,
+   "total": 0
   }
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A09b-inventor",
