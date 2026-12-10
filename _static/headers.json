@@ -4098,13 +4098,25 @@
   "/scoreboard/cells/P18a/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P18a/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P19a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P19a/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/P20a/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P20a/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P20b/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P20b/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/P21a/inventor.json": {
@@ -4867,6 +4879,36 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/W02g/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W03a/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W03b/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W03c/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W03d/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W03e/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W03f/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W03g/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W04a/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W04b/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/W04c/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/X01a/freecad.json": {
