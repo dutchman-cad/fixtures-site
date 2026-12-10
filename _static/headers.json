@@ -4107,6 +4107,33 @@
   "/scoreboard/cells/P20b/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P21a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P21b/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P22a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P22b/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P22c/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P23a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P23b/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P23c/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P24a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/S01a/creo.json": {
    "cache-control": "public, max-age=300"
   },
