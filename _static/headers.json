@@ -8,7 +8,7 @@
   },
   "/booklet.pdf": {
    "cache-control": "no-cache",
-   "content-disposition": "attachment; filename=\"cad-fixture-recipes-v1.91.pdf\"",
+   "content-disposition": "attachment; filename=\"cad-fixture-recipes-v1.92.pdf\"",
    "content-type": "application/pdf"
   },
   "/builders/": {
