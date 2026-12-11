@@ -442,7 +442,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 44,
+     "cells": 43,
      "examples": [
       {
        "recipe": "S02a",
@@ -738,6 +738,26 @@
     },
     {
      "rank": 12,
+     "code": "sc-replay-position",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body sits elsewhere",
+     "explain": "SolidCraft's replay put a body in a different place than the original.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "F14d",
+       "cell": "cells/F14d/fusion.json",
+       "page": "#c-F14d-fusion"
+      },
+      {
+       "recipe": "F44b",
+       "cell": "cells/F44b/fusion.json",
+       "page": "#c-F44b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 13,
      "code": "extrude-unsupported",
      "owner": "Dutchman mapping",
      "title": "Extrude kind not supported",
@@ -752,7 +772,7 @@
      ]
     },
     {
-     "rank": 13,
+     "rank": 14,
      "code": "hole-unresolved",
      "owner": "Dutchman mapping",
      "title": "Hole placement not resolved",
@@ -767,7 +787,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 15,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -782,7 +802,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 16,
      "code": "revolve-to-plane",
      "owner": "Dutchman mapping",
      "title": "Revolve to plane not supported",
@@ -797,7 +817,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 17,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -808,21 +828,6 @@
        "recipe": "F15b",
        "cell": "cells/F15b/fusion.json",
        "page": "#c-F15b-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 17,
-     "code": "sc-replay-position",
-     "owner": "SolidCraft",
-     "title": "Rebuilt body sits elsewhere",
-     "explain": "SolidCraft's replay put a body in a different place than the original.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "F14d",
-       "cell": "cells/F14d/fusion.json",
-       "page": "#c-F14d-fusion"
       }
      ]
     },
@@ -1941,7 +1946,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 418
+   "cells": 417
   },
   {
    "code": "native-not-mapped",
@@ -2009,13 +2014,13 @@
    "cells": 6
   },
   {
-   "code": "pattern-unsupported",
-   "owner": "Dutchman mapping",
-   "cells": 5
-  },
-  {
    "code": "sc-replay-position",
    "owner": "SolidCraft",
+   "cells": 6
+  },
+  {
+   "code": "pattern-unsupported",
+   "owner": "Dutchman mapping",
    "cells": 5
   },
   {
@@ -2129,7 +2134,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-11T10:52:37+00:00",
- "measured_at": "2026-12-11T10:31:00.757363Z",
+ "generated": "2026-12-11T11:06:09+00:00",
+ "measured_at": "2026-12-11T11:00:45.720695Z",
  "dutchman": "0.5.2"
 }
