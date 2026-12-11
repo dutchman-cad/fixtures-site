@@ -13,21 +13,18 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "sketch",
-  "index": 1
- },
+ "first_stop": null,
  "reason": {
-  "code": "sc-step-import-empty",
-  "owner": "SolidCraft",
-  "title": "SolidCraft imported no body",
-  "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P23b-inventor",
  "downloads": [],
- "generated": "2026-12-11T06:54:58+00:00",
+ "generated": "2026-12-11T07:04:09+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1",
  "solidcraft": "0.52.0"

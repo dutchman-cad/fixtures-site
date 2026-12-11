@@ -13,21 +13,18 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "chamfer, distance group",
-  "index": 3
- },
+ "first_stop": null,
  "reason": {
-  "code": "face-edge-ref",
-  "owner": "cadmpeg decode",
-  "title": "Face or edge reference not resolved",
-  "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P05b-freecad",
  "downloads": [],
- "generated": "2026-12-11T06:54:58+00:00",
+ "generated": "2026-12-11T07:04:09+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1",
  "solidcraft": "0.52.0"
