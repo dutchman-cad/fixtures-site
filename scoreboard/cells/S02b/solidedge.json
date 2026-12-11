@@ -7,28 +7,25 @@
  "status": "Partial history",
  "numbers_only": true,
  "features": {
-  "rebuilt": 1,
-  "total": 3
+  "rebuilt": 2,
+  "total": 4
  },
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "native feature",
-  "index": 2
- },
+ "first_stop": null,
  "reason": {
-  "code": "native-not-mapped",
-  "owner": "cadmpeg decode",
-  "title": "Native feature not read",
-  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-S02b-solidedge",
  "downloads": [],
- "generated": "2026-12-11T10:20:17+00:00",
- "measured_at": "2026-12-11T09:30:53.601525Z",
- "dutchman": "0.5.2 (1400 of 1963 files; the rest carried from an earlier release)",
+ "generated": "2026-12-11T10:34:37+00:00",
+ "measured_at": "2026-12-11T10:31:00.757363Z",
+ "dutchman": "0.5.2",
  "solidcraft": "0.52.0"
 }
