@@ -15,16 +15,16 @@
  "stopped": true,
  "first_stop": null,
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "assembly-history-unchecked",
+  "owner": "Dutchman mapping",
+  "title": "Assembly history not fully checked",
+  "explain": "Dutchman has not checked every part's history in SolidCraft, so the assembly's rebuilt history is not fully verified.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A03b-freecad",
  "downloads": [],
- "generated": "2026-12-11T05:38:32+00:00",
+ "generated": "2026-12-11T05:52:58+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1",
  "solidcraft": "0.52.0"

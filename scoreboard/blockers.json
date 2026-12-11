@@ -37,6 +37,12 @@
   }
  ],
  "reasons": {
+  "assembly-history-unchecked": {
+   "code": "assembly-history-unchecked",
+   "owner": "Dutchman mapping",
+   "title": "Assembly history not fully checked",
+   "explain": "Dutchman has not checked every part's history in SolidCraft, so the assembly's rebuilt history is not fully verified."
+  },
   "assembly-no-parts": {
    "code": "assembly-no-parts",
    "owner": "Dutchman mapping",
@@ -61,6 +67,12 @@
    "title": "Chamfer not resolved",
    "explain": "The chamfer's dimensions cannot be resolved against the model yet."
   },
+  "cosmetic-thread-unresolved": {
+   "code": "cosmetic-thread-unresolved",
+   "owner": "Dutchman mapping",
+   "title": "Cosmetic thread dimensions unresolved",
+   "explain": "Dutchman needs a resolved diameter and pitch before it can map a cosmetic thread."
+  },
   "drawing-not-decoded": {
    "code": "drawing-not-decoded",
    "owner": "cadmpeg decode",
@@ -72,6 +84,12 @@
    "owner": "Dutchman mapping",
    "title": "Edge identity not resolved",
    "explain": "A fillet or chamfer edge cannot be tied back to geometry in the source file."
+  },
+  "extrude-cylinder-end": {
+   "code": "extrude-cylinder-end",
+   "owner": "Dutchman mapping",
+   "title": "Extrude to cylinder not supported",
+   "explain": "Dutchman cannot map an extrude ending at part of a cylinder yet."
   },
   "extrude-unsupported": {
    "code": "extrude-unsupported",
@@ -157,6 +175,18 @@
    "title": "Pattern not supported",
    "explain": "The pattern repeats nothing, has no resolved direction, or repeats a body Dutchman cannot name."
   },
+  "plate-not-square": {
+   "code": "plate-not-square",
+   "owner": "Dutchman mapping",
+   "title": "Angled plate not supported",
+   "explain": "Dutchman cannot map a plate that is not square to the base sheet yet."
+  },
+  "revolve-to-plane": {
+   "code": "revolve-to-plane",
+   "owner": "Dutchman mapping",
+   "title": "Revolve to plane not supported",
+   "explain": "Dutchman cannot map a revolve ending at a plane yet."
+  },
   "revolve-unresolved": {
    "code": "revolve-unresolved",
    "owner": "Dutchman mapping",
@@ -211,11 +241,35 @@
    "title": "Sketch curve not resolved",
    "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft."
   },
+  "sketch-plane-unsupported": {
+   "code": "sketch-plane-unsupported",
+   "owner": "Dutchman mapping",
+   "title": "Sketch plane or curves unstated",
+   "explain": "Dutchman cannot map a sketch whose plane or 3D curves are not stated by the source yet."
+  },
+  "source-feature-suppressed": {
+   "code": "source-feature-suppressed",
+   "owner": "builder",
+   "title": "Requested feature is suppressed",
+   "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault."
+  },
+  "sweep-boundary-unresolved": {
+   "code": "sweep-boundary-unresolved",
+   "owner": "Dutchman mapping",
+   "title": "Sweep boundary not resolved",
+   "explain": "Dutchman needs resolved profile boundary samples before it can map a sweep ending at a shape."
+  },
   "sweep-path": {
    "code": "sweep-path",
    "owner": "Dutchman mapping",
    "title": "Sweep path not resolved",
    "explain": "The sweep has no path, or its path or swept shape cannot be resolved."
+  },
+  "thin-extrude-thickness": {
+   "code": "thin-extrude-thickness",
+   "owner": "Dutchman mapping",
+   "title": "Thin extrude thickness unresolved",
+   "explain": "Dutchman has not decoded the wall thickness needed to map this thin extrude yet."
   },
   "thread-unsupported": {
    "code": "thread-unsupported",
@@ -280,41 +334,6 @@
     },
     {
      "rank": 2,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 8,
-     "examples": [
-      {
-       "recipe": "P04f",
-       "cell": "cells/P04f/inventor.json",
-       "page": "#c-P04f-inventor"
-      },
-      {
-       "recipe": "P04g",
-       "cell": "cells/P04g/inventor.json",
-       "page": "#c-P04g-inventor"
-      },
-      {
-       "recipe": "P04h",
-       "cell": "cells/P04h/inventor.json",
-       "page": "#c-P04h-inventor"
-      },
-      {
-       "recipe": "P17a",
-       "cell": "cells/P17a/inventor.json",
-       "page": "#c-P17a-inventor"
-      },
-      {
-       "recipe": "P17c",
-       "cell": "cells/P17c/inventor.json",
-       "page": "#c-P17c-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 3,
      "code": "body-reference-missing",
      "owner": "Dutchman mapping",
      "title": "Body or topology reference missing",
@@ -349,7 +368,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 3,
      "code": "sc-step-import-empty",
      "owner": "SolidCraft",
      "title": "SolidCraft imported no body",
@@ -384,7 +403,7 @@
      ]
     },
     {
-     "rank": 5,
+     "rank": 4,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -419,6 +438,36 @@
      ]
     },
     {
+     "rank": 5,
+     "code": "cosmetic-thread-unresolved",
+     "owner": "Dutchman mapping",
+     "title": "Cosmetic thread dimensions unresolved",
+     "explain": "Dutchman needs a resolved diameter and pitch before it can map a cosmetic thread.",
+     "cells": 4,
+     "examples": [
+      {
+       "recipe": "P17a",
+       "cell": "cells/P17a/inventor.json",
+       "page": "#c-P17a-inventor"
+      },
+      {
+       "recipe": "P17c",
+       "cell": "cells/P17c/inventor.json",
+       "page": "#c-P17c-inventor"
+      },
+      {
+       "recipe": "P17e",
+       "cell": "cells/P17e/inventor.json",
+       "page": "#c-P17e-inventor"
+      },
+      {
+       "recipe": "P17f",
+       "cell": "cells/P17f/inventor.json",
+       "page": "#c-P17f-inventor"
+      }
+     ]
+    },
+    {
      "rank": 6,
      "code": "chamfer-unresolved",
      "owner": "Dutchman mapping",
@@ -445,6 +494,31 @@
     },
     {
      "rank": 7,
+     "code": "source-feature-suppressed",
+     "owner": "builder",
+     "title": "Requested feature is suppressed",
+     "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "P04f",
+       "cell": "cells/P04f/inventor.json",
+       "page": "#c-P04f-inventor"
+      },
+      {
+       "recipe": "P04g",
+       "cell": "cells/P04g/inventor.json",
+       "page": "#c-P04g-inventor"
+      },
+      {
+       "recipe": "P04h",
+       "cell": "cells/P04h/inventor.json",
+       "page": "#c-P04h-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 8,
      "code": "assembly-no-parts",
      "owner": "Dutchman mapping",
      "title": "Assembly places no parts",
@@ -464,7 +538,22 @@
      ]
     },
     {
-     "rank": 8,
+     "rank": 9,
+     "code": "plate-not-square",
+     "owner": "Dutchman mapping",
+     "title": "Angled plate not supported",
+     "explain": "Dutchman cannot map a plate that is not square to the base sheet yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "S02e",
+       "cell": "cells/S02e/inventor.json",
+       "page": "#c-S02e-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 10,
      "code": "sketch-no-curve",
      "owner": "Dutchman mapping",
      "title": "Sketch curve not resolved",
@@ -593,41 +682,6 @@
     },
     {
      "rank": 4,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 8,
-     "examples": [
-      {
-       "recipe": "X11a",
-       "cell": "cells/X11a/fusion.json",
-       "page": "#c-X11a-fusion"
-      },
-      {
-       "recipe": "X11b",
-       "cell": "cells/X11b/fusion.json",
-       "page": "#c-X11b-fusion"
-      },
-      {
-       "recipe": "E02e",
-       "cell": "cells/E02e/fusion.json",
-       "page": "#c-E02e-fusion"
-      },
-      {
-       "recipe": "F14d",
-       "cell": "cells/F14d/fusion.json",
-       "page": "#c-F14d-fusion"
-      },
-      {
-       "recipe": "F15f",
-       "cell": "cells/F15f/fusion.json",
-       "page": "#c-F15f-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 5,
      "code": "base-feature-empty",
      "owner": "Dutchman mapping",
      "title": "Base feature gives no solid",
@@ -662,7 +716,7 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 5,
      "code": "fillet-unsupported",
      "owner": "Dutchman mapping",
      "title": "Fillet kind not supported",
@@ -697,7 +751,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 6,
      "code": "feature-not-mapped",
      "owner": "Dutchman mapping",
      "title": "Feature not mapped yet",
@@ -718,6 +772,26 @@
        "recipe": "F21c",
        "cell": "cells/F21c/fusion.json",
        "page": "#c-F21c-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 7,
+     "code": "extrude-cylinder-end",
+     "owner": "Dutchman mapping",
+     "title": "Extrude to cylinder not supported",
+     "explain": "Dutchman cannot map an extrude ending at part of a cylinder yet.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "X11a",
+       "cell": "cells/X11a/fusion.json",
+       "page": "#c-X11a-fusion"
+      },
+      {
+       "recipe": "X11b",
+       "cell": "cells/X11b/fusion.json",
+       "page": "#c-X11b-fusion"
       }
      ]
     },
@@ -803,6 +877,26 @@
     },
     {
      "rank": 12,
+     "code": "sc-replay-position",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body sits elsewhere",
+     "explain": "SolidCraft's replay put a body in a different place than the original.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "F14d",
+       "cell": "cells/F14d/fusion.json",
+       "page": "#c-F14d-fusion"
+      },
+      {
+       "recipe": "F44b",
+       "cell": "cells/F44b/fusion.json",
+       "page": "#c-F44b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 13,
      "code": "sheet-metal-unsupported",
      "owner": "Dutchman mapping",
      "title": "Sheet-metal profile not supported",
@@ -822,7 +916,22 @@
      ]
     },
     {
-     "rank": 13,
+     "rank": 14,
+     "code": "assembly-history-unchecked",
+     "owner": "Dutchman mapping",
+     "title": "Assembly history not fully checked",
+     "explain": "Dutchman has not checked every part's history in SolidCraft, so the assembly's rebuilt history is not fully verified.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "F26a",
+       "cell": "cells/F26a/fusion.json",
+       "page": "#c-F26a-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 15,
      "code": "extrude-unsupported",
      "owner": "Dutchman mapping",
      "title": "Extrude kind not supported",
@@ -837,7 +946,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 16,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -852,7 +961,22 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 17,
+     "code": "revolve-to-plane",
+     "owner": "Dutchman mapping",
+     "title": "Revolve to plane not supported",
+     "explain": "Dutchman cannot map a revolve ending at a plane yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "F15f",
+       "cell": "cells/F15f/fusion.json",
+       "page": "#c-F15f-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 18,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -867,7 +991,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 19,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -882,7 +1006,7 @@
      ]
     },
     {
-     "rank": 17,
+     "rank": 20,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -897,7 +1021,37 @@
      ]
     },
     {
-     "rank": 18,
+     "rank": 21,
+     "code": "sweep-boundary-unresolved",
+     "owner": "Dutchman mapping",
+     "title": "Sweep boundary not resolved",
+     "explain": "Dutchman needs resolved profile boundary samples before it can map a sweep ending at a shape.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "E02e",
+       "cell": "cells/E02e/fusion.json",
+       "page": "#c-E02e-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 22,
+     "code": "thin-extrude-thickness",
+     "owner": "Dutchman mapping",
+     "title": "Thin extrude thickness unresolved",
+     "explain": "Dutchman has not decoded the wall thickness needed to map this thin extrude yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "F20d",
+       "cell": "cells/F20d/fusion.json",
+       "page": "#c-F20d-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 23,
      "code": "thread-unsupported",
      "owner": "Dutchman mapping",
      "title": "Modeled thread not supported",
@@ -912,7 +1066,7 @@
      ]
     },
     {
-     "rank": 19,
+     "rank": 24,
      "code": "undecoded-pattern",
      "owner": "cadmpeg decode",
      "title": "Repeat not decoded",
@@ -1319,10 +1473,10 @@
    "blockers": [
     {
      "rank": 1,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "code": "sketch-plane-unsupported",
+     "owner": "Dutchman mapping",
+     "title": "Sketch plane or curves unstated",
+     "explain": "Dutchman cannot map a sketch whose plane or 3D curves are not stated by the source yet.",
      "cells": 26,
      "examples": [
       {
@@ -1575,10 +1729,10 @@
     },
     {
      "rank": 2,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "code": "assembly-history-unchecked",
+     "owner": "Dutchman mapping",
+     "title": "Assembly history not fully checked",
+     "explain": "Dutchman has not checked every part's history in SolidCraft, so the assembly's rebuilt history is not fully verified.",
      "cells": 24,
      "examples": [
       {
@@ -2094,10 +2248,10 @@
     },
     {
      "rank": 2,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "code": "assembly-history-unchecked",
+     "owner": "Dutchman mapping",
+     "title": "Assembly history not fully checked",
+     "explain": "Dutchman has not checked every part's history in SolidCraft, so the assembly's rebuilt history is not fully verified.",
      "cells": 2,
      "examples": [
       {
@@ -2129,14 +2283,14 @@
    "cells": 199
   },
   {
-   "code": "unclassified",
-   "owner": "unclassified",
-   "cells": 156
-  },
-  {
    "code": "no-history-in-file",
    "owner": "builder",
    "cells": 138
+  },
+  {
+   "code": "unclassified",
+   "owner": "unclassified",
+   "cells": 88
   },
   {
    "code": "face-edge-ref",
@@ -2162,6 +2316,16 @@
    "code": "revolve-unresolved",
    "owner": "Dutchman mapping",
    "cells": 33
+  },
+  {
+   "code": "assembly-history-unchecked",
+   "owner": "Dutchman mapping",
+   "cells": 27
+  },
+  {
+   "code": "sketch-plane-unsupported",
+   "owner": "Dutchman mapping",
+   "cells": 26
   },
   {
    "code": "hole-unresolved",
@@ -2209,6 +2373,11 @@
    "cells": 7
   },
   {
+   "code": "sc-replay-position",
+   "owner": "SolidCraft",
+   "cells": 7
+  },
+  {
    "code": "sc-step-import-empty",
    "owner": "SolidCraft",
    "cells": 6
@@ -2229,9 +2398,9 @@
    "cells": 5
   },
   {
-   "code": "sc-replay-position",
-   "owner": "SolidCraft",
-   "cells": 5
+   "code": "cosmetic-thread-unresolved",
+   "owner": "Dutchman mapping",
+   "cells": 4
   },
   {
    "code": "no-reference-shape",
@@ -2239,7 +2408,17 @@
    "cells": 3
   },
   {
+   "code": "source-feature-suppressed",
+   "owner": "builder",
+   "cells": 3
+  },
+  {
    "code": "assembly-no-parts",
+   "owner": "Dutchman mapping",
+   "cells": 2
+  },
+  {
+   "code": "extrude-cylinder-end",
    "owner": "Dutchman mapping",
    "cells": 2
   },
@@ -2274,8 +2453,28 @@
    "cells": 1
   },
   {
+   "code": "plate-not-square",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
+   "code": "revolve-to-plane",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
    "code": "shape-differs",
    "owner": "unclassified",
+   "cells": 1
+  },
+  {
+   "code": "sweep-boundary-unresolved",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
+   "code": "thin-extrude-thickness",
+   "owner": "Dutchman mapping",
    "cells": 1
   },
   {
@@ -2289,7 +2488,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-11T05:38:32+00:00",
+ "generated": "2026-12-11T05:52:58+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1"
 }

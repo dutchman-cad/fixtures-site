@@ -18,16 +18,16 @@
   "index": 2
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "thin-extrude-thickness",
+  "owner": "Dutchman mapping",
+  "title": "Thin extrude thickness unresolved",
+  "explain": "Dutchman has not decoded the wall thickness needed to map this thin extrude yet.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F20d-fusion",
  "downloads": [],
- "generated": "2026-12-11T05:38:32+00:00",
+ "generated": "2026-12-11T05:52:58+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1",
  "solidcraft": "0.52.0"

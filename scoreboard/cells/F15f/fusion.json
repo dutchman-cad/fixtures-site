@@ -18,10 +18,10 @@
   "index": 2
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "revolve-to-plane",
+  "owner": "Dutchman mapping",
+  "title": "Revolve to plane not supported",
+  "explain": "Dutchman cannot map a revolve ending at a plane yet.",
   "text": null
  },
  "others": [
@@ -34,7 +34,7 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F15f-fusion",
  "downloads": [],
- "generated": "2026-12-11T05:38:32+00:00",
+ "generated": "2026-12-11T05:52:58+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1",
  "solidcraft": "0.52.0"

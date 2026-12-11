@@ -18,16 +18,16 @@
   "index": 1
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "sketch-plane-unsupported",
+  "owner": "Dutchman mapping",
+  "title": "Sketch plane or curves unstated",
+  "explain": "Dutchman cannot map a sketch whose plane or 3D curves are not stated by the source yet.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-S03e-creo",
  "downloads": [],
- "generated": "2026-12-11T05:38:32+00:00",
+ "generated": "2026-12-11T05:52:58+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1",
  "solidcraft": "0.52.0"

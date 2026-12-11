@@ -18,10 +18,10 @@
   "index": 4
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "extrude-cylinder-end",
+  "owner": "Dutchman mapping",
+  "title": "Extrude to cylinder not supported",
+  "explain": "Dutchman cannot map an extrude ending at part of a cylinder yet.",
   "text": null
  },
  "others": [
@@ -34,7 +34,7 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X11b-fusion",
  "downloads": [],
- "generated": "2026-12-11T05:38:32+00:00",
+ "generated": "2026-12-11T05:52:58+00:00",
  "measured_at": "2026-12-11T05:15:53.196848Z",
  "dutchman": "0.5.1",
  "solidcraft": "0.52.0"
