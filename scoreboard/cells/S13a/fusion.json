@@ -13,18 +13,21 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "hole, simple drilled, through all",
+  "index": 4
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "hole-unresolved",
+  "owner": "Dutchman mapping",
+  "title": "Hole placement not resolved",
+  "explain": "The hole's face, end or placement cannot be resolved against the model.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-S13a-fusion",
  "downloads": [],
- "generated": "2026-12-11T11:14:44+00:00",
+ "generated": "2026-12-11T11:23:15+00:00",
  "measured_at": "2026-12-11T11:00:45.720695Z",
  "dutchman": "0.5.2",
  "solidcraft": "0.52.0"

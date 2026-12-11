@@ -13,12 +13,15 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "sketch",
+  "index": 1
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "sketch-no-curve",
+  "owner": "Dutchman mapping",
+  "title": "Sketch curve not resolved",
+  "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft.",
   "text": null
  },
  "others": [
@@ -37,7 +40,7 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X09a-inventor",
  "downloads": [],
- "generated": "2026-12-11T11:14:44+00:00",
+ "generated": "2026-12-11T11:23:15+00:00",
  "measured_at": "2026-12-11T11:00:45.720695Z",
  "dutchman": "0.5.2",
  "solidcraft": "0.52.0"
