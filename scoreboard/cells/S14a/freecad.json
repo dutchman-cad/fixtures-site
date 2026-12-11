@@ -4,11 +4,11 @@
  "program": "freecad",
  "program_name": "FreeCAD",
  "app": "freecad-1.1.4",
- "status": "Failing",
+ "status": "Partial history",
  "numbers_only": true,
  "features": {
-  "rebuilt": 0,
-  "total": 0
+  "rebuilt": 2,
+  "total": 4
  },
  "matches": null,
  "wrong_bodies": null,
@@ -18,17 +18,17 @@
   "index": 3
  },
  "reason": {
-  "code": "scale-wrong",
-  "owner": "builder",
-  "title": "Builder output has the wrong scale",
-  "explain": "The exported shape is at a different scale than the recipe says, so the build is not used.",
+  "code": "native-not-mapped",
+  "owner": "cadmpeg decode",
+  "title": "Native feature not read",
+  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-S14a-freecad",
  "downloads": [],
- "generated": "2026-12-11T11:56:52+00:00",
- "measured_at": "2026-12-11T11:00:45.720695Z",
+ "generated": "2026-12-11T12:20:29+00:00",
+ "measured_at": "2026-12-11T12:15:46.192896Z",
  "dutchman": "0.5.2",
  "solidcraft": "0.52.0"
 }

@@ -229,12 +229,6 @@
    "title": "SolidCraft imported no body",
    "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies."
   },
-  "scale-wrong": {
-   "code": "scale-wrong",
-   "owner": "builder",
-   "title": "Builder output has the wrong scale",
-   "explain": "The exported shape is at a different scale than the recipe says, so the build is not used."
-  },
   "shape-differs": {
    "code": "shape-differs",
    "owner": "unclassified",
@@ -1701,16 +1695,16 @@
   "freecad": {
    "name": "FreeCAD",
    "cells": 238,
-   "full": 140,
-   "stopped": 98,
+   "full": 163,
+   "stopped": 75,
    "blockers": [
     {
      "rank": 1,
-     "code": "scale-wrong",
-     "owner": "builder",
-     "title": "Builder output has the wrong scale",
-     "explain": "The exported shape is at a different scale than the recipe says, so the build is not used.",
-     "cells": 32,
+     "code": "native-not-mapped",
+     "owner": "cadmpeg decode",
+     "title": "Native feature not read",
+     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+     "cells": 37,
      "examples": [
       {
        "recipe": "S02a",
@@ -1741,41 +1735,6 @@
     },
     {
      "rank": 2,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 24,
-     "examples": [
-      {
-       "recipe": "A01a",
-       "cell": "cells/A01a/freecad.json",
-       "page": "#c-A01a-freecad"
-      },
-      {
-       "recipe": "A01b",
-       "cell": "cells/A01b/freecad.json",
-       "page": "#c-A01b-freecad"
-      },
-      {
-       "recipe": "A01c",
-       "cell": "cells/A01c/freecad.json",
-       "page": "#c-A01c-freecad"
-      },
-      {
-       "recipe": "A01d",
-       "cell": "cells/A01d/freecad.json",
-       "page": "#c-A01d-freecad"
-      },
-      {
-       "recipe": "A01e",
-       "cell": "cells/A01e/freecad.json",
-       "page": "#c-A01e-freecad"
-      }
-     ]
-    },
-    {
-     "rank": 3,
      "code": "face-edge-ref",
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
@@ -1810,7 +1769,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 3,
      "code": "feature-not-mapped",
      "owner": "Dutchman mapping",
      "title": "Feature not mapped yet",
@@ -1845,37 +1804,7 @@
      ]
     },
     {
-     "rank": 5,
-     "code": "native-not-mapped",
-     "owner": "cadmpeg decode",
-     "title": "Native feature not read",
-     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 4,
-     "examples": [
-      {
-       "recipe": "S08a",
-       "cell": "cells/S08a/freecad.json",
-       "page": "#c-S08a-freecad"
-      },
-      {
-       "recipe": "S08b",
-       "cell": "cells/S08b/freecad.json",
-       "page": "#c-S08b-freecad"
-      },
-      {
-       "recipe": "N18a",
-       "cell": "cells/N18a/freecad.json",
-       "page": "#c-N18a-freecad"
-      },
-      {
-       "recipe": "N18b",
-       "cell": "cells/N18b/freecad.json",
-       "page": "#c-N18b-freecad"
-      }
-     ]
-    },
-    {
-     "rank": 6,
+     "rank": 4,
      "code": "base-feature-empty",
      "owner": "Dutchman mapping",
      "title": "Base feature gives no solid",
@@ -1895,7 +1824,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 5,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -1915,7 +1844,7 @@
      ]
     },
     {
-     "rank": 8,
+     "rank": 6,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -1935,7 +1864,7 @@
      ]
     },
     {
-     "rank": 9,
+     "rank": 7,
      "code": "sweep-path",
      "owner": "Dutchman mapping",
      "title": "Sweep path not resolved",
@@ -1955,7 +1884,7 @@
      ]
     },
     {
-     "rank": 10,
+     "rank": 8,
      "code": "model-check-fails",
      "owner": "cadmpeg decode",
      "title": "Read model fails its checks",
@@ -1970,7 +1899,7 @@
      ]
     },
     {
-     "rank": 11,
+     "rank": 9,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -1998,7 +1927,42 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 172,
+     "cells": 91,
+     "examples": [
+      {
+       "recipe": "X10f",
+       "cell": "cells/X10f/solidedge.json",
+       "page": "#c-X10f-solidedge"
+      },
+      {
+       "recipe": "E03e",
+       "cell": "cells/E03e/solidedge.json",
+       "page": "#c-E03e-solidedge"
+      },
+      {
+       "recipe": "S02a",
+       "cell": "cells/S02a/solidedge.json",
+       "page": "#c-S02a-solidedge"
+      },
+      {
+       "recipe": "S02b",
+       "cell": "cells/S02b/solidedge.json",
+       "page": "#c-S02b-solidedge"
+      },
+      {
+       "recipe": "S02c",
+       "cell": "cells/S02c/solidedge.json",
+       "page": "#c-S02c-solidedge"
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "code": "model-check-fails",
+     "owner": "cadmpeg decode",
+     "title": "Read model fails its checks",
+     "explain": "cadmpeg read the file, but its model of it fails internal consistency checks.",
+     "cells": 81,
      "examples": [
       {
        "recipe": "P01a",
@@ -2028,7 +1992,7 @@
      ]
     },
     {
-     "rank": 2,
+     "rank": 3,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
@@ -2063,7 +2027,7 @@
      ]
     },
     {
-     "rank": 3,
+     "rank": 4,
      "code": "parts-missing",
      "owner": "builder",
      "title": "Assembly parts not found",
@@ -2098,7 +2062,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 5,
      "code": "no-history-in-file",
      "owner": "builder",
      "title": "File carries no feature history",
@@ -2118,7 +2082,7 @@
      ]
     },
     {
-     "rank": 5,
+     "rank": 6,
      "code": "no-solids",
      "owner": "cadmpeg decode",
      "title": "No solids or surfaces read",
@@ -2310,81 +2274,46 @@
   "onshape": {
    "name": "Onshape",
    "cells": 50,
-   "full": 4,
-   "stopped": 46,
+   "full": 27,
+   "stopped": 23,
    "blockers": [
     {
      "rank": 1,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 31,
+     "code": "native-not-mapped",
+     "owner": "cadmpeg decode",
+     "title": "Native feature not read",
+     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+     "cells": 21,
      "examples": [
       {
-       "recipe": "P01a",
-       "cell": "cells/P01a/onshape.json",
-       "page": "#c-P01a-onshape"
+       "recipe": "P05e",
+       "cell": "cells/P05e/onshape.json",
+       "page": "#c-P05e-onshape"
       },
       {
-       "recipe": "P01b",
-       "cell": "cells/P01b/onshape.json",
-       "page": "#c-P01b-onshape"
+       "recipe": "P05f",
+       "cell": "cells/P05f/onshape.json",
+       "page": "#c-P05f-onshape"
       },
       {
-       "recipe": "P02a",
-       "cell": "cells/P02a/onshape.json",
-       "page": "#c-P02a-onshape"
+       "recipe": "P06a",
+       "cell": "cells/P06a/onshape.json",
+       "page": "#c-P06a-onshape"
       },
       {
-       "recipe": "P02b",
-       "cell": "cells/P02b/onshape.json",
-       "page": "#c-P02b-onshape"
+       "recipe": "P06b",
+       "cell": "cells/P06b/onshape.json",
+       "page": "#c-P06b-onshape"
       },
       {
-       "recipe": "P03a",
-       "cell": "cells/P03a/onshape.json",
-       "page": "#c-P03a-onshape"
+       "recipe": "P07a",
+       "cell": "cells/P07a/onshape.json",
+       "page": "#c-P07a-onshape"
       }
      ]
     },
     {
      "rank": 2,
-     "code": "native-not-mapped",
-     "owner": "cadmpeg decode",
-     "title": "Native feature not read",
-     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 13,
-     "examples": [
-      {
-       "recipe": "P10a",
-       "cell": "cells/P10a/onshape.json",
-       "page": "#c-P10a-onshape"
-      },
-      {
-       "recipe": "P10b",
-       "cell": "cells/P10b/onshape.json",
-       "page": "#c-P10b-onshape"
-      },
-      {
-       "recipe": "P11a",
-       "cell": "cells/P11a/onshape.json",
-       "page": "#c-P11a-onshape"
-      },
-      {
-       "recipe": "P11b",
-       "cell": "cells/P11b/onshape.json",
-       "page": "#c-P11b-onshape"
-      },
-      {
-       "recipe": "P13a",
-       "cell": "cells/P13a/onshape.json",
-       "page": "#c-P13a-onshape"
-      }
-     ]
-    },
-    {
-     "rank": 3,
      "code": "parts-placed-only",
      "owner": "Dutchman mapping",
      "title": "Parts placed as shapes only",
@@ -2415,14 +2344,19 @@
  },
  "overall": [
   {
-   "code": "unclassified",
-   "owner": "unclassified",
-   "cells": 231
-  },
-  {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 195
+   "cells": 236
+  },
+  {
+   "code": "unclassified",
+   "owner": "unclassified",
+   "cells": 95
+  },
+  {
+   "code": "model-check-fails",
+   "owner": "cadmpeg decode",
+   "cells": 84
   },
   {
    "code": "face-edge-ref",
@@ -2438,11 +2372,6 @@
    "code": "boolean-unresolved",
    "owner": "Dutchman mapping",
    "cells": 51
-  },
-  {
-   "code": "scale-wrong",
-   "owner": "builder",
-   "cells": 32
   },
   {
    "code": "sketch-plane-unsupported",
@@ -2540,11 +2469,6 @@
    "cells": 4
   },
   {
-   "code": "model-check-fails",
-   "owner": "cadmpeg decode",
-   "cells": 3
-  },
-  {
    "code": "no-reference-shape",
    "owner": "Dutchman mapping",
    "cells": 3
@@ -2635,7 +2559,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-11T11:56:52+00:00",
- "measured_at": "2026-12-11T11:00:45.720695Z",
+ "generated": "2026-12-11T12:20:29+00:00",
+ "measured_at": "2026-12-11T12:15:46.192896Z",
  "dutchman": "0.5.2"
 }

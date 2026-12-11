@@ -8,12 +8,15 @@
  "numbers_only": true,
  "features": {
   "rebuilt": 0,
-  "total": 7
+  "total": 0
  },
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "conversion",
+  "index": null
+ },
  "reason": {
   "code": "unclassified",
   "owner": "unclassified",
@@ -31,8 +34,8 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P12b-alibre",
  "downloads": [],
- "generated": "2026-12-11T11:56:52+00:00",
- "measured_at": "2026-12-11T11:00:45.720695Z",
+ "generated": "2026-12-11T12:20:29+00:00",
+ "measured_at": "2026-12-11T12:15:46.192896Z",
  "dutchman": "0.5.2",
  "solidcraft": "0.52.0"
 }
