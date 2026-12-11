@@ -239,9 +239,9 @@
  "programs": {
   "inventor": {
    "name": "Inventor",
-   "cells": 237,
-   "full": 150,
-   "stopped": 87,
+   "cells": 250,
+   "full": 153,
+   "stopped": 97,
    "blockers": [
     {
      "rank": 1,
@@ -249,7 +249,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 59,
+     "cells": 65,
      "examples": [
       {
        "recipe": "P04d",
@@ -280,11 +280,46 @@
     },
     {
      "rank": 2,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 8,
+     "examples": [
+      {
+       "recipe": "P04f",
+       "cell": "cells/P04f/inventor.json",
+       "page": "#c-P04f-inventor"
+      },
+      {
+       "recipe": "P04g",
+       "cell": "cells/P04g/inventor.json",
+       "page": "#c-P04g-inventor"
+      },
+      {
+       "recipe": "P04h",
+       "cell": "cells/P04h/inventor.json",
+       "page": "#c-P04h-inventor"
+      },
+      {
+       "recipe": "P17a",
+       "cell": "cells/P17a/inventor.json",
+       "page": "#c-P17a-inventor"
+      },
+      {
+       "recipe": "P17c",
+       "cell": "cells/P17c/inventor.json",
+       "page": "#c-P17c-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 3,
      "code": "body-reference-missing",
      "owner": "Dutchman mapping",
      "title": "Body or topology reference missing",
      "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
-     "cells": 6,
+     "cells": 7,
      "examples": [
       {
        "recipe": "P06a",
@@ -314,7 +349,7 @@
      ]
     },
     {
-     "rank": 3,
+     "rank": 4,
      "code": "sc-step-import-empty",
      "owner": "SolidCraft",
      "title": "SolidCraft imported no body",
@@ -349,7 +384,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 5,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -380,41 +415,6 @@
        "recipe": "X02c",
        "cell": "cells/X02c/inventor.json",
        "page": "#c-X02c-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 5,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 5,
-     "examples": [
-      {
-       "recipe": "P17a",
-       "cell": "cells/P17a/inventor.json",
-       "page": "#c-P17a-inventor"
-      },
-      {
-       "recipe": "P17c",
-       "cell": "cells/P17c/inventor.json",
-       "page": "#c-P17c-inventor"
-      },
-      {
-       "recipe": "P17e",
-       "cell": "cells/P17e/inventor.json",
-       "page": "#c-P17e-inventor"
-      },
-      {
-       "recipe": "P17f",
-       "cell": "cells/P17f/inventor.json",
-       "page": "#c-P17f-inventor"
-      },
-      {
-       "recipe": "S02e",
-       "cell": "cells/S02e/inventor.json",
-       "page": "#c-S02e-inventor"
       }
      ]
     },
@@ -2126,12 +2126,12 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 193
+   "cells": 199
   },
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 153
+   "cells": 156
   },
   {
    "code": "no-history-in-file",
@@ -2199,14 +2199,14 @@
    "cells": 8
   },
   {
-   "code": "face-unresolved",
+   "code": "body-reference-missing",
    "owner": "Dutchman mapping",
    "cells": 7
   },
   {
-   "code": "body-reference-missing",
+   "code": "face-unresolved",
    "owner": "Dutchman mapping",
-   "cells": 6
+   "cells": 7
   },
   {
    "code": "sc-step-import-empty",
@@ -2289,7 +2289,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-11T04:20:52+00:00",
- "measured_at": "2026-12-11T03:45:39.440590Z",
+ "generated": "2026-12-11T04:33:27+00:00",
+ "measured_at": "2026-12-11T04:30:41.117539Z",
  "dutchman": "0.5.1 (1883 of 1945 files; the rest carried from an earlier release)"
 }

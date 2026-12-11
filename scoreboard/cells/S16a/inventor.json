@@ -1,0 +1,25 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "S16a",
+ "program": "inventor",
+ "program_name": "Inventor",
+ "app": "inventor-2016",
+ "status": "Full history",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 2,
+  "total": 2
+ },
+ "matches": true,
+ "wrong_bodies": null,
+ "stopped": false,
+ "first_stop": null,
+ "reason": null,
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-S16a-inventor",
+ "downloads": [],
+ "generated": "2026-12-11T04:33:27+00:00",
+ "measured_at": "2026-12-11T04:30:41.117539Z",
+ "dutchman": "0.5.1 (1883 of 1945 files; the rest carried from an earlier release)",
+ "solidcraft": "0.52.0"
+}
