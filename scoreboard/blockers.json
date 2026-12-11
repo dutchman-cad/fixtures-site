@@ -49,6 +49,12 @@
    "title": "Base feature gives no solid",
    "explain": "The first feature produced no solid body that SolidCraft can import."
   },
+  "body-reference-missing": {
+   "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "title": "Body or topology reference missing",
+   "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet."
+  },
   "chamfer-unresolved": {
    "code": "chamfer-unresolved",
    "owner": "Dutchman mapping",
@@ -267,7 +273,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 81,
+     "cells": 77,
      "examples": [
       {
        "recipe": "P04d",
@@ -302,8 +308,23 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 15,
+     "cells": 18,
      "examples": [
+      {
+       "recipe": "E03b",
+       "cell": "cells/E03b/inventor.json",
+       "page": "#c-E03b-inventor"
+      },
+      {
+       "recipe": "E03c",
+       "cell": "cells/E03c/inventor.json",
+       "page": "#c-E03c-inventor"
+      },
+      {
+       "recipe": "E03d",
+       "cell": "cells/E03d/inventor.json",
+       "page": "#c-E03d-inventor"
+      },
       {
        "recipe": "S02d",
        "cell": "cells/S02d/inventor.json",
@@ -313,26 +334,26 @@
        "recipe": "S02f",
        "cell": "cells/S02f/inventor.json",
        "page": "#c-S02f-inventor"
-      },
-      {
-       "recipe": "S02g",
-       "cell": "cells/S02g/inventor.json",
-       "page": "#c-S02g-inventor"
-      },
-      {
-       "recipe": "S02h",
-       "cell": "cells/S02h/inventor.json",
-       "page": "#c-S02h-inventor"
-      },
-      {
-       "recipe": "S03b",
-       "cell": "cells/S03b/inventor.json",
-       "page": "#c-S03b-inventor"
       }
      ]
     },
     {
      "rank": 3,
+     "code": "body-reference-missing",
+     "owner": "Dutchman mapping",
+     "title": "Body or topology reference missing",
+     "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "E03a",
+       "cell": "cells/E03a/inventor.json",
+       "page": "#c-E03a-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 4,
      "code": "plate-not-square",
      "owner": "Dutchman mapping",
      "title": "Angled plate not supported",
@@ -1804,7 +1825,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 356
+   "cells": 352
   },
   {
    "code": "no-history-in-file",
@@ -1814,7 +1835,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 98
+   "cells": 101
   },
   {
    "code": "no-reader",
@@ -1932,6 +1953,11 @@
    "cells": 1
   },
   {
+   "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
    "code": "drawing-not-decoded",
    "owner": "cadmpeg decode",
    "cells": 1
@@ -1982,7 +2008,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-11T07:04:09+00:00",
- "measured_at": "2026-12-11T05:15:53.196848Z",
- "dutchman": "0.5.1"
+ "generated": "2026-12-11T07:18:15+00:00",
+ "measured_at": "2026-12-11T07:15:47.857663Z",
+ "dutchman": "0.5.2 (0 of 1963 files; the rest carried from an earlier release)"
 }
