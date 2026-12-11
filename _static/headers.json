@@ -1689,6 +1689,9 @@
   "/scoreboard/cells/A12c/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/A13a/alibre.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/A13a/inventor.json": {
    "cache-control": "public, max-age=300"
   },
@@ -1696,6 +1699,9 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/A13a/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/A13b/alibre.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/A13b/inventor.json": {
@@ -1911,6 +1917,9 @@
   "/scoreboard/cells/A19c/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/A20a/alibre.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/A20a/inventor.json": {
    "cache-control": "public, max-age=300"
   },
@@ -1920,6 +1929,9 @@
   "/scoreboard/cells/A20a/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/A20b/alibre.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/A20b/inventor.json": {
    "cache-control": "public, max-age=300"
   },
@@ -1927,6 +1939,9 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/A20b/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/A20c/alibre.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/A20c/inventor.json": {

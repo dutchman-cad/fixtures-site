@@ -1935,9 +1935,9 @@
   },
   "alibre": {
    "name": "Alibre Design",
-   "cells": 77,
+   "cells": 82,
    "full": 0,
-   "stopped": 77,
+   "stopped": 82,
    "blockers": [
     {
      "rank": 1,
@@ -1945,7 +1945,7 @@
      "owner": "cadmpeg decode",
      "title": "No reader for this file type",
      "explain": "Dutchman cannot open this kind of file yet, so no feature was even tried.",
-     "cells": 48,
+     "cells": 53,
      "examples": [
       {
        "recipe": "A01a",
@@ -2146,7 +2146,7 @@
   {
    "code": "no-reader",
    "owner": "cadmpeg decode",
-   "cells": 48
+   "cells": 53
   },
   {
    "code": "model-check-fails",
@@ -2289,7 +2289,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-11T04:43:49+00:00",
- "measured_at": "2026-12-11T04:30:41.117539Z",
- "dutchman": "0.5.1 (1883 of 1945 files; the rest carried from an earlier release)"
+ "generated": "2026-12-11T05:18:31+00:00",
+ "measured_at": "2026-12-11T05:15:53.196848Z",
+ "dutchman": "0.5.1"
 }
