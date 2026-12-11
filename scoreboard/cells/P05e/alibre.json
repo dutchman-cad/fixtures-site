@@ -3,30 +3,30 @@
  "recipe": "P05e",
  "program": "alibre",
  "program_name": "Alibre Design",
- "app": "alibre-28",
+ "app": "alibre-29",
  "status": "Partial history",
  "numbers_only": true,
  "features": {
   "rebuilt": 1,
-  "total": 10
+  "total": 3
  },
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
  "first_stop": {
-  "kind": "native feature",
-  "index": 1
+  "kind": "extrude, blind",
+  "index": 2
  },
  "reason": {
-  "code": "native-not-mapped",
-  "owner": "cadmpeg decode",
-  "title": "Native feature not read",
-  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+  "code": "boolean-unresolved",
+  "owner": "Dutchman mapping",
+  "title": "Boolean operation not resolved",
+  "explain": "Dutchman cannot resolve the feature's boolean operation yet.",
   "text": null
  },
  "others": [
   {
-   "app": "alibre-29",
+   "app": "alibre-28",
    "status": "Partial history",
    "rebuilt": 1,
    "total": 10
@@ -34,8 +34,8 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P05e-alibre",
  "downloads": [],
- "generated": "2026-12-11T08:48:51+00:00",
- "measured_at": "2026-12-11T07:15:47.857663Z",
- "dutchman": "0.5.2 (0 of 1963 files; the rest carried from an earlier release)",
+ "generated": "2026-12-11T09:02:44+00:00",
+ "measured_at": "2026-12-11T09:01:01.936621Z",
+ "dutchman": "0.5.2 (700 of 1963 files; the rest carried from an earlier release)",
  "solidcraft": "0.52.0"
 }
