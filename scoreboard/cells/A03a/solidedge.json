@@ -18,17 +18,17 @@
   "index": null
  },
  "reason": {
-  "code": "no-solids",
-  "owner": "cadmpeg decode",
-  "title": "No solids or surfaces read",
-  "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import.",
+  "code": "parts-missing",
+  "owner": "builder",
+  "title": "Assembly parts not found",
+  "explain": "The assembly was saved without its part files next to it, so none could be loaded.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A03a-solidedge",
  "downloads": [],
- "generated": "2026-12-11T09:20:53+00:00",
- "measured_at": "2026-12-11T09:01:01.936621Z",
- "dutchman": "0.5.2 (700 of 1963 files; the rest carried from an earlier release)",
+ "generated": "2026-12-11T09:34:45+00:00",
+ "measured_at": "2026-12-11T09:30:53.601525Z",
+ "dutchman": "0.5.2 (1400 of 1963 files; the rest carried from an earlier release)",
  "solidcraft": "0.52.0"
 }

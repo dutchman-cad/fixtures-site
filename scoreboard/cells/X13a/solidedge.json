@@ -18,17 +18,17 @@
   "index": null
  },
  "reason": {
-  "code": "no-history-in-file",
-  "owner": "builder",
-  "title": "File carries no feature history",
-  "explain": "The fixture file holds a shape but no feature history, so there is nothing to rebuild.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X13a-solidedge",
  "downloads": [],
- "generated": "2026-12-11T09:20:53+00:00",
- "measured_at": "2026-12-11T09:01:01.936621Z",
- "dutchman": "0.5.2 (700 of 1963 files; the rest carried from an earlier release)",
+ "generated": "2026-12-11T09:34:45+00:00",
+ "measured_at": "2026-12-11T09:30:53.601525Z",
+ "dutchman": "0.5.2 (1400 of 1963 files; the rest carried from an earlier release)",
  "solidcraft": "0.52.0"
 }

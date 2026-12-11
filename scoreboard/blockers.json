@@ -37,12 +37,6 @@
   }
  ],
  "reasons": {
-  "assembly-history-unchecked": {
-   "code": "assembly-history-unchecked",
-   "owner": "Dutchman mapping",
-   "title": "Assembly history not fully checked",
-   "explain": "Dutchman has not checked every part's history in SolidCraft, so the assembly's rebuilt history is not fully verified."
-  },
   "base-feature-empty": {
    "code": "base-feature-empty",
    "owner": "Dutchman mapping",
@@ -66,12 +60,6 @@
    "owner": "Dutchman mapping",
    "title": "Chamfer not resolved",
    "explain": "The chamfer's dimensions cannot be resolved against the model yet."
-  },
-  "drawing-not-decoded": {
-   "code": "drawing-not-decoded",
-   "owner": "cadmpeg decode",
-   "title": "Drawing format not read yet",
-   "explain": "Dutchman recognizes this kind of drawing, but cadmpeg cannot read its contents yet."
   },
   "edge-identity": {
    "code": "edge-identity",
@@ -162,6 +150,12 @@
    "owner": "cadmpeg decode",
    "title": "No solids or surfaces read",
    "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import."
+  },
+  "parts-missing": {
+   "code": "parts-missing",
+   "owner": "builder",
+   "title": "Assembly parts not found",
+   "explain": "The assembly was saved without its part files next to it, so none could be loaded."
   },
   "pattern-unsupported": {
    "code": "pattern-unsupported",
@@ -285,7 +279,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 60,
+     "cells": 56,
      "examples": [
       {
        "recipe": "P04f",
@@ -320,7 +314,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 29,
+     "cells": 32,
      "examples": [
       {
        "recipe": "P04d",
@@ -376,6 +370,31 @@
     },
     {
      "rank": 4,
+     "code": "sc-step-import-empty",
+     "owner": "SolidCraft",
+     "title": "SolidCraft imported no body",
+     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
+      },
+      {
+       "recipe": "X10d",
+       "cell": "cells/X10d/inventor.json",
+       "page": "#c-X10d-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 5,
      "code": "chamfer-unresolved",
      "owner": "Dutchman mapping",
      "title": "Chamfer not resolved",
@@ -391,26 +410,6 @@
        "recipe": "P05f",
        "cell": "cells/P05f/inventor.json",
        "page": "#c-P05f-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 5,
-     "code": "sc-step-import-empty",
-     "owner": "SolidCraft",
-     "title": "SolidCraft imported no body",
-     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "X10a",
-       "cell": "cells/X10a/inventor.json",
-       "page": "#c-X10a-inventor"
-      },
-      {
-       "recipe": "X10b",
-       "cell": "cells/X10b/inventor.json",
-       "page": "#c-X10b-inventor"
       }
      ]
     },
@@ -434,8 +433,8 @@
   "fusion": {
    "name": "Fusion",
    "cells": 318,
-   "full": 200,
-   "stopped": 118,
+   "full": 217,
+   "stopped": 101,
    "blockers": [
     {
      "rank": 1,
@@ -443,7 +442,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 43,
+     "cells": 44,
      "examples": [
       {
        "recipe": "S02a",
@@ -474,41 +473,6 @@
     },
     {
      "rank": 2,
-     "code": "hole-unresolved",
-     "owner": "Dutchman mapping",
-     "title": "Hole placement not resolved",
-     "explain": "The hole's face, end or placement cannot be resolved against the model.",
-     "cells": 16,
-     "examples": [
-      {
-       "recipe": "P03a",
-       "cell": "cells/P03a/fusion.json",
-       "page": "#c-P03a-fusion"
-      },
-      {
-       "recipe": "P03b",
-       "cell": "cells/P03b/fusion.json",
-       "page": "#c-P03b-fusion"
-      },
-      {
-       "recipe": "P07a",
-       "cell": "cells/P07a/fusion.json",
-       "page": "#c-P07a-fusion"
-      },
-      {
-       "recipe": "P07b",
-       "cell": "cells/P07b/fusion.json",
-       "page": "#c-P07b-fusion"
-      },
-      {
-       "recipe": "X12a",
-       "cell": "cells/X12a/fusion.json",
-       "page": "#c-X12a-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 3,
      "code": "face-edge-ref",
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
@@ -543,13 +507,23 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 3,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
      "cells": 9,
      "examples": [
+      {
+       "recipe": "P07a",
+       "cell": "cells/P07a/fusion.json",
+       "page": "#c-P07a-fusion"
+      },
+      {
+       "recipe": "P07b",
+       "cell": "cells/P07b/fusion.json",
+       "page": "#c-P07b-fusion"
+      },
       {
        "recipe": "P08a",
        "cell": "cells/P08a/fusion.json",
@@ -561,24 +535,14 @@
        "page": "#c-P08b-fusion"
       },
       {
-       "recipe": "X14a",
-       "cell": "cells/X14a/fusion.json",
-       "page": "#c-X14a-fusion"
-      },
-      {
-       "recipe": "F18b",
-       "cell": "cells/F18b/fusion.json",
-       "page": "#c-F18b-fusion"
-      },
-      {
-       "recipe": "F18c",
-       "cell": "cells/F18c/fusion.json",
-       "page": "#c-F18c-fusion"
+       "recipe": "X12a",
+       "cell": "cells/X12a/fusion.json",
+       "page": "#c-X12a-fusion"
       }
      ]
     },
     {
-     "rank": 5,
+     "rank": 4,
      "code": "base-feature-empty",
      "owner": "Dutchman mapping",
      "title": "Base feature gives no solid",
@@ -613,7 +577,7 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 5,
      "code": "fillet-unsupported",
      "owner": "Dutchman mapping",
      "title": "Fillet kind not supported",
@@ -648,37 +612,7 @@
      ]
     },
     {
-     "rank": 7,
-     "code": "pattern-unsupported",
-     "owner": "Dutchman mapping",
-     "title": "Pattern not supported",
-     "explain": "The pattern repeats nothing, has no resolved direction, or repeats a body Dutchman cannot name.",
-     "cells": 4,
-     "examples": [
-      {
-       "recipe": "A07a",
-       "cell": "cells/A07a/fusion.json",
-       "page": "#c-A07a-fusion"
-      },
-      {
-       "recipe": "A07b",
-       "cell": "cells/A07b/fusion.json",
-       "page": "#c-A07b-fusion"
-      },
-      {
-       "recipe": "F05a",
-       "cell": "cells/F05a/fusion.json",
-       "page": "#c-F05a-fusion"
-      },
-      {
-       "recipe": "F05b",
-       "cell": "cells/F05b/fusion.json",
-       "page": "#c-F05b-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 8,
+     "rank": 6,
      "code": "feature-not-mapped",
      "owner": "Dutchman mapping",
      "title": "Feature not mapped yet",
@@ -703,7 +637,7 @@
      ]
     },
     {
-     "rank": 9,
+     "rank": 7,
      "code": "extrude-cylinder-end",
      "owner": "Dutchman mapping",
      "title": "Extrude to cylinder not supported",
@@ -723,7 +657,7 @@
      ]
     },
     {
-     "rank": 10,
+     "rank": 8,
      "code": "no-solids",
      "owner": "cadmpeg decode",
      "title": "No solids or surfaces read",
@@ -743,7 +677,27 @@
      ]
     },
     {
-     "rank": 11,
+     "rank": 9,
+     "code": "pattern-unsupported",
+     "owner": "Dutchman mapping",
+     "title": "Pattern not supported",
+     "explain": "The pattern repeats nothing, has no resolved direction, or repeats a body Dutchman cannot name.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "A07a",
+       "cell": "cells/A07a/fusion.json",
+       "page": "#c-A07a-fusion"
+      },
+      {
+       "recipe": "A07b",
+       "cell": "cells/A07b/fusion.json",
+       "page": "#c-A07b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 10,
      "code": "sc-refused-fillet",
      "owner": "SolidCraft",
      "title": "SolidCraft: fillet does not fit",
@@ -763,7 +717,7 @@
      ]
     },
     {
-     "rank": 12,
+     "rank": 11,
      "code": "sc-refused-thread",
      "owner": "SolidCraft",
      "title": "SolidCraft: thread start unclear",
@@ -783,22 +737,7 @@
      ]
     },
     {
-     "rank": 13,
-     "code": "assembly-history-unchecked",
-     "owner": "Dutchman mapping",
-     "title": "Assembly history not fully checked",
-     "explain": "Dutchman has not checked every part's history in SolidCraft, so the assembly's rebuilt history is not fully verified.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "F26a",
-       "cell": "cells/F26a/fusion.json",
-       "page": "#c-F26a-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 14,
+     "rank": 12,
      "code": "extrude-unsupported",
      "owner": "Dutchman mapping",
      "title": "Extrude kind not supported",
@@ -813,7 +752,22 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 13,
+     "code": "hole-unresolved",
+     "owner": "Dutchman mapping",
+     "title": "Hole placement not resolved",
+     "explain": "The hole's face, end or placement cannot be resolved against the model.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "D04a",
+       "cell": "cells/D04a/fusion.json",
+       "page": "#c-D04a-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 14,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -828,7 +782,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 15,
      "code": "revolve-to-plane",
      "owner": "Dutchman mapping",
      "title": "Revolve to plane not supported",
@@ -843,7 +797,7 @@
      ]
     },
     {
-     "rank": 17,
+     "rank": 16,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -858,7 +812,7 @@
      ]
     },
     {
-     "rank": 18,
+     "rank": 17,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -873,7 +827,7 @@
      ]
     },
     {
-     "rank": 19,
+     "rank": 18,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -888,7 +842,7 @@
      ]
     },
     {
-     "rank": 20,
+     "rank": 19,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -903,7 +857,7 @@
      ]
     },
     {
-     "rank": 21,
+     "rank": 20,
      "code": "sweep-boundary-unresolved",
      "owner": "Dutchman mapping",
      "title": "Sweep boundary not resolved",
@@ -918,7 +872,7 @@
      ]
     },
     {
-     "rank": 22,
+     "rank": 21,
      "code": "thin-extrude-thickness",
      "owner": "Dutchman mapping",
      "title": "Thin extrude thickness unresolved",
@@ -933,7 +887,7 @@
      ]
     },
     {
-     "rank": 23,
+     "rank": 22,
      "code": "thread-unsupported",
      "owner": "Dutchman mapping",
      "title": "Modeled thread not supported",
@@ -948,7 +902,7 @@
      ]
     },
     {
-     "rank": 24,
+     "rank": 23,
      "code": "undecoded-pattern",
      "owner": "cadmpeg decode",
      "title": "Repeat not decoded",
@@ -1011,8 +965,18 @@
      "owner": "Dutchman mapping",
      "title": "Boolean operation not resolved",
      "explain": "Dutchman cannot resolve the feature's boolean operation yet.",
-     "cells": 30,
+     "cells": 32,
      "examples": [
+      {
+       "recipe": "P02a",
+       "cell": "cells/P02a/solidworks.json",
+       "page": "#c-P02a-solidworks"
+      },
+      {
+       "recipe": "P02b",
+       "cell": "cells/P02b/solidworks.json",
+       "page": "#c-P02b-solidworks"
+      },
       {
        "recipe": "A01a",
        "cell": "cells/A01a/solidworks.json",
@@ -1027,16 +991,6 @@
        "recipe": "A01c",
        "cell": "cells/A01c/solidworks.json",
        "page": "#c-A01c-solidworks"
-      },
-      {
-       "recipe": "A01d",
-       "cell": "cells/A01d/solidworks.json",
-       "page": "#c-A01d-solidworks"
-      },
-      {
-       "recipe": "A02a",
-       "cell": "cells/A02a/solidworks.json",
-       "page": "#c-A02a-solidworks"
       }
      ]
     },
@@ -1297,26 +1251,6 @@
     },
     {
      "rank": 12,
-     "code": "revolve-unresolved",
-     "owner": "Dutchman mapping",
-     "title": "Revolve not resolved",
-     "explain": "The revolve's profile, axis or two-sided turn directions cannot be resolved.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "P02a",
-       "cell": "cells/P02a/solidworks.json",
-       "page": "#c-P02a-solidworks"
-      },
-      {
-       "recipe": "P02b",
-       "cell": "cells/P02b/solidworks.json",
-       "page": "#c-P02b-solidworks"
-      }
-     ]
-    },
-    {
-     "rank": 13,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -1336,22 +1270,7 @@
      ]
     },
     {
-     "rank": 14,
-     "code": "drawing-not-decoded",
-     "owner": "cadmpeg decode",
-     "title": "Drawing format not read yet",
-     "explain": "Dutchman recognizes this kind of drawing, but cadmpeg cannot read its contents yet.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "D05a",
-       "cell": "cells/D05a/solidworks.json",
-       "page": "#c-D05a-solidworks"
-      }
-     ]
-    },
-    {
-     "rank": 15,
+     "rank": 13,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -1362,6 +1281,21 @@
        "recipe": "P19a",
        "cell": "cells/P19a/solidworks.json",
        "page": "#c-P19a-solidworks"
+      }
+     ]
+    },
+    {
+     "rank": 14,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "D05a",
+       "cell": "cells/D05a/solidworks.json",
+       "page": "#c-D05a-solidworks"
       }
      ]
     }
@@ -1639,11 +1573,11 @@
    "blockers": [
     {
      "rank": 1,
-     "code": "no-history-in-file",
-     "owner": "builder",
-     "title": "File carries no feature history",
-     "explain": "The fixture file holds a shape but no feature history, so there is nothing to rebuild.",
-     "cells": 135,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 179,
      "examples": [
       {
        "recipe": "P01a",
@@ -1674,46 +1608,46 @@
     },
     {
      "rank": 2,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 88,
+     "code": "native-not-mapped",
+     "owner": "cadmpeg decode",
+     "title": "Native feature not read",
+     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+     "cells": 42,
      "examples": [
       {
-       "recipe": "X10f",
-       "cell": "cells/X10f/solidedge.json",
-       "page": "#c-X10f-solidedge"
+       "recipe": "P10a",
+       "cell": "cells/P10a/solidedge.json",
+       "page": "#c-P10a-solidedge"
       },
       {
-       "recipe": "E03e",
-       "cell": "cells/E03e/solidedge.json",
-       "page": "#c-E03e-solidedge"
+       "recipe": "P10b",
+       "cell": "cells/P10b/solidedge.json",
+       "page": "#c-P10b-solidedge"
       },
       {
-       "recipe": "A09b",
-       "cell": "cells/A09b/solidedge.json",
-       "page": "#c-A09b-solidedge"
+       "recipe": "P11a",
+       "cell": "cells/P11a/solidedge.json",
+       "page": "#c-P11a-solidedge"
       },
       {
-       "recipe": "A11a",
-       "cell": "cells/A11a/solidedge.json",
-       "page": "#c-A11a-solidedge"
+       "recipe": "P11b",
+       "cell": "cells/P11b/solidedge.json",
+       "page": "#c-P11b-solidedge"
       },
       {
-       "recipe": "A11b",
-       "cell": "cells/A11b/solidedge.json",
-       "page": "#c-A11b-solidedge"
+       "recipe": "X01a",
+       "cell": "cells/X01a/solidedge.json",
+       "page": "#c-X01a-solidedge"
       }
      ]
     },
     {
      "rank": 3,
-     "code": "no-solids",
-     "owner": "cadmpeg decode",
-     "title": "No solids or surfaces read",
-     "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import.",
-     "cells": 22,
+     "code": "parts-missing",
+     "owner": "builder",
+     "title": "Assembly parts not found",
+     "explain": "The assembly was saved without its part files next to it, so none could be loaded.",
+     "cells": 20,
      "examples": [
       {
        "recipe": "A01a",
@@ -1739,6 +1673,46 @@
        "recipe": "A01e",
        "cell": "cells/A01e/solidedge.json",
        "page": "#c-A01e-solidedge"
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "code": "no-history-in-file",
+     "owner": "builder",
+     "title": "File carries no feature history",
+     "explain": "The fixture file holds a shape but no feature history, so there is nothing to rebuild.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "S05a",
+       "cell": "cells/S05a/solidedge.json",
+       "page": "#c-S05a-solidedge"
+      },
+      {
+       "recipe": "S13d",
+       "cell": "cells/S13d/solidedge.json",
+       "page": "#c-S13d-solidedge"
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "code": "no-solids",
+     "owner": "cadmpeg decode",
+     "title": "No solids or surfaces read",
+     "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "A08a",
+       "cell": "cells/A08a/solidedge.json",
+       "page": "#c-A08a-solidedge"
+      },
+      {
+       "recipe": "A08b",
+       "cell": "cells/A08b/solidedge.json",
+       "page": "#c-A08b-solidedge"
       }
      ]
     }
@@ -1826,7 +1800,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 6,
+     "cells": 4,
      "examples": [
       {
        "recipe": "P11a",
@@ -1839,19 +1813,14 @@
        "page": "#c-P11b-alibre"
       },
       {
-       "recipe": "P12a",
-       "cell": "cells/P12a/alibre.json",
-       "page": "#c-P12a-alibre"
-      },
-      {
-       "recipe": "P12b",
-       "cell": "cells/P12b/alibre.json",
-       "page": "#c-P12b-alibre"
-      },
-      {
        "recipe": "P14a",
        "cell": "cells/P14a/alibre.json",
        "page": "#c-P14a-alibre"
+      },
+      {
+       "recipe": "P14b",
+       "cell": "cells/P14b/alibre.json",
+       "page": "#c-P14b-alibre"
       }
      ]
     },
@@ -1892,6 +1861,26 @@
        "recipe": "P10b",
        "cell": "cells/P10b/alibre.json",
        "page": "#c-P10b-alibre"
+      }
+     ]
+    },
+    {
+     "rank": 6,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "P12a",
+       "cell": "cells/P12a/alibre.json",
+       "page": "#c-P12a-alibre"
+      },
+      {
+       "recipe": "P12b",
+       "cell": "cells/P12b/alibre.json",
+       "page": "#c-P12b-alibre"
       }
      ]
     }
@@ -1952,17 +1941,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 335
-  },
-  {
-   "code": "no-history-in-file",
-   "owner": "builder",
-   "cells": 137
+   "cells": 426
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 93
+   "cells": 136
   },
   {
    "code": "no-reader",
@@ -1972,12 +1956,7 @@
   {
    "code": "boolean-unresolved",
    "owner": "Dutchman mapping",
-   "cells": 49
-  },
-  {
-   "code": "no-solids",
-   "owner": "cadmpeg decode",
-   "cells": 33
+   "cells": 51
   },
   {
    "code": "sketch-plane-unsupported",
@@ -1985,19 +1964,24 @@
    "cells": 26
   },
   {
-   "code": "face-edge-ref",
-   "owner": "cadmpeg decode",
-   "cells": 16
+   "code": "parts-missing",
+   "owner": "builder",
+   "cells": 20
   },
   {
-   "code": "hole-unresolved",
-   "owner": "Dutchman mapping",
+   "code": "face-edge-ref",
+   "owner": "cadmpeg decode",
    "cells": 16
   },
   {
    "code": "feature-not-mapped",
    "owner": "Dutchman mapping",
    "cells": 15
+  },
+  {
+   "code": "no-solids",
+   "owner": "cadmpeg decode",
+   "cells": 13
   },
   {
    "code": "edge-identity",
@@ -2020,14 +2004,14 @@
    "cells": 7
   },
   {
-   "code": "pattern-unsupported",
-   "owner": "Dutchman mapping",
-   "cells": 7
-  },
-  {
    "code": "base-feature-empty",
    "owner": "Dutchman mapping",
    "cells": 6
+  },
+  {
+   "code": "pattern-unsupported",
+   "owner": "Dutchman mapping",
+   "cells": 5
   },
   {
    "code": "sc-replay-position",
@@ -2037,6 +2021,11 @@
   {
    "code": "chamfer-unresolved",
    "owner": "Dutchman mapping",
+   "cells": 4
+  },
+  {
+   "code": "no-history-in-file",
+   "owner": "builder",
    "cells": 4
   },
   {
@@ -2050,8 +2039,8 @@
    "cells": 3
   },
   {
-   "code": "revolve-unresolved",
-   "owner": "Dutchman mapping",
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
    "cells": 3
   },
   {
@@ -2085,22 +2074,12 @@
    "cells": 2
   },
   {
-   "code": "sc-step-import-empty",
-   "owner": "SolidCraft",
-   "cells": 2
-  },
-  {
-   "code": "assembly-history-unchecked",
+   "code": "extrude-unsupported",
    "owner": "Dutchman mapping",
    "cells": 1
   },
   {
-   "code": "drawing-not-decoded",
-   "owner": "cadmpeg decode",
-   "cells": 1
-  },
-  {
-   "code": "extrude-unsupported",
+   "code": "hole-unresolved",
    "owner": "Dutchman mapping",
    "cells": 1
   },
@@ -2116,6 +2095,11 @@
   },
   {
    "code": "revolve-to-plane",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
+   "code": "revolve-unresolved",
    "owner": "Dutchman mapping",
    "cells": 1
   },
@@ -2145,7 +2129,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-11T09:20:53+00:00",
- "measured_at": "2026-12-11T09:01:01.936621Z",
- "dutchman": "0.5.2 (700 of 1963 files; the rest carried from an earlier release)"
+ "generated": "2026-12-11T09:34:45+00:00",
+ "measured_at": "2026-12-11T09:30:53.601525Z",
+ "dutchman": "0.5.2 (1400 of 1963 files; the rest carried from an earlier release)"
 }
