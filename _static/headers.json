@@ -38,6 +38,18 @@
    "content-type": "text/html; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/catia/3dx/FixtureBuilder-3DX.catvbs": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilder-3DX.catvbs\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/catia/3dx/probe_3dx.catvbs": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"probe_3dx.catvbs\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/catia/FixtureBuilder.CATScript": {
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"FixtureBuilder.CATScript\"",
@@ -134,6 +146,18 @@
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"FixtureBuilder.zip\"",
    "content-type": "application/zip",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/fusion/FixtureBuilder/FixtureBuilder.manifest": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilder.manifest\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/fusion/FixtureBuilder/FixtureBuilder.py": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilder.py\"",
+   "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
   "/builders/fusion/capability.json": {
