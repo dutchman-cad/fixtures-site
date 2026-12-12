@@ -211,6 +211,12 @@
    "title": "SolidCraft: thread start unclear",
    "explain": "SolidCraft refused a thread because it cannot tell which end the thread starts from."
   },
+  "sc-replay-bodies": {
+   "code": "sc-replay-bodies",
+   "owner": "SolidCraft",
+   "title": "Rebuilt body count differs",
+   "explain": "SolidCraft's replay made a different number of bodies than the original has."
+  },
   "sc-replay-position": {
    "code": "sc-replay-position",
    "owner": "SolidCraft",
@@ -1090,9 +1096,9 @@
   },
   "solidworks": {
    "name": "SolidWorks",
-   "cells": 171,
-   "full": 39,
-   "stopped": 132,
+   "cells": 181,
+   "full": 40,
+   "stopped": 141,
    "blockers": [
     {
      "rank": 1,
@@ -1100,7 +1106,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 47,
+     "cells": 53,
      "examples": [
       {
        "recipe": "S01a",
@@ -1170,7 +1176,7 @@
      "owner": "Dutchman mapping",
      "title": "Edge identity not resolved",
      "explain": "A fillet or chamfer edge cannot be tied back to geometry in the source file.",
-     "cells": 12,
+     "cells": 21,
      "examples": [
       {
        "recipe": "P04a",
@@ -1188,54 +1194,19 @@
        "page": "#c-P04c-solidworks"
       },
       {
-       "recipe": "P05a",
-       "cell": "cells/P05a/solidworks.json",
-       "page": "#c-P05a-solidworks"
+       "recipe": "P04f",
+       "cell": "cells/P04f/solidworks.json",
+       "page": "#c-P04f-solidworks"
       },
       {
-       "recipe": "P05b",
-       "cell": "cells/P05b/solidworks.json",
-       "page": "#c-P05b-solidworks"
+       "recipe": "P04g",
+       "cell": "cells/P04g/solidworks.json",
+       "page": "#c-P04g-solidworks"
       }
      ]
     },
     {
      "rank": 4,
-     "code": "sketch-no-curve",
-     "owner": "Dutchman mapping",
-     "title": "Sketch curve not resolved",
-     "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft.",
-     "cells": 9,
-     "examples": [
-      {
-       "recipe": "P20a",
-       "cell": "cells/P20a/solidworks.json",
-       "page": "#c-P20a-solidworks"
-      },
-      {
-       "recipe": "P20b",
-       "cell": "cells/P20b/solidworks.json",
-       "page": "#c-P20b-solidworks"
-      },
-      {
-       "recipe": "W03a",
-       "cell": "cells/W03a/solidworks.json",
-       "page": "#c-W03a-solidworks"
-      },
-      {
-       "recipe": "W03b",
-       "cell": "cells/W03b/solidworks.json",
-       "page": "#c-W03b-solidworks"
-      },
-      {
-       "recipe": "W03c",
-       "cell": "cells/W03c/solidworks.json",
-       "page": "#c-W03c-solidworks"
-      }
-     ]
-    },
-    {
-     "rank": 5,
      "code": "feature-not-mapped",
      "owner": "Dutchman mapping",
      "title": "Feature not mapped yet",
@@ -1270,7 +1241,7 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 5,
      "code": "face-unresolved",
      "owner": "Dutchman mapping",
      "title": "Face not resolved",
@@ -1305,7 +1276,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 6,
      "code": "sweep-path",
      "owner": "Dutchman mapping",
      "title": "Sweep path not resolved",
@@ -1335,7 +1306,7 @@
      ]
     },
     {
-     "rank": 8,
+     "rank": 7,
      "code": "pattern-unsupported",
      "owner": "Dutchman mapping",
      "title": "Pattern not supported",
@@ -1360,7 +1331,7 @@
      ]
     },
     {
-     "rank": 9,
+     "rank": 8,
      "code": "face-edge-ref",
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
@@ -1380,7 +1351,7 @@
      ]
     },
     {
-     "rank": 10,
+     "rank": 9,
      "code": "fillet-unsupported",
      "owner": "Dutchman mapping",
      "title": "Fillet kind not supported",
@@ -1400,7 +1371,7 @@
      ]
     },
     {
-     "rank": 11,
+     "rank": 10,
      "code": "loft-sections",
      "owner": "Dutchman mapping",
      "title": "Loft section count",
@@ -1416,6 +1387,26 @@
        "recipe": "P11b",
        "cell": "cells/P11b/solidworks.json",
        "page": "#c-P11b-solidworks"
+      }
+     ]
+    },
+    {
+     "rank": 11,
+     "code": "sc-replay-bodies",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body count differs",
+     "explain": "SolidCraft's replay made a different number of bodies than the original has.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "P20a",
+       "cell": "cells/P20a/solidworks.json",
+       "page": "#c-P20a-solidworks"
+      },
+      {
+       "recipe": "P20b",
+       "cell": "cells/P20b/solidworks.json",
+       "page": "#c-P20b-solidworks"
       }
      ]
     },
@@ -1441,6 +1432,21 @@
     },
     {
      "rank": 13,
+     "code": "chamfer-unresolved",
+     "owner": "Dutchman mapping",
+     "title": "Chamfer not resolved",
+     "explain": "The chamfer's dimensions cannot be resolved against the model yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "W03g",
+       "cell": "cells/W03g/solidworks.json",
+       "page": "#c-W03g-solidworks"
+      }
+     ]
+    },
+    {
+     "rank": 14,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -1455,7 +1461,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 15,
      "code": "unclassified",
      "owner": "unclassified",
      "title": "Not classified yet",
@@ -2346,7 +2352,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 236
+   "cells": 242
   },
   {
    "code": "unclassified",
@@ -2379,6 +2385,11 @@
    "cells": 26
   },
   {
+   "code": "edge-identity",
+   "owner": "Dutchman mapping",
+   "cells": 21
+  },
+  {
    "code": "feature-not-mapped",
    "owner": "Dutchman mapping",
    "cells": 20
@@ -2392,16 +2403,6 @@
    "code": "no-solids",
    "owner": "cadmpeg decode",
    "cells": 13
-  },
-  {
-   "code": "edge-identity",
-   "owner": "Dutchman mapping",
-   "cells": 12
-  },
-  {
-   "code": "sketch-no-curve",
-   "owner": "Dutchman mapping",
-   "cells": 10
   },
   {
    "code": "sc-replay-shape",
@@ -2434,6 +2435,11 @@
    "cells": 7
   },
   {
+   "code": "chamfer-unresolved",
+   "owner": "Dutchman mapping",
+   "cells": 6
+  },
+  {
    "code": "sc-step-import-empty",
    "owner": "SolidCraft",
    "cells": 6
@@ -2442,11 +2448,6 @@
    "code": "sweep-path",
    "owner": "Dutchman mapping",
    "cells": 6
-  },
-  {
-   "code": "chamfer-unresolved",
-   "owner": "Dutchman mapping",
-   "cells": 5
   },
   {
    "code": "hole-unresolved",
@@ -2509,6 +2510,11 @@
    "cells": 2
   },
   {
+   "code": "sc-replay-bodies",
+   "owner": "SolidCraft",
+   "cells": 2
+  },
+  {
    "code": "sheet-metal-unsupported",
    "owner": "Dutchman mapping",
    "cells": 2
@@ -2539,6 +2545,11 @@
    "cells": 1
   },
   {
+   "code": "sketch-no-curve",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
    "code": "sweep-boundary-unresolved",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2559,7 +2570,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-12T14:22:08+00:00",
- "measured_at": "2026-12-11T12:15:46.192896Z",
+ "generated": "2026-12-12T14:35:46+00:00",
+ "measured_at": "2026-12-12T14:32:23.776824Z",
  "dutchman": "0.5.2"
 }
