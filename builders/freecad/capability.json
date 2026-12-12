@@ -1,0 +1,1426 @@
+{
+ "A01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A08a": {
+  "scripted": false,
+  "why_not": "FreeCAD 1.1.4 has no model states: nothing stores a second named set of suppressed components next to the master to switch between (App::SuppressibleExtension suppresses one object for the whole document, and Assembly has no configuration or state list)"
+ },
+ "A08b": {
+  "scripted": false,
+  "why_not": "FreeCAD 1.1.4 has no model states: nothing stores a second named set of suppressed components next to the master to switch between (App::SuppressibleExtension suppresses one object for the whole document, and Assembly has no configuration or state list)"
+ },
+ "A09a": {
+  "scripted": false,
+  "why_not": "FreeCAD 1.1.4 has no view representations: a link's Visibility is a single flag in the document, and no feature stores a named set of visibility flags to activate (checked the Assembly, Part and Spreadsheet modules)"
+ },
+ "A09b": {
+  "scripted": false,
+  "why_not": "FreeCAD 1.1.4 has no view representations: a link's Visibility is a single flag in the document, and no feature stores a named set of visibility flags to activate (checked the Assembly, Part and Spreadsheet modules)"
+ },
+ "A10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A17b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A22a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A22b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A24a": {
+  "scripted": false,
+  "why_not": "FreeCAD 1.1 has no flexible subassembly state: a nested Assembly object is either one rigid body of its own (its parts keep the placements inside it) or its parts are placed in the parent directly; there is no setting that lets one instance of the same subassembly solve its parts against the parent while another stays rigid (the AssemblyLink Rigid flag exists only for an assembly linked from another file, and it switches the whole link, not one instance of a part inside it)"
+ },
+ "A24b": {
+  "scripted": false,
+  "why_not": "FreeCAD 1.1 has no flexible subassembly state: a nested Assembly object is either one rigid body of its own (its parts keep the placements inside it) or its parts are placed in the parent directly; there is no setting that lets one instance of the same subassembly solve its parts against the parent while another stays rigid (the AssemblyLink Rigid flag exists only for an assembly linked from another file, and it switches the whole link, not one instance of a part inside it)"
+ },
+ "A25a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A26a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A26b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D01h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D20b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D20c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N16b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N17b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N18b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N30a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N30b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N31a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N31b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N31c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N32a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N32b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N32c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N33a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N33b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N34a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N34b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N35a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N35b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N36a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N36b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N36c": {
+  "scripted": false,
+  "why_not": "FreeCAD's Sketcher has no Lock constraint type to replace Block with (its constraint types are Coincident, Horizontal, Vertical, Parallel, Tangent, Distance, DistanceX, DistanceY, Angle, Perpendicular, Radius, Diameter, Equal, PointOnObject, Symmetric, InternalAlignment, SnellsLaw, Block and Weight); the Lock command only adds a DistanceX and a DistanceY on one point, which would leave the circle radius free, so it is not the recipe's constraint swapped in and the recipe's own \"where that constraint type exists\" condition is not met"
+ },
+ "N37a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N37b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N38a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N38b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N39a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N39b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N40a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "N40b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P17a": {
+  "scripted": false,
+  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+ },
+ "P17b": {
+  "scripted": false,
+  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+ },
+ "P17c": {
+  "scripted": false,
+  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+ },
+ "P17d": {
+  "scripted": false,
+  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+ },
+ "P17e": {
+  "scripted": false,
+  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+ },
+ "P17f": {
+  "scripted": false,
+  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+ },
+ "P18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P20a": {
+  "scripted": false,
+  "why_not": "FreeCAD PartDesign has no Feature scope on a cut: a Pocket changes only its own Body, so a cut that chooses which solids it touches cannot be stored; the booklet asks for this design only in Inventor, SolidWorks, Fusion, Solid Edge and Onshape"
+ },
+ "P20b": {
+  "scripted": false,
+  "why_not": "FreeCAD PartDesign has no Feature scope on a cut: a Pocket changes only its own Body, so a cut that chooses which solids it touches cannot be stored; the booklet asks for this design only in Inventor, SolidWorks, Fusion, Solid Edge and Onshape"
+ },
+ "P21a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P21b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P21c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P22a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P22b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P22c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P23a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P23b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P23c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P25a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P25b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P25c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P26a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P26b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P26c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P27a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P27b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P27c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P28a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P28b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P29a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P29b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P30a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P30b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P30c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P31a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P31b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P31c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P32a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P32b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P32c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P33a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02i": {
+  "scripted": false,
+  "why_not": "the SheetMetal add-on has no bend transition option on a flange: its wall feature (SMBendWall) has no property for an arc or straight line transition, so the option the recipe sets cannot be stored, and the flange alone is the S02a result"
+ },
+ "S03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S10a": {
+  "scripted": false,
+  "why_not": "the SheetMetal add-on has no feature that joins two separate faces with a bend (Inventor Face + Bend): its Bend (SheetMetalBend) only rounds the sharp edge of one existing sheet solid with an inner and an outer fillet, Junction cuts a gap, and Flange and Extend start from an edge of the same sheet, so a second sheet face 5 mm away cannot be bridged"
+ },
+ "S11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S16b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S16c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S17b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X06c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X12c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X15b": {
+  "scripted": true,
+  "why_not": ""
+ }
+}

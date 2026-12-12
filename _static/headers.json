@@ -27,6 +27,12 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/alibre/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/catia/": {
    "cache-control": "no-cache",
    "content-type": "text/html; charset=utf-8",
@@ -36,6 +42,12 @@
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"FixtureBuilder.CATScript\"",
    "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/catia/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
    "x-content-type-options": "nosniff"
   },
   "/builders/coverage.json": {
@@ -58,6 +70,12 @@
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"build_creo.html\"",
    "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/creo/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
    "x-content-type-options": "nosniff"
   },
   "/builders/creo/creo_fixtures.json": {
@@ -101,6 +119,12 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/freecad/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/fusion/": {
    "cache-control": "no-cache",
    "content-type": "text/html; charset=utf-8",
@@ -110,6 +134,12 @@
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"FixtureBuilder.zip\"",
    "content-type": "application/zip",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/fusion/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
    "x-content-type-options": "nosniff"
   },
   "/builders/fusion/fixture_job.py": {
@@ -141,6 +171,12 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/inventor/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/nx/": {
    "cache-control": "no-cache",
    "content-type": "text/html; charset=utf-8",
@@ -150,6 +186,12 @@
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"FixtureBuilderNX.py\"",
    "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/nx/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
    "x-content-type-options": "nosniff"
   },
   "/builders/onshape/": {
@@ -163,9 +205,21 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/onshape/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/solidedge/": {
    "cache-control": "no-cache",
    "content-type": "text/html; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidedge/FixtureBuilder-SolidEdge.vb": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilder-SolidEdge.vb\"",
+   "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
   "/builders/solidedge/FixtureBuilder-SolidEdge.zip": {
@@ -177,6 +231,24 @@
   "/builders/solidedge/build_solidedge.ps1": {
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"build_solidedge.ps1\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidedge/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidedge/diagnose_flange.ps1": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"diagnose_flange.ps1\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidedge/diagnose_loft.ps1": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"diagnose_loft.ps1\"",
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
@@ -259,6 +331,18 @@
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"build_solidworks.py\"",
    "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks/build_solidworks_drawings.py": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"build_solidworks_drawings.py\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/solidworks/capability.json": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"capability.json\"",
+   "content-type": "application/json",
    "x-content-type-options": "nosniff"
   },
   "/builders/solidworks/latest.json": {

@@ -1,0 +1,853 @@
+{
+ "A01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A17b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A22a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A22b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A24a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A24b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A26a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A26b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A27a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A27b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D10a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D11a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D12a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D13a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D14a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D15a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D16a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D17a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D18a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "D19a": {
+  "scripted": false,
+  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+ },
+ "F04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F04e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F10d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F10e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F42a": {
+  "scripted": false,
+  "why_not": "not yet: the Split Line creation signature and face-selection marks are not documented in our API reference; the builder has no Split Line adapter"
+ },
+ "P01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P17a": {
+  "scripted": false,
+  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+ },
+ "P17b": {
+  "scripted": false,
+  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+ },
+ "P17c": {
+  "scripted": false,
+  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+ },
+ "P17d": {
+  "scripted": false,
+  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+ },
+ "P17e": {
+  "scripted": false,
+  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+ },
+ "P17f": {
+  "scripted": false,
+  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+ },
+ "P18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P20b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P33a": {
+  "scripted": false,
+  "why_not": "Solidworks emitter has no split-line or split-face path"
+ },
+ "S01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02i": {
+  "scripted": false,
+  "why_not": "skipped in SolidWorks, no file needed (its Edge Flange has no Bend Transition; Tangent To Bend is a flange position, S02e): sheetmetal flange bend transition: IEdgeFlangeFeatureData has no bend-transition member (read from the interop: 26 members in sldworks 25.5.0 / SolidWorks 2017, 30 in 32.1.0 / 2024; the four added in 2024 are AngleReference, LockAngle, PerpendicularToFace and NormalToFlangePlane, and none is a bend transition; the others cover relief type, ratio, width and depth only); not mapped"
+ },
+ "S02j": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03a": {
+  "min_version": 2022,
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03b": {
+  "min_version": 2022,
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03c": {
+  "min_version": 2022,
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03d": {
+  "min_version": 2022,
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03e": {
+  "min_version": 2022,
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03f": {
+  "min_version": 2022,
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04c": {
+  "scripted": false,
+  "why_not": "skipped in SolidWorks, no file needed (booklet 1.64: SolidWorks has no Double hem type)"
+ },
+ "S04d": {
+  "scripted": false,
+  "why_not": "sheetmetal hem teardrop: CreateDefinition has no hem to create (swFeatureNameID_e has no hem member: its values end at swFmCrossBreak = 86 in swconst 25.5.0 / SolidWorks 2017 and swFmMateController = 127 in 32.1.0 / 2024; swFmBaseFlange = 34 and swFmEdgeFlange = 37 are there, none is a hem), so there is no way to get the PropertyManager defaults the recipe leaves \"as they come\". IHemFeatureData exists in both but only as the data of a hem that is already built (IFeature.GetDefinition), and has no Initialize. The one creation call, InsertSheetMetalHem2 (Type swHemTypeTearDrop = 2 / swHemTypeRolled = 3), does take a hem angle (DAngle) and radius (DRad) that the Help says are valid only for tear-drop or rolled hems, but it takes them as explicit numbers: no member returns the angle and radius the PropertyManager proposes, the Help documents no default for either, and none of its examples builds a tear-drop or rolled hem. Numbers of our own would not be \"as they come\", so they are not guessed"
+ },
+ "S04e": {
+  "scripted": false,
+  "why_not": "sheetmetal hem rolled: CreateDefinition has no hem to create (swFeatureNameID_e has no hem member: its values end at swFmCrossBreak = 86 in swconst 25.5.0 / SolidWorks 2017 and swFmMateController = 127 in 32.1.0 / 2024; swFmBaseFlange = 34 and swFmEdgeFlange = 37 are there, none is a hem), so there is no way to get the PropertyManager defaults the recipe leaves \"as they come\". IHemFeatureData exists in both but only as the data of a hem that is already built (IFeature.GetDefinition), and has no Initialize. The one creation call, InsertSheetMetalHem2 (Type swHemTypeTearDrop = 2 / swHemTypeRolled = 3), does take a hem angle (DAngle) and radius (DRad) that the Help says are valid only for tear-drop or rolled hems, but it takes them as explicit numbers: no member returns the angle and radius the PropertyManager proposes, the Help documents no default for either, and none of its examples builds a tear-drop or rolled hem. Numbers of our own would not be \"as they come\", so they are not guessed"
+ },
+ "S04f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S05a": {
+  "min_version": 2022,
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W01h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W02d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W02e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W02f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W02g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W03d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W03e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W03f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W03g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W05c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W06c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "W07a": {
+  "scripted": true,
+  "why_not": ""
+ }
+}

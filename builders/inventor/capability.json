@@ -1,0 +1,1110 @@
+{
+ "A01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A01e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A08a": {
+  "min_version": 2022,
+  "scripted": false,
+  "why_not": "needs Inventor 2022+; app_specific model_state: model states do not exist before 2022"
+ },
+ "A08b": {
+  "min_version": 2022,
+  "scripted": false,
+  "why_not": "needs Inventor 2022+; app_specific model_state: model states do not exist before 2022"
+ },
+ "A09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A11c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A12c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A14c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A15c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A16c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A17b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A18c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A19c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A20c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A21c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A22a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A22b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A23b": {
+  "scripted": false,
+  "why_not": "Inventor keeps every placed part as a link to its own file: there is no embedded copy to break the link to"
+ },
+ "A23c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A24a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A24b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A25d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A26a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A26b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A27a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "A27b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "D18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E01f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E02e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "E03e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F42a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P04h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P05f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P09b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P17b": {
+  "scripted": false,
+  "why_not": "Inventor ThreadFeatures.Add creates cosmetic threads; no modeled thread option in StandardThreadInfo."
+ },
+ "P17c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P17d": {
+  "scripted": false,
+  "why_not": "Inventor ThreadFeatures.Add creates cosmetic threads; modeled threads are not supported"
+ },
+ "P17e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P17f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P20b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P21a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P21b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P21c": {
+  "scripted": false,
+  "why_not": "FilletFeatures.CreateFilletDefinition corner treatment is not implemented by this builder."
+ },
+ "P22a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P22b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P22c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P23a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P23b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P23c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P24d": {
+  "scripted": false,
+  "why_not": "ExtrudeDefinition.SetToExtent needs a terminal face in a separate reference body; this isolation builder does not create that reference body."
+ },
+ "P25a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P25b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P25c": {
+  "scripted": false,
+  "why_not": "RectangularPatternFeature.PatternElements suppression is not implemented by this builder."
+ },
+ "P26a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P26b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P26c": {
+  "scripted": false,
+  "why_not": "RevolveDefinition.SetTwoSideAngleExtent is not implemented by this builder."
+ },
+ "P27a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P27b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P27c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P28a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P28b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P29a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P29b": {
+  "scripted": false,
+  "why_not": "MirrorFeatures.CreateDefinition body selection is not implemented by this builder."
+ },
+ "P30a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P30b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P30c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P31a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P31b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P31c": {
+  "scripted": false,
+  "why_not": "SweepDefinition twist control is not implemented by this builder."
+ },
+ "P32a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P32b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P32c": {
+  "scripted": false,
+  "why_not": "LoftDefinition rail assignment is not implemented by this builder."
+ },
+ "P33a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02e": {
+  "scripted": false,
+  "why_not": "sheetmetal flange bend_position: FlangeDefinition has no bend-position member (HeightDatumType is the only placement option the Inventor API exposes)"
+ },
+ "S02f": {
+  "min_version": 2025,
+  "scripted": false,
+  "why_not": "flange width extents need Inventor 2025+ (FlangeEdgeSet was added in 2025)"
+ },
+ "S02g": {
+  "min_version": 2025,
+  "scripted": false,
+  "why_not": "flange width extents need Inventor 2025+ (FlangeEdgeSet was added in 2025)"
+ },
+ "S02h": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S02i": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S03f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S04g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S06d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S07c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S09a": {
+  "scripted": false,
+  "why_not": "sheetmetal contour_flange by edge extent: a contour flange attached to an edge needs a straight edge that touches the sketch plane"
+ },
+ "S09b": {
+  "scripted": false,
+  "why_not": "sheetmetal contour_flange by edge extent: a contour flange attached to an edge needs a straight edge that touches the sketch plane"
+ },
+ "S10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S13d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S16b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S16c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S17a": {
+  "scripted": false,
+  "why_not": "ContourFlangeDefinition thickness-side control is not used by this builder; the requested +Z material side cannot be guaranteed."
+ },
+ "S17b": {
+  "scripted": false,
+  "why_not": "ContourFlangeDefinition thickness-side control is not used by this builder; the requested +Z material side cannot be guaranteed."
+ },
+ "X01a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X01b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X01c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X02a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X02b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X02c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X03a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X03b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X03c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X04a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X04b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X05a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X05b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X06a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X06b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X06c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X07a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X07b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X08a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X08b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X09a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10e": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10f": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X10g": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X12c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "X15b": {
+  "scripted": true,
+  "why_not": ""
+ }
+}
