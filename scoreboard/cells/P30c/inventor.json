@@ -24,11 +24,18 @@
   "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
   "text": null
  },
- "others": [],
+ "others": [
+  {
+   "app": "inventor-2026",
+   "status": "Partial history",
+   "rebuilt": 2,
+   "total": 3
+  }
+ ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P30c-inventor",
  "downloads": [],
- "generated": "2026-12-14T18:32:15+00:00",
- "measured_at": "2026-12-14T16:20:59.821960Z",
+ "generated": "2026-12-14T18:56:20+00:00",
+ "measured_at": "2026-12-14T18:51:20.627718Z",
  "dutchman": "0.5.3",
  "solidcraft": "0.52.0"
 }
