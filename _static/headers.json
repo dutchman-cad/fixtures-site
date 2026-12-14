@@ -3240,6 +3240,9 @@
   "/scoreboard/cells/F52a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/F52b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/F53a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
@@ -3250,6 +3253,9 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/F54a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F54b/fusion.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/F54c/fusion.json": {
@@ -3267,6 +3273,12 @@
   "/scoreboard/cells/F56a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/F56b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F56c/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/F58a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
@@ -3277,6 +3289,18 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/F59b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F60a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F60b/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F60c/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F61a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/F61b/fusion.json": {
@@ -3297,10 +3321,22 @@
   "/scoreboard/cells/F63c/fusion.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/F63d/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F63e/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/F64a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/F64c/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F64d/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/F64e/fusion.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/F65a/fusion.json": {

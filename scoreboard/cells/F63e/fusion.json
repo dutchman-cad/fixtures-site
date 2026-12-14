@@ -1,0 +1,34 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "F63e",
+ "program": "fusion",
+ "program_name": "Fusion",
+ "app": "fusion-current",
+ "status": "Partial history",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 1,
+  "total": 2
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": {
+  "kind": "extrude, blind",
+  "index": 2
+ },
+ "reason": {
+  "code": "thin-extrude-thickness",
+  "owner": "Dutchman mapping",
+  "title": "Thin extrude thickness unresolved",
+  "explain": "Dutchman has not decoded the wall thickness needed to map this thin extrude yet.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F63e-fusion",
+ "downloads": [],
+ "generated": "2026-12-14T16:24:19+00:00",
+ "measured_at": "2026-12-14T16:20:59.821960Z",
+ "dutchman": "0.5.3",
+ "solidcraft": "0.52.0"
+}
