@@ -279,7 +279,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 55,
+     "cells": 53,
      "examples": [
       {
        "recipe": "P04f",
@@ -314,7 +314,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 32,
+     "cells": 34,
      "examples": [
       {
        "recipe": "P04d",
@@ -327,19 +327,19 @@
        "page": "#c-P04e-inventor"
       },
       {
+       "recipe": "P10a",
+       "cell": "cells/P10a/inventor.json",
+       "page": "#c-P10a-inventor"
+      },
+      {
+       "recipe": "P10b",
+       "cell": "cells/P10b/inventor.json",
+       "page": "#c-P10b-inventor"
+      },
+      {
        "recipe": "P11a",
        "cell": "cells/P11a/inventor.json",
        "page": "#c-P11a-inventor"
-      },
-      {
-       "recipe": "P11b",
-       "cell": "cells/P11b/inventor.json",
-       "page": "#c-P11b-inventor"
-      },
-      {
-       "recipe": "P14a",
-       "cell": "cells/P14a/inventor.json",
-       "page": "#c-P14a-inventor"
       }
      ]
     },
@@ -442,7 +442,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 44,
+     "cells": 40,
      "examples": [
       {
        "recipe": "S02a",
@@ -473,6 +473,41 @@
     },
     {
      "rank": 2,
+     "code": "native-not-mapped",
+     "owner": "cadmpeg decode",
+     "title": "Native feature not read",
+     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+     "cells": 12,
+     "examples": [
+      {
+       "recipe": "P07a",
+       "cell": "cells/P07a/fusion.json",
+       "page": "#c-P07a-fusion"
+      },
+      {
+       "recipe": "P07b",
+       "cell": "cells/P07b/fusion.json",
+       "page": "#c-P07b-fusion"
+      },
+      {
+       "recipe": "P08a",
+       "cell": "cells/P08a/fusion.json",
+       "page": "#c-P08a-fusion"
+      },
+      {
+       "recipe": "P08b",
+       "cell": "cells/P08b/fusion.json",
+       "page": "#c-P08b-fusion"
+      },
+      {
+       "recipe": "X12a",
+       "cell": "cells/X12a/fusion.json",
+       "page": "#c-X12a-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 3,
      "code": "face-edge-ref",
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
@@ -503,41 +538,6 @@
        "recipe": "F08f",
        "cell": "cells/F08f/fusion.json",
        "page": "#c-F08f-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 3,
-     "code": "native-not-mapped",
-     "owner": "cadmpeg decode",
-     "title": "Native feature not read",
-     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 9,
-     "examples": [
-      {
-       "recipe": "P07a",
-       "cell": "cells/P07a/fusion.json",
-       "page": "#c-P07a-fusion"
-      },
-      {
-       "recipe": "P07b",
-       "cell": "cells/P07b/fusion.json",
-       "page": "#c-P07b-fusion"
-      },
-      {
-       "recipe": "P08a",
-       "cell": "cells/P08a/fusion.json",
-       "page": "#c-P08a-fusion"
-      },
-      {
-       "recipe": "P08b",
-       "cell": "cells/P08b/fusion.json",
-       "page": "#c-P08b-fusion"
-      },
-      {
-       "recipe": "X12a",
-       "cell": "cells/X12a/fusion.json",
-       "page": "#c-X12a-fusion"
       }
      ]
     },
@@ -738,6 +738,26 @@
     },
     {
      "rank": 12,
+     "code": "sc-replay-position",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body sits elsewhere",
+     "explain": "SolidCraft's replay put a body in a different place than the original.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "F14d",
+       "cell": "cells/F14d/fusion.json",
+       "page": "#c-F14d-fusion"
+      },
+      {
+       "recipe": "F44b",
+       "cell": "cells/F44b/fusion.json",
+       "page": "#c-F44b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 13,
      "code": "extrude-unsupported",
      "owner": "Dutchman mapping",
      "title": "Extrude kind not supported",
@@ -752,7 +772,7 @@
      ]
     },
     {
-     "rank": 13,
+     "rank": 14,
      "code": "hole-unresolved",
      "owner": "Dutchman mapping",
      "title": "Hole placement not resolved",
@@ -767,7 +787,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 15,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -782,7 +802,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 16,
      "code": "revolve-to-plane",
      "owner": "Dutchman mapping",
      "title": "Revolve to plane not supported",
@@ -797,7 +817,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 17,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -808,21 +828,6 @@
        "recipe": "F15b",
        "cell": "cells/F15b/fusion.json",
        "page": "#c-F15b-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 17,
-     "code": "sc-replay-position",
-     "owner": "SolidCraft",
-     "title": "Rebuilt body sits elsewhere",
-     "explain": "SolidCraft's replay put a body in a different place than the original.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "F14d",
-       "cell": "cells/F14d/fusion.json",
-       "page": "#c-F14d-fusion"
       }
      ]
     },
@@ -1976,12 +1981,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 291
+   "cells": 285
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 149
+   "cells": 154
   },
   {
    "code": "model-check-fails",
@@ -2044,6 +2049,11 @@
    "cells": 6
   },
   {
+   "code": "sc-replay-position",
+   "owner": "SolidCraft",
+   "cells": 6
+  },
+  {
    "code": "chamfer-unresolved",
    "owner": "Dutchman mapping",
    "cells": 5
@@ -2051,11 +2061,6 @@
   {
    "code": "pattern-unsupported",
    "owner": "Dutchman mapping",
-   "cells": 5
-  },
-  {
-   "code": "sc-replay-position",
-   "owner": "SolidCraft",
    "cells": 5
   },
   {
@@ -2164,7 +2169,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-14T11:15:19+00:00",
+ "generated": "2026-12-14T11:34:38+00:00",
  "measured_at": "2026-12-14T09:35:56.025236Z",
  "dutchman": "0.5.3"
 }
