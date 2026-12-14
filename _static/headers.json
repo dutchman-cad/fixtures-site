@@ -3264,6 +3264,9 @@
   "/scoreboard/cells/F55c/fusion.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/F56a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/F58a/fusion.json": {
    "cache-control": "public, max-age=300"
   },

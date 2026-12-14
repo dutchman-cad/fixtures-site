@@ -618,9 +618,9 @@
   },
   "fusion": {
    "name": "Fusion",
-   "cells": 413,
+   "cells": 414,
    "full": 239,
-   "stopped": 174,
+   "stopped": 175,
    "blockers": [
     {
      "rank": 1,
@@ -628,7 +628,7 @@
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
      "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
-     "cells": 64,
+     "cells": 65,
      "examples": [
       {
        "recipe": "P19a",
@@ -2557,7 +2557,7 @@
   {
    "code": "face-edge-ref",
    "owner": "cadmpeg decode",
-   "cells": 92
+   "cells": 93
   },
   {
    "code": "model-check-fails",
@@ -2765,7 +2765,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-14T14:56:31+00:00",
- "measured_at": "2026-12-14T14:51:09.943611Z",
+ "generated": "2026-12-14T15:10:52+00:00",
+ "measured_at": "2026-12-14T15:06:02.004453Z",
  "dutchman": "0.5.3"
 }
