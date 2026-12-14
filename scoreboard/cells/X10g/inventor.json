@@ -13,12 +13,15 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "native feature",
+  "index": 2
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "native-not-mapped",
+  "owner": "cadmpeg decode",
+  "title": "Native feature not read",
+  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
   "text": null
  },
  "others": [
@@ -43,7 +46,7 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X10g-inventor",
  "downloads": [],
- "generated": "2026-12-14T07:23:18+00:00",
+ "generated": "2026-12-14T07:37:42+00:00",
  "measured_at": "2026-12-14T06:41:32.159968Z",
  "dutchman": "0.5.3 (0 of 2134 files; the rest carried from an earlier release)",
  "solidcraft": "0.52.0"
