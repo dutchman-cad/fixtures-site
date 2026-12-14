@@ -18,10 +18,10 @@
   "index": null
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "assembly-no-parts",
+  "owner": "Dutchman mapping",
+  "title": "Assembly places no parts",
+  "explain": "The assembly has no placed parts, so there is nothing to rebuild.",
   "text": null
  },
  "others": [
@@ -34,8 +34,8 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A26b-inventor",
  "downloads": [],
- "generated": "2026-12-14T12:11:36+00:00",
- "measured_at": "2026-12-14T11:50:56.033981Z",
+ "generated": "2026-12-14T13:36:40+00:00",
+ "measured_at": "2026-12-14T12:36:00.101298Z",
  "dutchman": "0.5.3",
  "solidcraft": "0.52.0"
 }

@@ -1,0 +1,34 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "F65a",
+ "program": "fusion",
+ "program_name": "Fusion",
+ "app": "fusion-current",
+ "status": "Partial history",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 1,
+  "total": 2
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": {
+  "kind": "revolve",
+  "index": 2
+ },
+ "reason": {
+  "code": "revolve-unresolved",
+  "owner": "Dutchman mapping",
+  "title": "Revolve not resolved",
+  "explain": "The revolve's profile, axis or two-sided turn directions cannot be resolved.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F65a-fusion",
+ "downloads": [],
+ "generated": "2026-12-14T13:36:40+00:00",
+ "measured_at": "2026-12-14T12:36:00.101298Z",
+ "dutchman": "0.5.3",
+ "solidcraft": "0.52.0"
+}

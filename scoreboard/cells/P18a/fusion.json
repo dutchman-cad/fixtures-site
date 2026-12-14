@@ -1,0 +1,34 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "P18a",
+ "program": "fusion",
+ "program_name": "Fusion",
+ "app": "fusion-current",
+ "status": "Partial history",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 7,
+  "total": 8
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": {
+  "kind": "native feature",
+  "index": 8
+ },
+ "reason": {
+  "code": "native-not-mapped",
+  "owner": "cadmpeg decode",
+  "title": "Native feature not read",
+  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P18a-fusion",
+ "downloads": [],
+ "generated": "2026-12-14T13:36:40+00:00",
+ "measured_at": "2026-12-14T12:36:00.101298Z",
+ "dutchman": "0.5.3",
+ "solidcraft": "0.52.0"
+}
