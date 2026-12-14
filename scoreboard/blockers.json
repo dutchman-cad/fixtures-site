@@ -273,18 +273,8 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 76,
+     "cells": 74,
      "examples": [
-      {
-       "recipe": "P04d",
-       "cell": "cells/P04d/inventor.json",
-       "page": "#c-P04d-inventor"
-      },
-      {
-       "recipe": "P04e",
-       "cell": "cells/P04e/inventor.json",
-       "page": "#c-P04e-inventor"
-      },
       {
        "recipe": "P04f",
        "cell": "cells/P04f/inventor.json",
@@ -299,6 +289,16 @@
        "recipe": "P04h",
        "cell": "cells/P04h/inventor.json",
        "page": "#c-P04h-inventor"
+      },
+      {
+       "recipe": "P05e",
+       "cell": "cells/P05e/inventor.json",
+       "page": "#c-P05e-inventor"
+      },
+      {
+       "recipe": "P05f",
+       "cell": "cells/P05f/inventor.json",
+       "page": "#c-P05f-inventor"
       }
      ]
     },
@@ -308,8 +308,18 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 18,
+     "cells": 20,
      "examples": [
+      {
+       "recipe": "P04d",
+       "cell": "cells/P04d/inventor.json",
+       "page": "#c-P04d-inventor"
+      },
+      {
+       "recipe": "P04e",
+       "cell": "cells/P04e/inventor.json",
+       "page": "#c-P04e-inventor"
+      },
       {
        "recipe": "E03b",
        "cell": "cells/E03b/inventor.json",
@@ -324,16 +334,6 @@
        "recipe": "E03d",
        "cell": "cells/E03d/inventor.json",
        "page": "#c-E03d-inventor"
-      },
-      {
-       "recipe": "S02d",
-       "cell": "cells/S02d/inventor.json",
-       "page": "#c-S02d-inventor"
-      },
-      {
-       "recipe": "S02f",
-       "cell": "cells/S02f/inventor.json",
-       "page": "#c-S02f-inventor"
       }
      ]
     },
@@ -1915,12 +1915,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 312
+   "cells": 310
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 135
+   "cells": 137
   },
   {
    "code": "model-check-fails",
@@ -2098,7 +2098,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-14T06:13:20+00:00",
+ "generated": "2026-12-14T06:22:22+00:00",
  "measured_at": "2026-12-14T05:05:43.527959Z",
  "dutchman": "0.5.3 (0 of 2134 files; the rest carried from an earlier release)"
 }
