@@ -223,6 +223,12 @@
    "title": "Every feature rebuilt, shape differs",
    "explain": "All features rebuilt, yet the written shape differs from the original; the cause is not traced yet."
   },
+  "sheet-metal-unsupported": {
+   "code": "sheet-metal-unsupported",
+   "owner": "Dutchman mapping",
+   "title": "Sheet-metal profile not supported",
+   "explain": "A sheet-metal flange whose profile is native, not sketch lines and arcs, is not mapped yet."
+  },
   "sketch-plane-unsupported": {
    "code": "sketch-plane-unsupported",
    "owner": "Dutchman mapping",
@@ -432,9 +438,9 @@
   },
   "fusion": {
    "name": "Fusion",
-   "cells": 318,
+   "cells": 330,
    "full": 217,
-   "stopped": 101,
+   "stopped": 113,
    "blockers": [
     {
      "rank": 1,
@@ -473,6 +479,41 @@
     },
     {
      "rank": 2,
+     "code": "face-edge-ref",
+     "owner": "cadmpeg decode",
+     "title": "Face or edge reference not resolved",
+     "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
+     "cells": 17,
+     "examples": [
+      {
+       "recipe": "F08a",
+       "cell": "cells/F08a/fusion.json",
+       "page": "#c-F08a-fusion"
+      },
+      {
+       "recipe": "F08b",
+       "cell": "cells/F08b/fusion.json",
+       "page": "#c-F08b-fusion"
+      },
+      {
+       "recipe": "F08d",
+       "cell": "cells/F08d/fusion.json",
+       "page": "#c-F08d-fusion"
+      },
+      {
+       "recipe": "F08e",
+       "cell": "cells/F08e/fusion.json",
+       "page": "#c-F08e-fusion"
+      },
+      {
+       "recipe": "F08f",
+       "cell": "cells/F08f/fusion.json",
+       "page": "#c-F08f-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 3,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
@@ -503,41 +544,6 @@
        "recipe": "X12a",
        "cell": "cells/X12a/fusion.json",
        "page": "#c-X12a-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 3,
-     "code": "face-edge-ref",
-     "owner": "cadmpeg decode",
-     "title": "Face or edge reference not resolved",
-     "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
-     "cells": 11,
-     "examples": [
-      {
-       "recipe": "F08a",
-       "cell": "cells/F08a/fusion.json",
-       "page": "#c-F08a-fusion"
-      },
-      {
-       "recipe": "F08b",
-       "cell": "cells/F08b/fusion.json",
-       "page": "#c-F08b-fusion"
-      },
-      {
-       "recipe": "F08d",
-       "cell": "cells/F08d/fusion.json",
-       "page": "#c-F08d-fusion"
-      },
-      {
-       "recipe": "F08e",
-       "cell": "cells/F08e/fusion.json",
-       "page": "#c-F08e-fusion"
-      },
-      {
-       "recipe": "F08f",
-       "cell": "cells/F08f/fusion.json",
-       "page": "#c-F08f-fusion"
       }
      ]
     },
@@ -613,6 +619,41 @@
     },
     {
      "rank": 6,
+     "code": "thin-extrude-thickness",
+     "owner": "Dutchman mapping",
+     "title": "Thin extrude thickness unresolved",
+     "explain": "Dutchman has not decoded the wall thickness needed to map this thin extrude yet.",
+     "cells": 5,
+     "examples": [
+      {
+       "recipe": "F20d",
+       "cell": "cells/F20d/fusion.json",
+       "page": "#c-F20d-fusion"
+      },
+      {
+       "recipe": "F63a",
+       "cell": "cells/F63a/fusion.json",
+       "page": "#c-F63a-fusion"
+      },
+      {
+       "recipe": "F63c",
+       "cell": "cells/F63c/fusion.json",
+       "page": "#c-F63c-fusion"
+      },
+      {
+       "recipe": "F64a",
+       "cell": "cells/F64a/fusion.json",
+       "page": "#c-F64a-fusion"
+      },
+      {
+       "recipe": "F64c",
+       "cell": "cells/F64c/fusion.json",
+       "page": "#c-F64c-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 7,
      "code": "feature-not-mapped",
      "owner": "Dutchman mapping",
      "title": "Feature not mapped yet",
@@ -637,7 +678,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 8,
      "code": "extrude-cylinder-end",
      "owner": "Dutchman mapping",
      "title": "Extrude to cylinder not supported",
@@ -657,7 +698,7 @@
      ]
     },
     {
-     "rank": 8,
+     "rank": 9,
      "code": "no-solids",
      "owner": "cadmpeg decode",
      "title": "No solids or surfaces read",
@@ -677,7 +718,7 @@
      ]
     },
     {
-     "rank": 9,
+     "rank": 10,
      "code": "pattern-unsupported",
      "owner": "Dutchman mapping",
      "title": "Pattern not supported",
@@ -697,7 +738,7 @@
      ]
     },
     {
-     "rank": 10,
+     "rank": 11,
      "code": "sc-refused-fillet",
      "owner": "SolidCraft",
      "title": "SolidCraft: fillet does not fit",
@@ -717,7 +758,7 @@
      ]
     },
     {
-     "rank": 11,
+     "rank": 12,
      "code": "sc-refused-thread",
      "owner": "SolidCraft",
      "title": "SolidCraft: thread start unclear",
@@ -737,7 +778,7 @@
      ]
     },
     {
-     "rank": 12,
+     "rank": 13,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -757,7 +798,27 @@
      ]
     },
     {
-     "rank": 13,
+     "rank": 14,
+     "code": "sheet-metal-unsupported",
+     "owner": "Dutchman mapping",
+     "title": "Sheet-metal profile not supported",
+     "explain": "A sheet-metal flange whose profile is native, not sketch lines and arcs, is not mapped yet.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "F62a",
+       "cell": "cells/F62a/fusion.json",
+       "page": "#c-F62a-fusion"
+      },
+      {
+       "recipe": "F62b",
+       "cell": "cells/F62b/fusion.json",
+       "page": "#c-F62b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 15,
      "code": "extrude-unsupported",
      "owner": "Dutchman mapping",
      "title": "Extrude kind not supported",
@@ -772,7 +833,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 16,
      "code": "hole-unresolved",
      "owner": "Dutchman mapping",
      "title": "Hole placement not resolved",
@@ -787,7 +848,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 17,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -802,7 +863,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 18,
      "code": "revolve-to-plane",
      "owner": "Dutchman mapping",
      "title": "Revolve to plane not supported",
@@ -817,7 +878,7 @@
      ]
     },
     {
-     "rank": 17,
+     "rank": 19,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -832,7 +893,7 @@
      ]
     },
     {
-     "rank": 18,
+     "rank": 20,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -847,7 +908,7 @@
      ]
     },
     {
-     "rank": 19,
+     "rank": 21,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -862,7 +923,7 @@
      ]
     },
     {
-     "rank": 20,
+     "rank": 22,
      "code": "sweep-boundary-unresolved",
      "owner": "Dutchman mapping",
      "title": "Sweep boundary not resolved",
@@ -877,22 +938,7 @@
      ]
     },
     {
-     "rank": 21,
-     "code": "thin-extrude-thickness",
-     "owner": "Dutchman mapping",
-     "title": "Thin extrude thickness unresolved",
-     "explain": "Dutchman has not decoded the wall thickness needed to map this thin extrude yet.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "F20d",
-       "cell": "cells/F20d/fusion.json",
-       "page": "#c-F20d-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 22,
+     "rank": 23,
      "code": "thread-unsupported",
      "owner": "Dutchman mapping",
      "title": "Modeled thread not supported",
@@ -907,7 +953,7 @@
      ]
     },
     {
-     "rank": 23,
+     "rank": 24,
      "code": "undecoded-pattern",
      "owner": "cadmpeg decode",
      "title": "Repeat not decoded",
@@ -2009,6 +2055,11 @@
    "cells": 26
   },
   {
+   "code": "face-edge-ref",
+   "owner": "cadmpeg decode",
+   "cells": 22
+  },
+  {
    "code": "edge-identity",
    "owner": "Dutchman mapping",
    "cells": 21
@@ -2017,11 +2068,6 @@
    "code": "parts-missing",
    "owner": "builder",
    "cells": 20
-  },
-  {
-   "code": "face-edge-ref",
-   "owner": "cadmpeg decode",
-   "cells": 16
   },
   {
    "code": "feature-not-mapped",
@@ -2060,6 +2106,11 @@
   },
   {
    "code": "pattern-unsupported",
+   "owner": "Dutchman mapping",
+   "cells": 5
+  },
+  {
+   "code": "thin-extrude-thickness",
    "owner": "Dutchman mapping",
    "cells": 5
   },
@@ -2114,6 +2165,11 @@
    "cells": 2
   },
   {
+   "code": "sheet-metal-unsupported",
+   "owner": "Dutchman mapping",
+   "cells": 2
+  },
+  {
    "code": "extrude-unsupported",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2154,11 +2210,6 @@
    "cells": 1
   },
   {
-   "code": "thin-extrude-thickness",
-   "owner": "Dutchman mapping",
-   "cells": 1
-  },
-  {
    "code": "thread-unsupported",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2169,7 +2220,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-14T11:34:38+00:00",
- "measured_at": "2026-12-14T09:35:56.025236Z",
+ "generated": "2026-12-14T11:53:19+00:00",
+ "measured_at": "2026-12-14T11:50:56.033981Z",
  "dutchman": "0.5.3"
 }
