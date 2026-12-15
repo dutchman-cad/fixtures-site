@@ -305,9 +305,9 @@
  "programs": {
   "inventor": {
    "name": "Inventor",
-   "cells": 260,
-   "full": 154,
-   "stopped": 106,
+   "cells": 264,
+   "full": 156,
+   "stopped": 108,
    "blockers": [
     {
      "rank": 1,
@@ -315,7 +315,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 64,
+     "cells": 66,
      "examples": [
       {
        "recipe": "P04d",
@@ -2547,7 +2547,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 263
+   "cells": 265
   },
   {
    "code": "unclassified",
@@ -2765,7 +2765,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-15T14:39:11+00:00",
- "measured_at": "2026-12-14T18:51:20.627718Z",
+ "generated": "2026-12-15T14:59:11+00:00",
+ "measured_at": "2026-12-15T14:52:44.169568Z",
  "dutchman": "0.5.3"
 }
