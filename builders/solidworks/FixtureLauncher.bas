@@ -534,6 +534,11 @@ End Function
 
 Private Function DefaultOutputRoot() As String
     Dim pub As String, result As String
+    ' SolidWorks started by Start-SolidWorks-Clean.cmd: everything goes under its neutral folder.
+    If Left$(LCase$(Replace(EnvText("TEMP"), "/", "\")), 17) = "c:\cadmpeg-repro\" Then
+        DefaultOutputRoot = "C:\cadmpeg-repro"
+        Exit Function
+    End If
     pub = Replace(EnvText("PUBLIC"), "/", "\")
     Do While Len(pub) > 0 And Right$(pub, 1) = "\"
         pub = Left$(pub, Len(pub) - 1)

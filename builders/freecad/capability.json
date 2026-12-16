@@ -964,8 +964,8 @@
   "why_not": ""
  },
  "P24d": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "P24d requests a reference face at z=10 but creates no reference body or terminal face"
  },
  "P25a": {
   "scripted": true,

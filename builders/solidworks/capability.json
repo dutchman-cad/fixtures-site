@@ -288,44 +288,44 @@
   "why_not": ""
  },
  "D10a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D11a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D12a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D13a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D14a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D15a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D16a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D17a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D18a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "D19a": {
-  "scripted": false,
-  "why_not": "made by the drawings package (FixtureDrawings.bas)"
+  "scripted": true,
+  "why_not": ""
  },
  "F04a": {
   "scripted": true,
@@ -356,8 +356,8 @@
   "why_not": ""
  },
  "F42a": {
-  "scripted": false,
-  "why_not": "not yet: the Split Line creation signature and face-selection marks are not documented in our API reference; the builder has no Split Line adapter"
+  "scripted": true,
+  "why_not": ""
  },
  "P01a": {
   "scripted": true,
@@ -564,8 +564,8 @@
   "why_not": ""
  },
  "P33a": {
-  "scripted": false,
-  "why_not": "Solidworks emitter has no split-line or split-face path"
+  "scripted": true,
+  "why_not": ""
  },
  "S01a": {
   "scripted": true,
@@ -642,8 +642,8 @@
  },
  "S03f": {
   "min_version": 2022,
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "Measured on SolidWorks 2026 and 2027: the round (obround) bend relief leaves the part identical to S03a (both 16844.12 mm3, 21 faces); the corner has its own relief."
  },
  "S04a": {
   "scripted": true,

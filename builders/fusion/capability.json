@@ -748,8 +748,8 @@
   "why_not": ""
  },
  "F16g": {
-  "scripted": false,
-  "why_not": "Construction plane method/settings not implemented: three_points"
+  "scripted": true,
+  "why_not": ""
  },
  "F16h": {
   "scripted": true,
@@ -805,7 +805,7 @@
  },
  "F18f": {
   "scripted": false,
-  "why_not": "Joint-origin between-face or custom orientation semantics are not implemented"
+  "why_not": "Joint-origin Between Two Faces needs a check on a real Fusion: the JointOrigins.createInput geometry for two planar faces (adsk.fusion.JointOriginBetweenTwoPlanesGeometry.create, with its midpoint/offset members) is not confirmed by any reference here; JointGeometry has no between-two-planes create method"
  },
  "F19a": {
   "scripted": false,
@@ -940,8 +940,8 @@
   "why_not": ""
  },
  "F32c": {
-  "scripted": false,
-  "why_not": "Unsupported chamfer settings: edges"
+  "scripted": true,
+  "why_not": ""
  },
  "F33a": {
   "scripted": true,
@@ -992,12 +992,12 @@
   "why_not": "Occurrence patterns and non-root activation are not implemented"
  },
  "F37e": {
-  "scripted": false,
-  "why_not": "Occurrences.addNewComponentCopy is available, but cross-component body references in the nested recipe are not resolved by this builder"
+  "scripted": true,
+  "why_not": ""
  },
  "F37f": {
-  "scripted": false,
-  "why_not": "Occurrences.addNewComponentCopy is available, but cross-component body references in the nested recipe are not resolved by this builder"
+  "scripted": true,
+  "why_not": ""
  },
  "F37g": {
   "scripted": false,

@@ -320,4 +320,14 @@ var RECIPES = {
   // R02b: (ctx) => ctx.notScripted('not written yet'),
   // R02c: Start again from a and ONLY rotate the section orientation 90 degrees in the sketch, keeping TOP as the sketch plane; save R02c.
   // R02c: (ctx) => ctx.notScripted('not written yet'),
+  // R03a: Extrude state controlled saves
+  // R03a: (ctx) => ctx.notScripted('not written yet'),
+  // R03b: Rename only that extrude to BOSS. Save R03b.
+  // R03b: (ctx) => ctx.notScripted('not written yet'),
+  // R03c: Suppress that extrude. Save R03c.
+  // R03c: (ctx) => ctx.notScripted('not written yet'),
+  // R03d: Resume it. Save R03d.
+  // R03d: (ctx) => ctx.notScripted('not written yet'),
+  // R03e: Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e.
+  // R03e: (ctx) => ctx.notScripted('not written yet'),
 };

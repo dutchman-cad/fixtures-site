@@ -1,18 +1,18 @@
 {
   "alibre": {
     "designs": 151,
-    "scripted": 82,
-    "not_yet": 69
+    "scripted": 86,
+    "not_yet": 65
   },
   "fusion": {
     "designs": 537,
-    "scripted": 415,
-    "not_yet": 122
+    "scripted": 419,
+    "not_yet": 118
   },
   "inventor": {
     "designs": 276,
-    "scripted": 264,
-    "not_yet": 12
+    "scripted": 268,
+    "not_yet": 8
   },
   "nx": {
     "designs": 149,
@@ -25,28 +25,28 @@
     "not_yet": 17
   },
   "solidedge": {
-    "designs": 270,
-    "scripted": 263,
-    "not_yet": 7
+    "designs": 300,
+    "scripted": 282,
+    "not_yet": 18
   },
   "solidworks": {
     "designs": 211,
-    "scripted": 189,
-    "not_yet": 22
+    "scripted": 200,
+    "not_yet": 11
   },
   "freecad": {
     "designs": 356,
-    "scripted": 28,
-    "not_yet": 328
+    "scripted": 338,
+    "not_yet": 18
   },
   "creo": {
-    "designs": 157,
+    "designs": 162,
     "scripted": 0,
-    "not_yet": 157
+    "not_yet": 162
   },
   "catia": {
     "designs": 280,
-    "scripted": 6,
-    "not_yet": 274
+    "scripted": 90,
+    "not_yet": 190
   }
 }

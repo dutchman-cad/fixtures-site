@@ -125,7 +125,7 @@ LAST_ZIP = []
 LAST_FINISH = []
 LAST_FOLDER = []
 LAST_SEND = []
-BUILDER_VERSION = '2026.12.15.1'
+BUILDER_VERSION = '2026.12.15.4'
 BUDGET_SECONDS = 120
 sw_major = 26
 api_inputs = ''
@@ -601,14 +601,25 @@ def make_zip(app, folder, results, archive):
     macro's Shell.Application route). Counted in a `mitigations:` line of its own (the recipes' lines are written before the zip). Never raises."""
     if private_stuck:
         return False
+    if not native_gate(folder):
+        return False
     if any((p.name.lower().startswith('fixturescan-') for p in folder.rglob('*'))):
         log_line(folder, 'zip', 'zip refused: scan temp in output folder')
         return False
+    log = folder / LOG_FILE
+    if log.is_file():
+        clean_log = scrub_text(log.read_text(encoding='utf-8').replace(str(folder), folder.name))
+        log.write_text(clean_log, encoding='utf-8')
+        (folder / 'run.log').write_text(clean_log, encoding='utf-8')
     names = list(dict.fromkeys(['results.json'] + [n for r in results if not r.get('private') for n in r['files']]))
+    if (folder / 'manifest.json').exists():
+        names.append('manifest.json')
     if (folder / 'selection.json').exists():
         names.append('selection.json')
     if (folder / LOG_FILE).exists():
         names.append(LOG_FILE)
+    if (folder / 'run.log').exists():
+        names.append('run.log')
     error_file = folder.parent / (folder.name + '-zip-error.txt')
     counts = {}
 
@@ -1156,6 +1167,7 @@ def save(doc, path):
         except Exception as exc:
             log_line(path.parent, 'setup', 'STEP header: ' + str(exc))
     export_guard(path)
+    native_after_save(path)
     summary_readback(doc)
 NAME_CHOICE_HEAD = 'These files still contain your name as SolidWorks wrote it:'
 NAME_CHOICE_OK = "OK: Keep my name in these files. They go into the zip. They may be published in the public domain with your name in them, and that can't be undone after upload."
@@ -1807,6 +1819,8 @@ def identity_roots():
     return [environment_value(n) for n in ('OneDrive', 'OneDriveCommercial', 'OneDriveConsumer', 'MYDOCUMENTS') if environment_value(n)]
 
 def default_output_root():
+    if environment_value('TEMP').replace('/', '\\').lower().startswith('c:\\cadmpeg-repro\\'):
+        return 'C:\\cadmpeg-repro'
     public = environment_value('PUBLIC').replace('/', '\\').rstrip('\\')
     return public + '\\Documents\\FixtureBuilder' if public else 'C:\\FixtureBuilder'
 
@@ -2237,6 +2251,188 @@ def readback_text():
     if not readback_state:
         return 'summary info read-back: no file was saved'
     return 'summary info read-back after save: ' + ' '.join(('%s=%s' % (label, readback_state.get(label, 'not read')) for _, label in SUMMARY_FIELDS))
+NATIVE_REASONS = (('read', 'the file could not be read'), ('old', 'an old file container this check cannot read'), ('users', 'a personal folder path (a Users\\<name> folder)'), ('onedrive', 'a OneDrive folder path'), ('unreadable', 'a compressed part this check could not read'), ('nostream', 'no compressed part this check can read (an unknown file format)'))
+NATIVE_MARK = bytes((20, 0, 6, 0, 8, 0))
+NATIVE_WRAP = bytes.fromhex('231dd571da8148a2a85898b21b89ef99')
+NATIVE_OLD = bytes.fromhex('d0cf11e0a1b11ae1')
+NATIVE_STREAM_CAP = 67108864
+NATIVE_MAX_DEPTH = 3
+NATIVE_EXEMPT = ('public', 'default', 'all users', 'shared')
+NATIVE_NAME_END = (0, 9, 10, 13, 34, 42, 47, 58, 60, 62, 63, 92, 124)
+
+def native_unit(data, at, step):
+    """The character at a byte offset (step 1: a byte, step 2: a UTF-16LE unit), ASCII letters lower-cased; -1 past the end."""
+    if at + step > len(data):
+        return -1
+    code = data[at] if step == 1 else data[at] + 256 * data[at + 1]
+    return code + 32 if 65 <= code <= 90 else code
+
+def native_personal_name(data, at, step):
+    """at: just past "Users". True when a separator and then a folder name that is nobody's shared folder follow."""
+    if native_unit(data, at, step) not in (47, 92):
+        return False
+    while native_unit(data, at, step) in (47, 92):
+        at += step
+    name = ''
+    while len(name) < 64:
+        code = native_unit(data, at, step)
+        if code < 0 or code in NATIVE_NAME_END:
+            break
+        name += chr(code)
+        at += step
+    name = name.rstrip(' .')
+    return bool(name) and name not in NATIVE_EXEMPT
+
+def native_rules(data, found):
+    """Adds 'users' and 'onedrive' to found for what these bytes hold."""
+    lower = data.lower()
+    for step, codec in ((1, 'ascii'), (2, 'utf-16-le')):
+        if 'onedrive'.encode(codec) in lower:
+            found.add('onedrive')
+        needle = 'users'.encode(codec)
+        at = lower.find(needle)
+        while at >= 0 and 'users' not in found:
+            if at >= step and native_unit(data, at - step, step) in (47, 92) and native_personal_name(data, at + 5 * step, step):
+                found.add('users')
+            at = lower.find(needle, at + 1)
+
+def native_u32(data, at):
+    return int.from_bytes(data[at:at + 4], 'little')
+
+def native_inflate(data, wbits, limit):
+    """The inflated bytes of a complete stream at the start of data, or None."""
+    import zlib
+    try:
+        inflater = zlib.decompressobj(wbits)
+        out = inflater.decompress(data, limit + 1)
+        return out if inflater.eof and len(out) <= limit else None
+    except zlib.error:
+        return None
+
+def native_frame_name(name):
+    """A block's stored name with its nibbles swapped back is printable ASCII: the frame is a real one."""
+    return bool(name) and all((32 <= (b << 4 | b >> 4) & 255 < 127 for b in name))
+
+def native_streams(data, found, out):
+    """Appends every inflated stream of data to out; adds 'unreadable' to found for a block that does not inflate."""
+    at = data.find(NATIVE_MARK)
+    while at >= 0:
+        step = 1
+        if at + 26 <= len(data):
+            packed, plain, named = (native_u32(data, at + 14), native_u32(data, at + 18), native_u32(data, at + 22))
+            start = at + 26 + named
+            if packed > 0 and named < 1000 and (plain <= NATIVE_STREAM_CAP) and (start + packed <= len(data)):
+                got = native_inflate(data[start:start + packed], -15, plain)
+                if got is not None and len(got) == plain:
+                    out.append(got)
+                    step = start + packed - at
+                else:
+                    cell = plain and native_u32(data, at + 10) == 2 * plain and (packed == plain // 2)
+                    entry = native_u32(data, at + 10) == 0 and plain == 0
+                    if not cell and (not entry) and native_frame_name(data[at + 26:start]):
+                        found.add('unreadable')
+        at = data.find(NATIVE_MARK, at + step)
+    at = data.find(NATIVE_WRAP)
+    while at >= 0:
+        if at + 24 <= len(data):
+            plain, packed = (native_u32(data, at + 16), native_u32(data, at + 20))
+            if 0 < packed <= len(data) - at - 24 and 0 < plain <= NATIVE_STREAM_CAP:
+                got = native_inflate(data[at + 24:at + 24 + packed], 15, plain)
+                if got is not None and len(got) == plain:
+                    out.append(got)
+        at = data.find(NATIVE_WRAP, at + 1)
+    at = data.find(b'x')
+    while 0 <= at < len(data) - 6:
+        if data[at + 1] in (1, 94, 156, 218):
+            got = native_inflate(data[at:], 15, NATIVE_STREAM_CAP)
+            if got:
+                out.append(got)
+        at = data.find(b'x', at + 1)
+
+def native_scan_bytes(data):
+    """The rule keys a saved SolidWorks file fails, in NATIVE_REASONS order; [] is a PASS."""
+    found, streams, level = (set(), 0, [data])
+    if data.startswith(NATIVE_OLD):
+        found.add('old')
+    for depth in range(NATIVE_MAX_DEPTH + 1):
+        inner = []
+        for buffer in level:
+            native_rules(buffer, found)
+            if depth < NATIVE_MAX_DEPTH:
+                native_streams(buffer, found, inner)
+        streams += len(inner)
+        level = inner
+    if not streams and 'old' not in found:
+        found.add('nostream')
+    return [key for key, _ in NATIVE_REASONS if key in found]
+
+def native_text(keys):
+    return '; '.join((text for key, text in NATIVE_REASONS if key in keys))
+
+def native_file_reason(path):
+    """'' for a PASS, else what the file holds (never the path or the name it holds)."""
+    try:
+        data = pathlib.Path(path).read_bytes()
+    except OSError:
+        return native_text(['read'])
+    return native_text(native_scan_bytes(data))
+
+def native_temp_personal(temp):
+    """TEMP is under a person's folder or OneDrive: every file this SolidWorks saves would fail the scan."""
+    found = set()
+    native_rules(str(temp).encode('utf-8'), found)
+    return bool(found)
+NATIVE_FAIL_FILE = 'personal-path-FAIL.txt'
+TEMP_REFUSAL = 'This SolidWorks was started with a Windows TEMP folder that carries a personal path, and SolidWorks writes that folder into every file it saves. Close SolidWorks and start it with Start-SolidWorks-Clean.cmd, then run the macro again. Nothing was built.'
+native_seen = {}
+native_failed = []
+
+def native_saved(path):
+    return str(path).lower().endswith(('.sldprt', '.sldasm', '.slddrw'))
+
+def native_checked_reason(path):
+    """A PASS is remembered per saved state of a file (path, size, time). Anything else is scanned again."""
+    try:
+        status = pathlib.Path(path).stat()
+        key = (str(path).lower(), status.st_size, status.st_mtime_ns)
+    except OSError:
+        return native_file_reason(path)
+    if key in native_seen:
+        return ''
+    reason = native_file_reason(path)
+    if not reason:
+        native_seen[key] = True
+    return reason
+
+def native_after_save(path):
+    if not native_saved(path) or not pathlib.Path(path).is_file():
+        return
+    reason = native_checked_reason(path)
+    if reason:
+        log_line(pathlib.Path(path).parent, 'personal path scan', 'FAIL: %s holds %s' % (pathlib.Path(path).name, reason))
+
+def native_gate(folder):
+    """Mark a failed scan private only; refuse the zip only for an explicitly public run."""
+    native_failed.clear()
+    if native_temp_personal(environment_value('TEMP')):
+        native_failed.append('TEMP')
+    for path in sorted(pathlib.Path(folder).rglob('*')):
+        if native_saved(path.name) and (not path.name.startswith('~$')) and path.is_file():
+            reason = native_checked_reason(path)
+            if reason:
+                native_failed.append(path.name)
+                log_line(folder, 'personal path scan', 'FAIL: %s holds %s. Private only, not publishable.' % (path.name, reason))
+    if not native_failed:
+        log_line(folder, 'personal path scan', 'PASS: no personal path in the saved SolidWorks files')
+        return True
+    (pathlib.Path(folder) / NATIVE_FAIL_FILE).write_text('The saved SolidWorks files hold a personal path: private only, not publishable.\n', encoding='ascii')
+    (pathlib.Path(folder) / 'manifest.json').write_text('{"private_only":true}', encoding='ascii')
+    return environment_value('CADMPEG_PUBLIC_CC0') != '1'
+
+def native_fail_line():
+    if environment_value('CADMPEG_PUBLIC_CC0') != '1':
+        return 'WARNING: private only, not publishable.'
+    return 'DO NOT UPLOAD: %d saved SolidWorks file(s) failed the personal-path check, so no zip was made. Close SolidWorks, start it with Start-SolidWorks-Clean.cmd and run again. The log names the files.' % len(native_failed)
 SHARED_NOTE = 'in the shared Public Documents folder, which other users of this computer can read'
 RUN_PREFIX = 'FixtureBuilder-SolidWorks-'
 OUTPUT_PREFIX = 'FixtureDrawings-SolidWorks-'
@@ -2413,6 +2609,8 @@ def finish_message(rows, zip_path, zip_made=True, folder=None):
         return counts + '\nThe zip was not made because kept in place, not zipped: could not move to the -private folder (see the row error): %s; nothing was sent.' % ', '.join(private_stuck) + ' There is no file to attach: tell Dutchy what this box says.'
     if sweep_failed:
         return counts + '\nThe zip was not made because the output folder could not be checked; nothing was sent. There is no file to attach: tell Dutchy what this box says.'
+    if native_failed:
+        return counts + '\n' + native_fail_line() + ('\n' + ATTACH_LINE + '\n' + str(zip_path) if zip_made else '')
     if zip_made and kept and (not any((row['status'] == 'ok' and (not row.get('private')) for row in rows))):
         return counts + '\nNothing else needs posting: the zip holds only results.json and the log, which hold no path, and it is the only file to send.\n' + ATTACH_LINE + '\n' + str(zip_path)
     if zip_made:
@@ -3039,6 +3237,10 @@ def run(app, run_dir, output=None):
     emptied_files.clear()
     sweep_failed.clear()
     ansi_skipped.clear()
+    native_seen.clear()
+    native_failed.clear()
+    if environment_value('CADMPEG_PUBLIC_CC0') == '1' and native_temp_personal(environment_value('TEMP')):
+        raise PersonalPathError(TEMP_REFUSAL)
     root = pathlib.Path(output) if output else output_root()
     run_dir = pathlib.Path(run_dir)
     private_run.clear()

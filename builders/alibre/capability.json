@@ -312,16 +312,16 @@
   "why_not": ""
  },
  "P04f": {
-  "scripted": false,
-  "why_not": "suppressing a feature (left in the tree) is not in this builder yet"
+  "scripted": true,
+  "why_not": ""
  },
  "P04g": {
-  "scripted": false,
-  "why_not": "suppressing a feature (left in the tree) is not in this builder yet"
+  "scripted": true,
+  "why_not": ""
  },
  "P04h": {
-  "scripted": false,
-  "why_not": "suppressing a feature (left in the tree) is not in this builder yet"
+  "scripted": true,
+  "why_not": ""
  },
  "P05a": {
   "scripted": true,
@@ -357,19 +357,19 @@
  },
  "P07a": {
   "scripted": false,
-  "why_not": "Alibre has linear and circular feature patterns in its user interface, but the AlibreX API (IADPartFeatures) has no call to create one: it lists extrude, revolve, sweep, loft, hole, fillet, chamfer, shell, draft, scale and offset-face features only, so a patterned hole would have to be drawn as separate holes, which is a different model tree. AlibreScript 6.1 (the IronPython add-on shipped with Alibre Design 28.1.1, loaded in-process) adds no such call: its Part class has extrude, revolve, sweep, loft, fillet, chamfer, plane, point and axis calls only. The engine has the operation internally (com.alibre.design.ops), but neither public API reaches it, and the builder uses public calls only"
+  "why_not": "The pattern is added by the GUI step, not by the API."
  },
  "P07b": {
   "scripted": false,
-  "why_not": "Alibre has linear and circular feature patterns in its user interface, but the AlibreX API (IADPartFeatures) has no call to create one: it lists extrude, revolve, sweep, loft, hole, fillet, chamfer, shell, draft, scale and offset-face features only, so a patterned hole would have to be drawn as separate holes, which is a different model tree. AlibreScript 6.1 (the IronPython add-on shipped with Alibre Design 28.1.1, loaded in-process) adds no such call: its Part class has extrude, revolve, sweep, loft, fillet, chamfer, plane, point and axis calls only. The engine has the operation internally (com.alibre.design.ops), but neither public API reaches it, and the builder uses public calls only"
+  "why_not": "The pattern is added by the GUI step, not by the API."
  },
  "P08a": {
   "scripted": false,
-  "why_not": "Alibre has linear and circular feature patterns in its user interface, but the AlibreX API (IADPartFeatures) has no call to create one: it lists extrude, revolve, sweep, loft, hole, fillet, chamfer, shell, draft, scale and offset-face features only, so a patterned hole would have to be drawn as separate holes, which is a different model tree. AlibreScript 6.1 (the IronPython add-on shipped with Alibre Design 28.1.1, loaded in-process) adds no such call: its Part class has extrude, revolve, sweep, loft, fillet, chamfer, plane, point and axis calls only. The engine has the operation internally (com.alibre.design.ops), but neither public API reaches it, and the builder uses public calls only"
+  "why_not": "The pattern is added by the GUI step, not by the API."
  },
  "P08b": {
   "scripted": false,
-  "why_not": "Alibre has linear and circular feature patterns in its user interface, but the AlibreX API (IADPartFeatures) has no call to create one: it lists extrude, revolve, sweep, loft, hole, fillet, chamfer, shell, draft, scale and offset-face features only, so a patterned hole would have to be drawn as separate holes, which is a different model tree. AlibreScript 6.1 (the IronPython add-on shipped with Alibre Design 28.1.1, loaded in-process) adds no such call: its Part class has extrude, revolve, sweep, loft, fillet, chamfer, plane, point and axis calls only. The engine has the operation internally (com.alibre.design.ops), but neither public API reaches it, and the builder uses public calls only"
+  "why_not": "The pattern is added by the GUI step, not by the API."
  },
  "P09a": {
   "scripted": false,
@@ -433,31 +433,31 @@
  },
  "P17a": {
   "scripted": false,
-  "why_not": "No public standard-table Thread creation call is mapped in the AlibreX adapter; a helical cut would not preserve the requested feature."
+  "why_not": "IADExternalThreadFeature is read only (MajorDiameter, MinorDiameter, ThreadLength, HasEdgeChamfer, Callout and CalloutRTF), and the complete public listing of AlibreX 28.1.1.28227 and AlibreScript 6.1.0.0 has no call that creates an external thread: the only threads the API creates are the tappedThread argument of the IADPartFeatures Add*Hole calls"
  },
  "P17b": {
   "scripted": false,
-  "why_not": "No public standard-table Thread creation call is mapped in the AlibreX adapter; a helical cut would not preserve the requested feature."
+  "why_not": "IADExternalThreadFeature is read only (MajorDiameter, MinorDiameter, ThreadLength, HasEdgeChamfer, Callout and CalloutRTF), and the complete public listing of AlibreX 28.1.1.28227 and AlibreScript 6.1.0.0 has no call that creates an external thread: the only threads the API creates are the tappedThread argument of the IADPartFeatures Add*Hole calls; the public listing of AlibreX 28.1.1.28227 and AlibreScript 6.1.0.0 has no modeled-thread option (CreateTappedThreadInfo takes a type, name, class, pitch, diameters and length only), and a helical cut is not the requested feature, so none is cut"
  },
  "P17c": {
-  "scripted": false,
-  "why_not": "No public standard-table Thread creation call is mapped in the AlibreX adapter; a helical cut would not preserve the requested feature."
+  "scripted": true,
+  "why_not": ""
  },
  "P17d": {
   "scripted": false,
-  "why_not": "No public standard-table Thread creation call is mapped in the AlibreX adapter; a helical cut would not preserve the requested feature."
+  "why_not": "IADExternalThreadFeature is read only (MajorDiameter, MinorDiameter, ThreadLength, HasEdgeChamfer, Callout and CalloutRTF), and the complete public listing of AlibreX 28.1.1.28227 and AlibreScript 6.1.0.0 has no call that creates an external thread: the only threads the API creates are the tappedThread argument of the IADPartFeatures Add*Hole calls; the public listing of AlibreX 28.1.1.28227 and AlibreScript 6.1.0.0 has no modeled-thread option (CreateTappedThreadInfo takes a type, name, class, pitch, diameters and length only), and a helical cut is not the requested feature, so none is cut"
  },
  "P17e": {
   "scripted": false,
-  "why_not": "No public standard-table Thread creation call is mapped in the AlibreX adapter; a helical cut would not preserve the requested feature."
+  "why_not": "IADExternalThreadFeature is read only (MajorDiameter, MinorDiameter, ThreadLength, HasEdgeChamfer, Callout and CalloutRTF), and the complete public listing of AlibreX 28.1.1.28227 and AlibreScript 6.1.0.0 has no call that creates an external thread: the only threads the API creates are the tappedThread argument of the IADPartFeatures Add*Hole calls"
  },
  "P17f": {
   "scripted": false,
-  "why_not": "No public standard-table Thread creation call is mapped in the AlibreX adapter; a helical cut would not preserve the requested feature."
+  "why_not": "IADExternalThreadFeature is read only (MajorDiameter, MinorDiameter, ThreadLength, HasEdgeChamfer, Callout and CalloutRTF), and the complete public listing of AlibreX 28.1.1.28227 and AlibreScript 6.1.0.0 has no call that creates an external thread: the only threads the API creates are the tappedThread argument of the IADPartFeatures Add*Hole calls"
  },
  "P18a": {
   "scripted": false,
-  "why_not": "Alibre has linear and circular feature patterns in its user interface, but the AlibreX API (IADPartFeatures) has no call to create one: it lists extrude, revolve, sweep, loft, hole, fillet, chamfer, shell, draft, scale and offset-face features only, so a patterned hole would have to be drawn as separate holes, which is a different model tree. AlibreScript 6.1 (the IronPython add-on shipped with Alibre Design 28.1.1, loaded in-process) adds no such call: its Part class has extrude, revolve, sweep, loft, fillet, chamfer, plane, point and axis calls only. The engine has the operation internally (com.alibre.design.ops), but neither public API reaches it, and the builder uses public calls only"
+  "why_not": "The pattern is added by the GUI step, not by the API."
  },
  "S01a": {
   "scripted": false,

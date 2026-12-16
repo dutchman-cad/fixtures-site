@@ -563,7 +563,7 @@
  },
  "P17b": {
   "scripted": false,
-  "why_not": "Inventor ThreadFeatures.Add creates cosmetic threads; no modeled thread option in StandardThreadInfo."
+  "why_not": "Inventor ThreadFeatures.Add creates cosmetic threads; StandardThreadInfo has no modeled-thread option (no documented Modeled member)."
  },
  "P17c": {
   "scripted": true,
@@ -571,7 +571,7 @@
  },
  "P17d": {
   "scripted": false,
-  "why_not": "Inventor ThreadFeatures.Add creates cosmetic threads; modeled threads are not supported"
+  "why_not": "Inventor ThreadFeatures.Add creates cosmetic threads; StandardThreadInfo has no modeled-thread option (no documented Modeled member)."
  },
  "P17e": {
   "scripted": true,
@@ -607,7 +607,7 @@
  },
  "P21c": {
   "scripted": false,
-  "why_not": "Inventor 2016 FilletDefinition has no method to add a setback vertex; FilletSetbackVertex.UseSetbacks and MinimalSetback do not express the requested spherical corner."
+  "why_not": "Inventor 2016 FilletDefinition has no confirmed setback-vertex creation member; FilletSetbackVertex.UseSetbacks and MinimalSetback only configure an existing vertex."
  },
  "P22a": {
   "scripted": true,
@@ -647,7 +647,7 @@
  },
  "P24d": {
   "scripted": false,
-  "why_not": "ExtrudeDefinition.SetToExtent needs a terminal face in a separate reference body; this isolation builder does not create that reference body."
+  "why_not": "ExtrudeDefinition.SetToExtent(ToEntity, ExtendToFace) accepts a Face, but P24d creates no reference body or terminal Face at z=10. Reference-face construction is not implemented; substituting a WorkPlane would change the requested face extent."
  },
  "P25a": {
   "scripted": true,
@@ -767,17 +767,17 @@
  },
  "S02e": {
   "scripted": false,
-  "why_not": "sheetmetal flange bend_position: FlangeDefinition has no bend-position member (HeightDatumType is the only placement option the Inventor API exposes)"
+  "why_not": "sheetmetal flange bend_position: FlangeDefinition bend-position control requires a verified public API member and enum mapping; this builder does not script it"
  },
  "S02f": {
-  "min_version": 2025,
-  "scripted": false,
-  "why_not": "flange width extents need Inventor 2025+ (FlangeEdgeSet was added in 2025)"
+  "min_version": 2017,
+  "scripted": true,
+  "why_not": ""
  },
  "S02g": {
-  "min_version": 2025,
-  "scripted": false,
-  "why_not": "flange width extents need Inventor 2025+ (FlangeEdgeSet was added in 2025)"
+  "min_version": 2017,
+  "scripted": true,
+  "why_not": ""
  },
  "S02h": {
   "scripted": true,
@@ -880,12 +880,14 @@
   "why_not": ""
  },
  "S09a": {
-  "scripted": false,
-  "why_not": "sheetmetal contour_flange by edge extent: a contour flange attached to an edge needs a straight edge that touches the sketch plane"
+  "min_version": 2017,
+  "scripted": true,
+  "why_not": ""
  },
  "S09b": {
-  "scripted": false,
-  "why_not": "sheetmetal contour_flange by edge extent: a contour flange attached to an edge needs a straight edge that touches the sketch plane"
+  "min_version": 2017,
+  "scripted": true,
+  "why_not": ""
  },
  "S10a": {
   "scripted": true,

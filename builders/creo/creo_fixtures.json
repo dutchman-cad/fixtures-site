@@ -1,6 +1,6 @@
 {
  "app": "Creo",
- "builder": "2026.12.10.1",
+ "builder": "2026.12.15.1",
  "creo_tools": [
   [
    "Planes XY · XZ · YZ (coordinates as written)",
@@ -18230,6 +18230,255 @@
    "twin_change": "Start again from a and ONLY rotate the section orientation 90 degrees in the sketch, keeping TOP as the sketch plane; save R02c.",
    "twin_of": "R02a",
    "why_not": "datum plane and orientation reference edits are made by hand in Creo; the builder records them as controlled saves"
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -5,
+      -5,
+      15
+     ],
+     [
+      5,
+      5,
+      20
+     ]
+    ],
+    "size": [
+     10,
+     10,
+     5
+    ],
+    "volume": 392.69908169872417
+   },
+   "file": "r03a.prt",
+   "id": "R03a",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "extrude_state_control",
+     "params": {
+      "center": "default coordinate system projection",
+      "circle_diameter": 10,
+      "datum": "DTM1",
+      "extrude": 5,
+      "extrude_direction": "away from TOP",
+      "feature_name": "EXTRUDE",
+      "new_body": true,
+      "offset": 15,
+      "offset_from": "TOP",
+      "sketch_plane": "DTM1",
+      "suppressed": false
+     },
+     "type": "app_specific"
+    }
+   ],
+   "scripted": false,
+   "step": "r03a.step",
+   "steps": "a: Create DTM1 offset 15 mm from TOP. On DTM1 sketch a fully dimensioned circle D10 at the default coordinate system's projection. Extrude 5 mm away from TOP, new body. Save R03a. b: Rename only that extrude to BOSS. Save R03b. c: Suppress that extrude. Save R03c. d: Resume it. Save R03d. e: Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e. One part, same session and file, fully regenerated before every save, one change per save. For R03's answer key, z measures distance outward normal to TOP, with x and y in TOP; this is a local measurement frame, not the FRONT/TOP coordinates used by R01/R02. In some Creo parts the feature tree shows an extrude row with a name and icon but no definition, section or geometry of its own. These controlled saves on one simple part show whether the row is a real operation or a leftover label.",
+   "template": "mmns_part_solid_abs",
+   "title": "Extrude state controlled saves",
+   "why_not": "extrude name, suppression and datum offset edits are made by hand in Creo; the builder records them as controlled saves"
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -5,
+      -5,
+      15
+     ],
+     [
+      5,
+      5,
+      20
+     ]
+    ],
+    "size": [
+     10,
+     10,
+     5
+    ],
+    "volume": 392.69908169872417
+   },
+   "file": "r03b.prt",
+   "id": "R03b",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "extrude_state_control",
+     "params": {
+      "center": "default coordinate system projection",
+      "circle_diameter": 10,
+      "datum": "DTM1",
+      "extrude": 5,
+      "extrude_direction": "away from TOP",
+      "feature_name": "BOSS",
+      "new_body": true,
+      "offset": 15,
+      "offset_from": "TOP",
+      "sketch_plane": "DTM1",
+      "suppressed": false
+     },
+     "type": "app_specific"
+    }
+   ],
+   "scripted": false,
+   "step": "r03b.step",
+   "steps": "a: Create DTM1 offset 15 mm from TOP. On DTM1 sketch a fully dimensioned circle D10 at the default coordinate system's projection. Extrude 5 mm away from TOP, new body. Save R03a. b: Rename only that extrude to BOSS. Save R03b. c: Suppress that extrude. Save R03c. d: Resume it. Save R03d. e: Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e. One part, same session and file, fully regenerated before every save, one change per save. For R03's answer key, z measures distance outward normal to TOP, with x and y in TOP; this is a local measurement frame, not the FRONT/TOP coordinates used by R01/R02. In some Creo parts the feature tree shows an extrude row with a name and icon but no definition, section or geometry of its own. These controlled saves on one simple part show whether the row is a real operation or a leftover label.",
+   "template": "mmns_part_solid_abs",
+   "title": "Extrude state controlled saves",
+   "twin_change": "Rename only that extrude to BOSS. Save R03b.",
+   "twin_of": "R03a",
+   "why_not": "extrude name, suppression and datum offset edits are made by hand in Creo; the builder records them as controlled saves"
+  },
+  {
+   "expect": {
+    "bbox": null,
+    "manual": "No solid: the extrude is suppressed. Check the feature state by hand; no solid has a bounding box.",
+    "size": null,
+    "volume": 0
+   },
+   "file": "r03c.prt",
+   "id": "R03c",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "extrude_state_control",
+     "params": {
+      "center": "default coordinate system projection",
+      "circle_diameter": 10,
+      "datum": "DTM1",
+      "extrude": 5,
+      "extrude_direction": "away from TOP",
+      "feature_name": "BOSS",
+      "new_body": true,
+      "offset": 15,
+      "offset_from": "TOP",
+      "sketch_plane": "DTM1",
+      "suppressed": true
+     },
+     "type": "app_specific"
+    }
+   ],
+   "scripted": false,
+   "step": "r03c.step",
+   "steps": "a: Create DTM1 offset 15 mm from TOP. On DTM1 sketch a fully dimensioned circle D10 at the default coordinate system's projection. Extrude 5 mm away from TOP, new body. Save R03a. b: Rename only that extrude to BOSS. Save R03b. c: Suppress that extrude. Save R03c. d: Resume it. Save R03d. e: Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e. One part, same session and file, fully regenerated before every save, one change per save. For R03's answer key, z measures distance outward normal to TOP, with x and y in TOP; this is a local measurement frame, not the FRONT/TOP coordinates used by R01/R02. In some Creo parts the feature tree shows an extrude row with a name and icon but no definition, section or geometry of its own. These controlled saves on one simple part show whether the row is a real operation or a leftover label.",
+   "template": "mmns_part_solid_abs",
+   "title": "Extrude state controlled saves",
+   "twin_change": "Suppress that extrude. Save R03c.",
+   "twin_of": "R03b",
+   "why_not": "extrude name, suppression and datum offset edits are made by hand in Creo; the builder records them as controlled saves"
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -5,
+      -5,
+      15
+     ],
+     [
+      5,
+      5,
+      20
+     ]
+    ],
+    "size": [
+     10,
+     10,
+     5
+    ],
+    "volume": 392.69908169872417
+   },
+   "file": "r03d.prt",
+   "id": "R03d",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "extrude_state_control",
+     "params": {
+      "center": "default coordinate system projection",
+      "circle_diameter": 10,
+      "datum": "DTM1",
+      "extrude": 5,
+      "extrude_direction": "away from TOP",
+      "feature_name": "BOSS",
+      "new_body": true,
+      "offset": 15,
+      "offset_from": "TOP",
+      "sketch_plane": "DTM1",
+      "suppressed": false
+     },
+     "type": "app_specific"
+    }
+   ],
+   "scripted": false,
+   "step": "r03d.step",
+   "steps": "a: Create DTM1 offset 15 mm from TOP. On DTM1 sketch a fully dimensioned circle D10 at the default coordinate system's projection. Extrude 5 mm away from TOP, new body. Save R03a. b: Rename only that extrude to BOSS. Save R03b. c: Suppress that extrude. Save R03c. d: Resume it. Save R03d. e: Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e. One part, same session and file, fully regenerated before every save, one change per save. For R03's answer key, z measures distance outward normal to TOP, with x and y in TOP; this is a local measurement frame, not the FRONT/TOP coordinates used by R01/R02. In some Creo parts the feature tree shows an extrude row with a name and icon but no definition, section or geometry of its own. These controlled saves on one simple part show whether the row is a real operation or a leftover label.",
+   "template": "mmns_part_solid_abs",
+   "title": "Extrude state controlled saves",
+   "twin_change": "Resume it. Save R03d.",
+   "twin_of": "R03c",
+   "why_not": "extrude name, suppression and datum offset edits are made by hand in Creo; the builder records them as controlled saves"
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -5,
+      -5,
+      20
+     ],
+     [
+      5,
+      5,
+      25
+     ]
+    ],
+    "size": [
+     10,
+     10,
+     5
+    ],
+    "volume": 392.69908169872417
+   },
+   "file": "r03e.prt",
+   "id": "R03e",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "extrude_state_control",
+     "params": {
+      "center": "default coordinate system projection",
+      "circle_diameter": 10,
+      "datum": "DTM1",
+      "extrude": 5,
+      "extrude_direction": "away from TOP",
+      "feature_name": "EXTRUDE",
+      "new_body": true,
+      "offset": 20,
+      "offset_from": "TOP",
+      "sketch_plane": "DTM1",
+      "suppressed": false
+     },
+     "type": "app_specific"
+    }
+   ],
+   "scripted": false,
+   "step": "r03e.step",
+   "steps": "a: Create DTM1 offset 15 mm from TOP. On DTM1 sketch a fully dimensioned circle D10 at the default coordinate system's projection. Extrude 5 mm away from TOP, new body. Save R03a. b: Rename only that extrude to BOSS. Save R03b. c: Suppress that extrude. Save R03c. d: Resume it. Save R03d. e: Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e. One part, same session and file, fully regenerated before every save, one change per save. For R03's answer key, z measures distance outward normal to TOP, with x and y in TOP; this is a local measurement frame, not the FRONT/TOP coordinates used by R01/R02. In some Creo parts the feature tree shows an extrude row with a name and icon but no definition, section or geometry of its own. These controlled saves on one simple part show whether the row is a real operation or a leftover label.",
+   "template": "mmns_part_solid_abs",
+   "title": "Extrude state controlled saves",
+   "twin_change": "Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e.",
+   "twin_of": "R03a",
+   "why_not": "extrude name, suppression and datum offset edits are made by hand in Creo; the builder records them as controlled saves"
   }
  ],
  "how": "Make the Inventor part, sheet-metal, and assembly recipes above (P, S, and A IDs, except those marked Inventor only) with the Creo tools below, and save them as p01a.prt, s02b.prt, a02a.asm. Start from the millimeter templates (mmns_part_solid_abs, mmns_part_sheetmetal_abs, and mmns_asm_design_abs; untick Use default template to pick them). Creo keeps names in lower case and numbers each save (p01a.prt.3): that's fine, send the newest one. For a twin, open its a file, File → Save As → Save a Copy under the twin's name, then open the copy and make the one change. Each release is its own set, since a newer release's files don't open in an older one. Make each file fresh in this release: start a new part there, don't open and re-save a file from another release. Derive twins from this release's own base, as usual. Check the extrude/thickness arrow points to +Z (toward you from FRONT); flip it if not. Same rules: one change per twin, every twin from a, fully constrained sketches. If a step has no exact match, use the closest tool and write what you did on the card.",
@@ -18409,7 +18658,12 @@
    "R01c",
    "R02a",
    "R02b",
-   "R02c"
+   "R02c",
+   "R03a",
+   "R03b",
+   "R03c",
+   "R03d",
+   "R03e"
   ]
  ],
  "source": "Recipe booklet (recipes.html), Creo section, and expect.json, the answer key",
