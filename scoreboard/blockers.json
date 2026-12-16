@@ -211,6 +211,12 @@
    "title": "Rebuilt body shape differs",
    "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original."
   },
+  "sc-step-import-empty": {
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
+   "title": "SolidCraft imported no body",
+   "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies."
+  },
   "shape-differs": {
    "code": "shape-differs",
    "owner": "unclassified",
@@ -273,7 +279,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 75,
+     "cells": 71,
      "examples": [
       {
        "recipe": "P04f",
@@ -308,7 +314,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 27,
+     "cells": 29,
      "examples": [
       {
        "recipe": "P04d",
@@ -384,6 +390,26 @@
     },
     {
      "rank": 5,
+     "code": "sc-step-import-empty",
+     "owner": "SolidCraft",
+     "title": "SolidCraft imported no body",
+     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 6,
      "code": "plate-not-square",
      "owner": "Dutchman mapping",
      "title": "Angled plate not supported",
@@ -1980,12 +2006,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 393
+   "cells": 389
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 144
+   "cells": 146
   },
   {
    "code": "model-check-fails",
@@ -2108,6 +2134,11 @@
    "cells": 2
   },
   {
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
+   "cells": 2
+  },
+  {
    "code": "extrude-unsupported",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2163,7 +2194,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-16T03:24:19+00:00",
+ "generated": "2026-12-16T03:46:34+00:00",
  "measured_at": "2026-12-16T02:54:57.521026Z",
  "dutchman": "0.6.0 (0 of 2213 files; the rest carried from an earlier release)"
 }
