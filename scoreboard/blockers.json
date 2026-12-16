@@ -1503,18 +1503,8 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 75,
+     "cells": 72,
      "examples": [
-      {
-       "recipe": "P04a",
-       "cell": "cells/P04a/freecad.json",
-       "page": "#c-P04a-freecad"
-      },
-      {
-       "recipe": "P04b",
-       "cell": "cells/P04b/freecad.json",
-       "page": "#c-P04b-freecad"
-      },
       {
        "recipe": "P04c",
        "cell": "cells/P04c/freecad.json",
@@ -1529,6 +1519,51 @@
        "recipe": "P05b",
        "cell": "cells/P05b/freecad.json",
        "page": "#c-P05b-freecad"
+      },
+      {
+       "recipe": "P05c",
+       "cell": "cells/P05c/freecad.json",
+       "page": "#c-P05c-freecad"
+      },
+      {
+       "recipe": "P05d",
+       "cell": "cells/P05d/freecad.json",
+       "page": "#c-P05d-freecad"
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "code": "face-edge-ref",
+     "owner": "cadmpeg decode",
+     "title": "Face or edge reference not resolved",
+     "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "P04a",
+       "cell": "cells/P04a/freecad.json",
+       "page": "#c-P04a-freecad"
+      },
+      {
+       "recipe": "P04b",
+       "cell": "cells/P04b/freecad.json",
+       "page": "#c-P04b-freecad"
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "code": "model-check-fails",
+     "owner": "cadmpeg decode",
+     "title": "Read model fails its checks",
+     "explain": "cadmpeg read the file, but its model of it fails internal consistency checks.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "S13b",
+       "cell": "cells/S13b/freecad.json",
+       "page": "#c-S13b-freecad"
       }
      ]
     }
@@ -1945,7 +1980,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 396
+   "cells": 393
   },
   {
    "code": "native-not-mapped",
@@ -1955,7 +1990,7 @@
   {
    "code": "model-check-fails",
    "owner": "cadmpeg decode",
-   "cells": 83
+   "cells": 84
   },
   {
    "code": "no-reader",
@@ -1985,7 +2020,7 @@
   {
    "code": "face-edge-ref",
    "owner": "cadmpeg decode",
-   "cells": 16
+   "cells": 18
   },
   {
    "code": "feature-not-mapped",
@@ -2128,7 +2163,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-16T03:11:17+00:00",
+ "generated": "2026-12-16T03:24:19+00:00",
  "measured_at": "2026-12-16T02:54:57.521026Z",
  "dutchman": "0.6.0 (0 of 2213 files; the rest carried from an earlier release)"
 }
