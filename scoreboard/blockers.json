@@ -103,12 +103,6 @@
    "title": "Fillet kind not supported",
    "explain": "Variable-radius fillets and tangency weights are not mapped yet."
   },
-  "hole-unresolved": {
-   "code": "hole-unresolved",
-   "owner": "Dutchman mapping",
-   "title": "Hole placement not resolved",
-   "explain": "The hole's face, end or placement cannot be resolved against the model."
-  },
   "loft-sections": {
    "code": "loft-sections",
    "owner": "Dutchman mapping",
@@ -439,8 +433,8 @@
   "fusion": {
    "name": "Fusion",
    "cells": 426,
-   "full": 240,
-   "stopped": 186,
+   "full": 241,
+   "stopped": 185,
    "blockers": [
     {
      "rank": 1,
@@ -759,21 +753,6 @@
     },
     {
      "rank": 13,
-     "code": "hole-unresolved",
-     "owner": "Dutchman mapping",
-     "title": "Hole placement not resolved",
-     "explain": "The hole's face, end or placement cannot be resolved against the model.",
-     "cells": 1,
-     "examples": [
-      {
-       "recipe": "D04a",
-       "cell": "cells/D04a/fusion.json",
-       "page": "#c-D04a-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 14,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -788,7 +767,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 14,
      "code": "revolve-to-plane",
      "owner": "Dutchman mapping",
      "title": "Revolve to plane not supported",
@@ -803,7 +782,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 15,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -818,7 +797,7 @@
      ]
     },
     {
-     "rank": 17,
+     "rank": 16,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -833,7 +812,7 @@
      ]
     },
     {
-     "rank": 18,
+     "rank": 17,
      "code": "sc-replay-shape",
      "owner": "SolidCraft",
      "title": "Rebuilt body shape differs",
@@ -848,7 +827,7 @@
      ]
     },
     {
-     "rank": 19,
+     "rank": 18,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -863,7 +842,7 @@
      ]
     },
     {
-     "rank": 20,
+     "rank": 19,
      "code": "sweep-boundary-unresolved",
      "owner": "Dutchman mapping",
      "title": "Sweep boundary not resolved",
@@ -878,7 +857,7 @@
      ]
     },
     {
-     "rank": 21,
+     "rank": 20,
      "code": "thin-extrude-thickness",
      "owner": "Dutchman mapping",
      "title": "Thin extrude thickness unresolved",
@@ -893,7 +872,7 @@
      ]
     },
     {
-     "rank": 22,
+     "rank": 21,
      "code": "thread-unsupported",
      "owner": "Dutchman mapping",
      "title": "Modeled thread not supported",
@@ -908,7 +887,7 @@
      ]
     },
     {
-     "rank": 23,
+     "rank": 22,
      "code": "undecoded-pattern",
      "owner": "cadmpeg decode",
      "title": "Repeat not decoded",
@@ -2205,11 +2184,6 @@
    "cells": 1
   },
   {
-   "code": "hole-unresolved",
-   "owner": "Dutchman mapping",
-   "cells": 1
-  },
-  {
    "code": "no-reference-shape",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2255,7 +2229,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-16T08:10:56+00:00",
- "measured_at": "2026-12-16T06:09:12.927371Z",
- "dutchman": "0.6.0 (700 of 2213 files; the rest carried from an earlier release)"
+ "generated": "2026-12-16T08:28:46+00:00",
+ "measured_at": "2026-12-16T08:26:01.485012Z",
+ "dutchman": "0.6.0 (1400 of 2213 files; the rest carried from an earlier release)"
 }
