@@ -117,7 +117,7 @@ LAST_FINISH = []
 LAST_FOLDER = []
 LAST_SEND = []
 LAST_PART = []
-BUILDER_VERSION = '2026.12.15.4'
+BUILDER_VERSION = '2026.12.16.1'
 PART_SIZE = 20
 BUDGET_SECONDS = 120
 BUDGET_FILE = 'overbudget.txt'
@@ -9065,6 +9065,15 @@ def run_quiet(app, output, run_mode='left', previous=None, part=None, only_desig
                             raise KFactorFailed(builder.k_failure + '; ' + diagnostic_error(exc))
                         if builder.k_failure is not None:
                             raise KFactorFailed(builder.k_failure + '; the later features then built without error; nothing was saved')
+                        if is_assembly:
+                            if not builder.components:
+                                raise RuntimeError('The finished part is empty.')
+                        elif not is_drawing:
+                            set_step('GetBodies2', 'run_quiet')
+                            bodies = list(api_interface(doc, 'PartDoc').GetBodies2(swSolidBody, False) or ())
+                            set_step('GetMassProperties', 'run_quiet')
+                            if not bodies or any((not b.GetMassProperties(1.0)[3] > 0 for b in bodies)):
+                                raise RuntimeError('The finished part is empty.')
                         builder.verify_equations()
                         if design.get('placements'):
                             set_step('placement check')

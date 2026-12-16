@@ -20,7 +20,7 @@ import time
 import zipfile
 from pathlib import Path
 
-BUILDER_VERSION = '2026.12.15.2'
+BUILDER_VERSION = '2026.12.16.1'
 SCRIPT_NAME = 'build_freecad'
 NEUTRAL = 'Fixture Builder'
 # Run in parts: 'all' runs every recipe in one go. Put a part number here (1, 2, ...) to run only that part.
@@ -6074,8 +6074,11 @@ def build_asm2_design(app, recipe, out, fc, part, sketcher, importer):
         for edit in b.pending_edits:
             apply_source_edit(app, out, edit)
         report = b.verify_asm2(app, out / native, recipe['asm_expect'])
-        if not b.step_shapes:
-            raise RuntimeError('nothing to export to STEP')
+        if not b.components:
+            raise RuntimeError('The finished part is empty.')
+        solids = [solid for shape in b.step_shapes for solid in shape.Solids]
+        if not solids or any(not solid.Volume > 0 for solid in solids):
+            raise RuntimeError('The finished part is empty.')
         part.makeCompound(b.step_shapes).exportStep(str(out / step))
         clean_fcstd(out / native)
         for written in b.written:
@@ -6152,7 +6155,10 @@ def build_design(app, recipe, out, fc, part, sketcher, importer):
         doc.recompute()
         objs = b.final_objects()
         if not objs:
-            raise RuntimeError('recipe produced no solid')
+            raise RuntimeError('The finished part is empty.')
+        solids = [solid for shape in shapes_of(objs) for solid in shape.Solids]
+        if not solids or any(not solid.Volume > 0 for solid in solids):
+            raise RuntimeError('The finished part is empty.')
         if recipe.get('kind') == 'part':
             measured = getattr(b, 'measured', None)
             vol, bbox = measure_shapes(measured) if measured is not None else measure(objs, fc)

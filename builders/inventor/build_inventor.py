@@ -16,7 +16,7 @@ import zlib
 # Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 # output folder. An existing folder is never reused, cleared or overwritten.
 SCRIPT_NAME = "build_inventor"
-BUILDER_VERSION = "2026.12.15.6"
+BUILDER_VERSION = "2026.12.16.1"
 RECIPE_SECONDS = 120
 # HeightDatumTypeEnum kHeightDatumInner and BendTransitionEnum kArcBendTransition / kStraightLineBendTransition.
 HEIGHT_DATUM_INNER = 75522
@@ -4423,6 +4423,13 @@ def run_recipes_inner(app, output, designs, only, shared, state):
                             raise
                     if not doc.Update2(False):
                         raise RuntimeError("Inventor document update failed")
+                    if is_assembly:
+                        if doc.ComponentDefinition.Occurrences.Count <= 0:
+                            raise RuntimeError("The finished part is empty.")
+                    else:
+                        solids = [b for b in items(doc.ComponentDefinition.SurfaceBodies) if b.IsSolid]
+                        if not solids or any(not float(b.Volume(0.0001)) > 0 for b in solids):
+                            raise RuntimeError("The finished part is empty.")
                     blank_properties(doc)
                     if is_assembly:
                         activate_master_lod(doc, major)

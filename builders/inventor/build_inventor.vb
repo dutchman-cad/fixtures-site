@@ -103,7 +103,7 @@ Private outputRoot As String
 ' Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 ' output folder. An existing folder is never reused, cleared or overwritten.
 Private Const ScriptName As String = "build_inventor"
-Private Const BuilderVersion As String = "2026.12.15.6"
+Private Const BuilderVersion As String = "2026.12.16.1"
 Private planes As Dictionary(Of String, Object)
 ' Sketch points created so far in the current sketch, and projected lines (2016-2021 connect new geometry to them).
 Private joints As New List(Of Object)()
@@ -463,6 +463,18 @@ Sub RunRecipes(major As Integer, output As String)
             Next
             If Not doc.Update2(False) Then
                 Throw New Exception("Inventor document update failed")
+            End If
+            If docType = 12291 Then
+                If doc.ComponentDefinition.Occurrences.Count <= 0 Then Throw New Exception("The finished part is empty.")
+            Else
+                Dim solidCount As Integer = 0
+                For Each body As Object In doc.ComponentDefinition.SurfaceBodies
+                    If body.IsSolid Then
+                        solidCount += 1
+                        If Not CDbl(body.Volume(0.0001)) > 0 Then Throw New Exception("The finished part is empty.")
+                    End If
+                Next
+                If solidCount = 0 Then Throw New Exception("The finished part is empty.")
             End If
             BlankProperties(doc)
             If docType = 12291 Then
