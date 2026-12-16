@@ -77,11 +77,11 @@
  },
  "A09a": {
   "scripted": false,
-  "why_not": "view_representation: view representations require saved assembly display states, not transient occurrence hidden flags; builders/tests/onshape_featurespecs.json contains no assembly display-state write schema. REST write availability is unverified; this is not evidence that Onshape lacks it"
+  "why_not": "view_representation: view representations require saved assembly display states, not transient occurrence hidden flags; builders/tests/onshape_featurespecs.json contains no assembly display-state write schema. the exact candidate endpoint looked for is /assemblies/d/{did}/w/{wid}/e/{eid}/displaystates; no documented method or request schema for it is stored here. REST write availability is unverified; this is not evidence that Onshape lacks it"
  },
  "A09b": {
   "scripted": false,
-  "why_not": "view_representation: view representations require saved assembly display states, not transient occurrence hidden flags; builders/tests/onshape_featurespecs.json contains no assembly display-state write schema. REST write availability is unverified; this is not evidence that Onshape lacks it"
+  "why_not": "view_representation: view representations require saved assembly display states, not transient occurrence hidden flags; builders/tests/onshape_featurespecs.json contains no assembly display-state write schema. the exact candidate endpoint looked for is /assemblies/d/{did}/w/{wid}/e/{eid}/displaystates; no documented method or request schema for it is stored here. REST write availability is unverified; this is not evidence that Onshape lacks it"
  },
  "A10a": {
   "scripted": true,
@@ -237,11 +237,11 @@
  },
  "A24a": {
   "scripted": false,
-  "why_not": "the flexible state of a subassembly instance is a property whose endpoint and field name are not grounded; dragging a part of a flexible subassembly needs the flexible state of the subassembly instance and a mate inside it, neither of which is in the instance, transform and mate vocabulary this builder drives"
+  "why_not": "the flexible state of a subassembly instance is unverified: POST /assemblies/d/{did}/w/{wid}/e/{eid}/modify is the existing instance state write, but its isFlexible field is not grounded; no assembly instance update endpoint or request schema is stored in this builder; dragging a part of a flexible subassembly needs the flexible state of the subassembly instance and a mate inside it, neither of which is in the instance, transform and mate vocabulary this builder drives"
  },
  "A24b": {
   "scripted": false,
-  "why_not": "the flexible state of a subassembly instance is a property whose endpoint and field name are not grounded; dragging a part of a flexible subassembly needs the flexible state of the subassembly instance and a mate inside it, neither of which is in the instance, transform and mate vocabulary this builder drives"
+  "why_not": "the flexible state of a subassembly instance is unverified: POST /assemblies/d/{did}/w/{wid}/e/{eid}/modify is the existing instance state write, but its isFlexible field is not grounded; no assembly instance update endpoint or request schema is stored in this builder; dragging a part of a flexible subassembly needs the flexible state of the subassembly instance and a mate inside it, neither of which is in the instance, transform and mate vocabulary this builder drives"
  },
  "A25a": {
   "scripted": true,
@@ -448,16 +448,16 @@
   "why_not": ""
  },
  "P04f": {
-  "scripted": false,
-  "why_not": "Part Studio feature suppression is not scripted: the REST adapter and repository API notes confirm no write call for suppressing an existing feature and reading back its suppressed state; assembly suppressionStates does not suppress Part Studio features."
+  "scripted": true,
+  "why_not": ""
  },
  "P04g": {
-  "scripted": false,
-  "why_not": "Part Studio feature suppression is not scripted: the REST adapter and repository API notes confirm no write call for suppressing an existing feature and reading back its suppressed state; assembly suppressionStates does not suppress Part Studio features."
+  "scripted": true,
+  "why_not": ""
  },
  "P04h": {
-  "scripted": false,
-  "why_not": "Part Studio feature suppression is not scripted: the REST adapter and repository API notes confirm no write call for suppressing an existing feature and reading back its suppressed state; assembly suppressionStates does not suppress Part Studio features."
+  "scripted": true,
+  "why_not": ""
  },
  "P05a": {
   "scripted": true,
@@ -561,7 +561,7 @@
  },
  "P15b": {
   "scripted": false,
-  "why_not": "face appearance: this builder sets appearance through the part metadata endpoint, which addresses parts only (iden p/pi); it writes no face appearance"
+  "why_not": "face appearance: this builder sets appearance through the part metadata endpoint, which addresses parts only (iden p/pi); it writes no face appearance. Confirmed route: POST /metadata/d/{did}/w/{wid}/e/{eid}/p/{partId}; no face route was attempted because its public signature is unconfirmed"
  },
  "P16a": {
   "scripted": true,
@@ -569,27 +569,27 @@
  },
  "P17a": {
   "scripted": false,
-  "why_not": "No native thread feature payload or standard-table lookup is documented in the REST adapter; custom FeatureScript is outside this recipe."
+  "why_not": "hole.isoHoleTableEx supports internal cosmetic tapped holes; external or modeled threads require a documented native thread payload"
  },
  "P17b": {
   "scripted": false,
-  "why_not": "No native thread feature payload or standard-table lookup is documented in the REST adapter; custom FeatureScript is outside this recipe."
+  "why_not": "hole.isoHoleTableEx supports internal cosmetic tapped holes; external or modeled threads require a documented native thread payload"
  },
  "P17c": {
-  "scripted": false,
-  "why_not": "No native thread feature payload or standard-table lookup is documented in the REST adapter; custom FeatureScript is outside this recipe."
+  "scripted": true,
+  "why_not": ""
  },
  "P17d": {
   "scripted": false,
-  "why_not": "No native thread feature payload or standard-table lookup is documented in the REST adapter; custom FeatureScript is outside this recipe."
+  "why_not": "hole.isoHoleTableEx supports internal cosmetic tapped holes; external or modeled threads require a documented native thread payload"
  },
  "P17e": {
   "scripted": false,
-  "why_not": "No native thread feature payload or standard-table lookup is documented in the REST adapter; custom FeatureScript is outside this recipe."
+  "why_not": "hole.isoHoleTableEx supports internal cosmetic tapped holes; external or modeled threads require a documented native thread payload"
  },
  "P17f": {
   "scripted": false,
-  "why_not": "No native thread feature payload or standard-table lookup is documented in the REST adapter; custom FeatureScript is outside this recipe."
+  "why_not": "hole.isoHoleTableEx supports internal cosmetic tapped holes; external or modeled threads require a documented native thread payload"
  },
  "P18a": {
   "scripted": true,
@@ -608,8 +608,8 @@
   "why_not": ""
  },
  "P33a": {
-  "scripted": false,
-  "why_not": "Onshape emitter has no split-line or split-face path"
+  "scripted": true,
+  "why_not": ""
  },
  "S01a": {
   "scripted": true,
@@ -648,8 +648,8 @@
   "why_not": ""
  },
  "S02h": {
-  "scripted": false,
-  "why_not": "Onshape sheetMetalStart defaultBendReliefDepthScale accepts 1.0 to 5.0 times the sheet thickness (library 3132); the recipe needs 0.5"
+  "scripted": true,
+  "why_not": ""
  },
  "S02i": {
   "scripted": true,
@@ -861,7 +861,7 @@
  },
  "X10f": {
   "scripted": false,
-  "why_not": "cached helix pathType supports only TURNS, PITCH, TURNS_PITCH and endType HEIGHT, END_POINT; no flat spiral mode; the spline fallback starts oblique to the XY profile"
+  "why_not": "cached helix pathType supports only TURNS, PITCH, TURNS_PITCH and endType HEIGHT, END_POINT; no flat spiral mode: HEIGHT and END_POINT terminate an axial helix, not the requested planar Archimedean spiral; the spline fallback starts oblique to the XY profile"
  },
  "X10g": {
   "scripted": true,
