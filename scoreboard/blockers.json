@@ -229,6 +229,12 @@
    "title": "Sketch plane or curves unstated",
    "explain": "Dutchman cannot map a sketch whose plane or 3D curves are not stated by the source yet."
   },
+  "source-feature-suppressed": {
+   "code": "source-feature-suppressed",
+   "owner": "builder",
+   "title": "Requested feature is suppressed",
+   "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault."
+  },
   "sweep-boundary-unresolved": {
    "code": "sweep-boundary-unresolved",
    "owner": "Dutchman mapping",
@@ -1524,9 +1530,9 @@
   },
   "freecad": {
    "name": "FreeCAD",
-   "cells": 238,
-   "full": 163,
-   "stopped": 75,
+   "cells": 298,
+   "full": 213,
+   "stopped": 85,
    "blockers": [
     {
      "rank": 1,
@@ -1569,7 +1575,7 @@
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
      "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
-     "cells": 2,
+     "cells": 8,
      "examples": [
       {
        "recipe": "P04a",
@@ -1580,17 +1586,62 @@
        "recipe": "P04b",
        "cell": "cells/P04b/freecad.json",
        "page": "#c-P04b-freecad"
+      },
+      {
+       "recipe": "P19a",
+       "cell": "cells/P19a/freecad.json",
+       "page": "#c-P19a-freecad"
+      },
+      {
+       "recipe": "A20a",
+       "cell": "cells/A20a/freecad.json",
+       "page": "#c-A20a-freecad"
+      },
+      {
+       "recipe": "A20b",
+       "cell": "cells/A20b/freecad.json",
+       "page": "#c-A20b-freecad"
       }
      ]
     },
     {
      "rank": 3,
+     "code": "source-feature-suppressed",
+     "owner": "builder",
+     "title": "Requested feature is suppressed",
+     "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "P04f",
+       "cell": "cells/P04f/freecad.json",
+       "page": "#c-P04f-freecad"
+      },
+      {
+       "recipe": "P04g",
+       "cell": "cells/P04g/freecad.json",
+       "page": "#c-P04g-freecad"
+      },
+      {
+       "recipe": "P04h",
+       "cell": "cells/P04h/freecad.json",
+       "page": "#c-P04h-freecad"
+      }
+     ]
+    },
+    {
+     "rank": 4,
      "code": "model-check-fails",
      "owner": "cadmpeg decode",
      "title": "Read model fails its checks",
      "explain": "cadmpeg read the file, but its model of it fails internal consistency checks.",
-     "cells": 1,
+     "cells": 2,
      "examples": [
+      {
+       "recipe": "P18a",
+       "cell": "cells/P18a/freecad.json",
+       "page": "#c-P18a-freecad"
+      },
       {
        "recipe": "S13b",
        "cell": "cells/S13b/freecad.json",
@@ -2021,7 +2072,7 @@
   {
    "code": "model-check-fails",
    "owner": "cadmpeg decode",
-   "cells": 84
+   "cells": 85
   },
   {
    "code": "no-reader",
@@ -2039,6 +2090,11 @@
    "cells": 26
   },
   {
+   "code": "face-edge-ref",
+   "owner": "cadmpeg decode",
+   "cells": 24
+  },
+  {
    "code": "edge-identity",
    "owner": "Dutchman mapping",
    "cells": 21
@@ -2047,11 +2103,6 @@
    "code": "parts-missing",
    "owner": "builder",
    "cells": 20
-  },
-  {
-   "code": "face-edge-ref",
-   "owner": "cadmpeg decode",
-   "cells": 18
   },
   {
    "code": "feature-not-mapped",
@@ -2111,6 +2162,11 @@
   {
    "code": "sc-step-import-empty",
    "owner": "SolidCraft",
+   "cells": 3
+  },
+  {
+   "code": "source-feature-suppressed",
+   "owner": "builder",
    "cells": 3
   },
   {
@@ -2199,7 +2255,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-16T04:13:38+00:00",
- "measured_at": "2026-12-16T02:54:57.521026Z",
+ "generated": "2026-12-16T04:29:38+00:00",
+ "measured_at": "2026-12-16T04:23:49.436665Z",
  "dutchman": "0.6.0 (0 of 2213 files; the rest carried from an earlier release)"
 }
