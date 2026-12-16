@@ -832,16 +832,16 @@
   "why_not": ""
  },
  "F21a": {
-  "scripted": false,
-  "why_not": "EmbossFeatures.createInput is available, but its depth/effect input contract has not been verified against public API documentation; we cannot substitute an extrude for native Emboss history"
+  "scripted": true,
+  "why_not": ""
  },
  "F21b": {
-  "scripted": false,
-  "why_not": "EmbossFeatures.createInput is available, but its depth/effect input contract has not been verified against public API documentation; we cannot substitute an extrude for native Emboss history"
+  "scripted": true,
+  "why_not": ""
  },
  "F21c": {
-  "scripted": false,
-  "why_not": "EmbossFeatures.createInput is available, but its depth/effect input contract has not been verified against public API documentation; we cannot substitute an extrude for native Emboss history"
+  "scripted": true,
+  "why_not": ""
  },
  "F22a": {
   "scripted": true,
@@ -1164,16 +1164,16 @@
   "why_not": ""
  },
  "F57a": {
-  "scripted": false,
-  "why_not": "FoldFeatureInput.bendLines is verified, but the supplied references omit its collection add signature and angle/direction members"
+  "scripted": true,
+  "why_not": ""
  },
  "F57b": {
-  "scripted": false,
-  "why_not": "FoldFeatureInput.bendLines is verified, but the supplied references omit its collection add signature and angle/direction members"
+  "scripted": true,
+  "why_not": ""
  },
  "F57c": {
-  "scripted": false,
-  "why_not": "FoldFeatureInput.bendLines is verified, but the supplied references omit its collection add signature and angle/direction members"
+  "scripted": true,
+  "why_not": ""
  },
  "F58a": {
   "scripted": true,
