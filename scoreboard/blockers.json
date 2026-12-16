@@ -43,6 +43,12 @@
    "title": "Base feature gives no solid",
    "explain": "The first feature produced no solid body that SolidCraft can import."
   },
+  "body-reference-missing": {
+   "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "title": "Body or topology reference missing",
+   "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet."
+  },
   "boolean-unresolved": {
    "code": "boolean-unresolved",
    "owner": "Dutchman mapping",
@@ -267,18 +273,8 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 92,
+     "cells": 86,
      "examples": [
-      {
-       "recipe": "P04d",
-       "cell": "cells/P04d/inventor.json",
-       "page": "#c-P04d-inventor"
-      },
-      {
-       "recipe": "P04e",
-       "cell": "cells/P04e/inventor.json",
-       "page": "#c-P04e-inventor"
-      },
       {
        "recipe": "P04f",
        "cell": "cells/P04f/inventor.json",
@@ -293,6 +289,16 @@
        "recipe": "P04h",
        "cell": "cells/P04h/inventor.json",
        "page": "#c-P04h-inventor"
+      },
+      {
+       "recipe": "P05e",
+       "cell": "cells/P05e/inventor.json",
+       "page": "#c-P05e-inventor"
+      },
+      {
+       "recipe": "P05f",
+       "cell": "cells/P05f/inventor.json",
+       "page": "#c-P05f-inventor"
       }
      ]
     },
@@ -302,37 +308,52 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 15,
+     "cells": 20,
      "examples": [
       {
-       "recipe": "S02d",
-       "cell": "cells/S02d/inventor.json",
-       "page": "#c-S02d-inventor"
+       "recipe": "P04d",
+       "cell": "cells/P04d/inventor.json",
+       "page": "#c-P04d-inventor"
       },
       {
-       "recipe": "S02f",
-       "cell": "cells/S02f/inventor.json",
-       "page": "#c-S02f-inventor"
+       "recipe": "P04e",
+       "cell": "cells/P04e/inventor.json",
+       "page": "#c-P04e-inventor"
       },
       {
-       "recipe": "S02g",
-       "cell": "cells/S02g/inventor.json",
-       "page": "#c-S02g-inventor"
+       "recipe": "E03b",
+       "cell": "cells/E03b/inventor.json",
+       "page": "#c-E03b-inventor"
       },
       {
-       "recipe": "S02h",
-       "cell": "cells/S02h/inventor.json",
-       "page": "#c-S02h-inventor"
+       "recipe": "E03c",
+       "cell": "cells/E03c/inventor.json",
+       "page": "#c-E03c-inventor"
       },
       {
-       "recipe": "S03b",
-       "cell": "cells/S03b/inventor.json",
-       "page": "#c-S03b-inventor"
+       "recipe": "E03d",
+       "cell": "cells/E03d/inventor.json",
+       "page": "#c-E03d-inventor"
       }
      ]
     },
     {
      "rank": 3,
+     "code": "body-reference-missing",
+     "owner": "Dutchman mapping",
+     "title": "Body or topology reference missing",
+     "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "E03a",
+       "cell": "cells/E03a/inventor.json",
+       "page": "#c-E03a-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 4,
      "code": "plate-not-square",
      "owner": "Dutchman mapping",
      "title": "Angled plate not supported",
@@ -1894,12 +1915,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 413
+   "cells": 407
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 132
+   "cells": 137
   },
   {
    "code": "model-check-fails",
@@ -2017,6 +2038,11 @@
    "cells": 2
   },
   {
+   "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
    "code": "extrude-unsupported",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2072,7 +2098,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-16T02:19:57+00:00",
+ "generated": "2026-12-16T02:42:46+00:00",
  "measured_at": "2026-12-15T21:56:10.788638Z",
  "dutchman": "0.5.3"
 }
