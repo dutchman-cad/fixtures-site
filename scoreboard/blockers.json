@@ -269,9 +269,9 @@
  "programs": {
   "inventor": {
    "name": "Inventor",
-   "cells": 264,
+   "cells": 268,
    "full": 156,
-   "stopped": 108,
+   "stopped": 112,
    "blockers": [
     {
      "rank": 1,
@@ -279,7 +279,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 67,
+     "cells": 65,
      "examples": [
       {
        "recipe": "P04f",
@@ -314,7 +314,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 32,
+     "cells": 38,
      "examples": [
       {
        "recipe": "P04d",
@@ -2041,12 +2041,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 385
+   "cells": 383
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 149
+   "cells": 155
   },
   {
    "code": "model-check-fails",
@@ -2229,7 +2229,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-16T10:43:55+00:00",
- "measured_at": "2026-12-16T08:26:01.485012Z",
+ "generated": "2026-12-16T11:27:21+00:00",
+ "measured_at": "2026-12-16T11:24:17.555674Z",
  "dutchman": "0.6.0 (1400 of 2213 files; the rest carried from an earlier release)"
 }

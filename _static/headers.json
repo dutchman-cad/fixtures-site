@@ -4899,6 +4899,12 @@
   "/scoreboard/cells/P32b/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P32c/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P33a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/S01a/creo.json": {
    "cache-control": "public, max-age=300"
   },
@@ -5563,6 +5569,12 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/S16c/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/S17a/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/S17b/inventor.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/W01a/solidworks.json": {
