@@ -24,7 +24,7 @@ import time
 import zipfile
 from pathlib import Path
 
-BUILDER_VERSION = '2026.12.16.1'
+BUILDER_VERSION = '2026.12.16.2'
 # Run in parts: 'all' runs every recipe in one go. Put a part number here (or in part.txt beside this script, or
 # FIXTURE_PART) to run only that part: about 20 recipes, its own folder and zip, "part k of N" in results.json.
 RUN_PART = 'all'
@@ -185,13 +185,108 @@ def build(design, recipe, adsk, component=None):
     def cutting_volume():
         # BRepBody.volume is cm³; compare in native units before rounding/export.
         return guarded_call('Component.bRepBodies / BRepBody.isSolid / BRepBody.volume',
-                            lambda: sum(b.volume for b in root.bRepBodies if b.isSolid))
+                            lambda: (sum(b.volume for b in root.bRepBodies if b.isSolid),))[0]
 
     def collection(items):
         col = core.ObjectCollection.create()
         for item in items:
             col.add(item)
         return col
+    def drawn_boundary(sketch):
+        # Public SketchCurves collections exclude the face outline by isReference.
+        def read():
+            curves = []
+            ends = []
+            for group in (sketch.sketchCurves.sketchLines, sketch.sketchCurves.sketchArcs,
+                          sketch.sketchCurves.sketchCircles):
+                for c in group:
+                    if c.isReference or c.isConstruction:
+                        continue
+                    if hasattr(c, 'startSketchPoint') and c.startSketchPoint is not None:
+                        a, b = c.startSketchPoint.geometry, c.endSketchPoint.geometry
+                        ends.extend([a, b])
+                    else:
+                        a = b = None
+                    if hasattr(c, 'centerSketchPoint'):
+                        center = c.centerSketchPoint.geometry
+                        start = math.atan2(a.y-center.y, a.x-center.x) if a else 0
+                        sweep = ((math.atan2(b.y-center.y, b.x-center.x)-start) % (2*math.pi)
+                                 if a else 2*math.pi)
+                        curves.append(('arc', center, c.radius, start, sweep))
+                    else:
+                        curves.append(('line', a, b))
+            # Every endpoint must have exactly one partner. Open wings keep the legacy rule.
+            closed = all(sum(math.hypot(a.x-b.x, a.y-b.y) < 1e-7 for b in ends) == 2 for a in ends)
+            return curves if closed else []
+        return guarded_call('SketchCurves lines/arcs/circles drawn boundary', lambda: (read(),))[0]
+
+    def inside_drawn(point, curves):
+        x, y = point.x, point.y
+        crossings = 0
+        for curve in curves:
+            if curve[0] == 'line':
+                _, a, b = curve
+                if (a.y > y) != (b.y > y) and x < a.x+(y-a.y)*(b.x-a.x)/(b.y-a.y):
+                    crossings += 1
+            else:
+                _, c, r, start, sweep = curve
+                h = (y-c.y)/r
+                if abs(h) >= 1:
+                    continue
+                angle = math.asin(h)
+                for t in (angle, math.pi-angle):
+                    delta = (t-start) % (2*math.pi)
+                    if delta < sweep and c.x+r*math.cos(t) > x:
+                        crossings += 1
+        return crossings % 2 == 1
+
+    def region_point(profile):
+        # Find a point in the region itself, including its holes. Neither loop
+        # traversal direction nor a centroid is an interior-point guarantee.
+        def read():
+            boundaries, candidates = [], []
+            for loop in profile.profileLoops:
+                for curve in loop.profileCurves:
+                    geometry = curve.geometry
+                    evaluator = geometry.evaluator
+                    ok, lo, hi = evaluator.getParameterExtents()
+                    if not ok:
+                        raise RuntimeError('Profile parameter evaluation failed')
+                    ok, a = evaluator.getPointAtParameter(lo)
+                    good, b = evaluator.getPointAtParameter(hi)
+                    if not ok or not good:
+                        raise RuntimeError('Profile endpoint evaluation failed')
+                    kind = geometry.curveType
+                    if kind == core.Curve3DTypes.Line3DCurveType:
+                        boundaries.append(('line', a, b))
+                    elif kind in (core.Curve3DTypes.Arc3DCurveType, core.Curve3DTypes.Circle3DCurveType):
+                        c, r = geometry.center, geometry.radius
+                        angle = math.atan2(a.y-c.y, a.x-c.x)
+                        finish = math.atan2(b.y-c.y, b.x-c.x)
+                        _, tangent = evaluator.getFirstDerivative(lo)
+                        if (a.x-c.x)*tangent.y-(a.y-c.y)*tangent.x < 0:
+                            angle, finish = finish, angle
+                        sweep = ((finish-angle) % (2*math.pi)
+                                 if kind != core.Curve3DTypes.Circle3DCurveType else 2*math.pi)
+                        boundaries.append(('arc', c, r, angle, sweep))
+                    else:
+                        raise RuntimeError('Closed drawn profile requires line or arc boundaries')
+                    t = lo+(hi-lo)*0.431
+                    ok, point = evaluator.getPointAtParameter(t)
+                    good, tangent = evaluator.getFirstDerivative(t)
+                    length = math.hypot(tangent.x, tangent.y)
+                    if ok and good and length:
+                        for offset in (1e-7, 1e-9, 1e-11):
+                            for sign in (-1, 1):
+                                scale = sign*offset/length
+                                candidates.append(core.Point3D.create(point.x-tangent.y*scale,
+                                                                      point.y+tangent.x*scale, 0))
+            for point in candidates:
+                if inside_drawn(point, boundaries):
+                    return point
+            raise RuntimeError('No interior point on profile boundary')
+        return guarded_call('ProfileCurve.geometry / Curve3D.curveType / CurveEvaluator3D.getPointAtParameter / getFirstDerivative', read)
+
     def selected_profiles(ref):
         if ref == 'last':
             sketch = sketches[-1]
@@ -201,9 +296,17 @@ def build(design, recipe, adsk, component=None):
                 # outline as reference curves, so the face minus the drawn shape is a second profile and
                 # "every profile" extruded the whole face. That profile has a loop made only of reference curves;
                 # a drawn shape that merely touches the outline (F32 wings) has a loop of mixed curves and stays.
-                profiles = [p for p in profiles
-                            if not any(all(curve.sketchEntity.isReference for curve in loop.profileCurves)
-                                       for loop in p.profileLoops)]
+                drawn = (drawn_boundary(sketch) if any(c.sketchEntity.isReference
+                         for p in profiles for loop in p.profileLoops for c in loop.profileCurves) else [])
+                if drawn:
+                    profiles = [p for p in profiles
+                                if not any(all(c.sketchEntity.isReference for c in loop.profileCurves)
+                                           for loop in p.profileLoops)
+                                and inside_drawn(region_point(p), drawn)]
+                else:
+                    profiles = [p for p in profiles
+                                if not any(all(curve.sketchEntity.isReference for curve in loop.profileCurves)
+                                           for loop in p.profileLoops)]
             else:
                 # A sketch that projects an edge on purpose (X04a/b: three lines closed by the block's top edge)
                 # also holds the face outline, so the face minus the drawn region is one more profile that shares
@@ -1826,11 +1929,19 @@ def build(design, recipe, adsk, component=None):
         if spec.get('name'):
             named[spec['name']] = obj
         records.append({'type':kind, 'name':obj.name, 'recipe':spec, 'observations':observations})
-    solids = [candidate for candidate in root.bRepBodies if candidate.isSolid]
+    solids = guarded_call('Component.bRepBodies / BRepBody.isSolid',
+                          lambda: ([b for b in root.bRepBodies if b.isSolid],))[0]
+    def finished_volumes(component):
+        values = [b.volume for b in component.bRepBodies if b.isSolid]
+        for occurrence in component.occurrences:
+            values.extend(finished_volumes(occurrence.component))
+        return values
+    volumes = guarded_call('Component.bRepBodies / Component.occurrences / Occurrence.component / BRepBody.volume finished part',
+                           lambda: (finished_volumes(root),))[0]
+    if any(not v > 0 for v in volumes) or (not volumes and recipe.get('requires_solid', True)):
+        raise RuntimeError('The finished part is empty.')
     if not solids:
-        if root.occurrences.count:
-            return {'features':records, 'selectors':{'edge_at':edge_at, 'face_at':face_at}, 'named':named}
-        raise RuntimeError('Expected at least one body')
+        return {'features':records, 'selectors':{'edge_at':edge_at, 'face_at':face_at}, 'named':named}
     body = solids[0]
     props = body.getPhysicalProperties(fusion.CalculationAccuracy.VeryHighCalculationAccuracy)
     box = body.preciseBoundingBox
@@ -3202,7 +3313,10 @@ def translate(ops):
         features.insert(source + 1, copy)
     return {'features': [f for f in features if not f['type'].startswith('Cam') and f['type'] != 'SheetDxf'],
             'cam': [f for f in features if f['type'].startswith('Cam')],
-            'dxf': any(f['type'] == 'SheetDxf' for f in features)}
+            'dxf': any(f['type'] == 'SheetDxf' for f in features),
+            'requires_solid': any(f['type'] in ('Extrude', 'Revolve', 'Sweep', 'Loft', 'SheetMetal',
+                                               'SheetBase', 'SheetContour', 'SheetFace', 'Coil', 'Box', 'Component')
+                                  and not f.get('surface', False) for f in features)}
 
 
 def clean_step(path):
