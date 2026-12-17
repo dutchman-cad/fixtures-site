@@ -2697,10 +2697,19 @@
   "/scoreboard/cells/D20a/freecad.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/D20a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/D20b/freecad.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/D20b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/D20c/freecad.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/D20c/solidedge.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/E01a/freecad.json": {
@@ -4113,6 +4122,9 @@
   "/scoreboard/cells/P04f/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P04f/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P04f/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
@@ -4125,6 +4137,9 @@
   "/scoreboard/cells/P04g/inventor.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P04g/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P04g/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
@@ -4135,6 +4150,9 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/P04h/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P04h/solidedge.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/P04h/solidworks.json": {

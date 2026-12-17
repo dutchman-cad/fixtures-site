@@ -1,0 +1,34 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "D20b",
+ "program": "solidedge",
+ "program_name": "Solid Edge",
+ "app": "solidedge-2026",
+ "status": "Failing",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 0,
+  "total": 0
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": {
+  "kind": "conversion",
+  "index": null
+ },
+ "reason": {
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-D20b-solidedge",
+ "downloads": [],
+ "generated": "2026-12-17T06:21:37+00:00",
+ "measured_at": "2026-12-17T06:17:40.170764Z",
+ "dutchman": "0.6.0",
+ "solidcraft": "0.52.0"
+}

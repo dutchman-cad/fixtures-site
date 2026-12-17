@@ -285,7 +285,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 52,
+     "cells": 51,
      "examples": [
       {
        "recipe": "P04f",
@@ -436,6 +436,21 @@
     },
     {
      "rank": 7,
+     "code": "sc-replay-shape",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body shape differs",
+     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "X02c",
+       "cell": "cells/X02c/inventor.json",
+       "page": "#c-X02c-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 8,
      "code": "sketch-no-curve",
      "owner": "Dutchman mapping",
      "title": "Sketch curve not resolved",
@@ -1658,9 +1673,9 @@
   },
   "solidedge": {
    "name": "Solid Edge",
-   "cells": 245,
+   "cells": 251,
    "full": 0,
-   "stopped": 245,
+   "stopped": 251,
    "blockers": [
     {
      "rank": 1,
@@ -1668,8 +1683,23 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 91,
+     "cells": 97,
      "examples": [
+      {
+       "recipe": "P04f",
+       "cell": "cells/P04f/solidedge.json",
+       "page": "#c-P04f-solidedge"
+      },
+      {
+       "recipe": "P04g",
+       "cell": "cells/P04g/solidedge.json",
+       "page": "#c-P04g-solidedge"
+      },
+      {
+       "recipe": "P04h",
+       "cell": "cells/P04h/solidedge.json",
+       "page": "#c-P04h-solidedge"
+      },
       {
        "recipe": "X10f",
        "cell": "cells/X10f/solidedge.json",
@@ -1679,21 +1709,6 @@
        "recipe": "E03e",
        "cell": "cells/E03e/solidedge.json",
        "page": "#c-E03e-solidedge"
-      },
-      {
-       "recipe": "S02a",
-       "cell": "cells/S02a/solidedge.json",
-       "page": "#c-S02a-solidedge"
-      },
-      {
-       "recipe": "S02b",
-       "cell": "cells/S02b/solidedge.json",
-       "page": "#c-S02b-solidedge"
-      },
-      {
-       "recipe": "S02c",
-       "cell": "cells/S02c/solidedge.json",
-       "page": "#c-S02c-solidedge"
       }
      ]
     },
@@ -2067,7 +2082,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 365
+   "cells": 370
   },
   {
    "code": "native-not-mapped",
@@ -2165,6 +2180,11 @@
    "cells": 3
   },
   {
+   "code": "sc-replay-shape",
+   "owner": "SolidCraft",
+   "cells": 3
+  },
+  {
    "code": "sc-step-import-empty",
    "owner": "SolidCraft",
    "cells": 3
@@ -2196,11 +2216,6 @@
   },
   {
    "code": "sc-replay-bodies",
-   "owner": "SolidCraft",
-   "cells": 2
-  },
-  {
-   "code": "sc-replay-shape",
    "owner": "SolidCraft",
    "cells": 2
   },
@@ -2260,7 +2275,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-17T06:03:10+00:00",
- "measured_at": "2026-12-16T14:23:51.817415Z",
+ "generated": "2026-12-17T06:21:37+00:00",
+ "measured_at": "2026-12-17T06:17:40.170764Z",
  "dutchman": "0.6.0"
 }
