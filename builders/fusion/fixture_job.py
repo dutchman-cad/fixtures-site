@@ -24,7 +24,7 @@ import time
 import zipfile
 from pathlib import Path
 
-BUILDER_VERSION = '2026.12.16.2'
+BUILDER_VERSION = '2026.12.16.3'
 # Run in parts: 'all' runs every recipe in one go. Put a part number here (or in part.txt beside this script, or
 # FIXTURE_PART) to run only that part: about 20 recipes, its own folder and zip, "part k of N" in results.json.
 RUN_PART = 'all'
@@ -3556,6 +3556,14 @@ def run_main(app, adsk):
             budget_step('after the .f3d export')
             if not manager.execute(manager.createSTEPExportOptions(str(out / step))):
                 raise RuntimeError('STEP export failed')
+            # STEP exports the whole design, including bodies in child components.
+            def solid_bodies(component):
+                yield from (body for body in component.bRepBodies if body.isSolid)
+                for occurrence in component.occurrences:
+                    yield from solid_bodies(occurrence.component)
+            solids = list(solid_bodies(design.rootComponent))
+            if not solids:
+                raise RuntimeError(recipe['id'] + ': the exported STEP holds no solids')
             clean_step(out / step)
             budget_step('after the STEP export')
             if translated['dxf']:
