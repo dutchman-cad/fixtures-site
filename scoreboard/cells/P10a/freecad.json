@@ -13,18 +13,21 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "sweep",
+  "index": 3
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "sweep-path",
+  "owner": "Dutchman mapping",
+  "title": "Sweep path not resolved",
+  "explain": "The sweep has no path, or its path or swept shape cannot be resolved.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P10a-freecad",
  "downloads": [],
- "generated": "2026-12-17T07:19:14+00:00",
+ "generated": "2026-12-17T07:29:21+00:00",
  "measured_at": "2026-12-17T06:17:40.170764Z",
  "dutchman": "0.6.0",
  "solidcraft": "0.52.0"
