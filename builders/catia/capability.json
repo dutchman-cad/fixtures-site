@@ -1,271 +1,271 @@
 {
  "A01a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing"
  },
  "A01b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing"
  },
  "A01c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing"
  },
  "A01d": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing"
  },
  "A01e": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product component suppression and read-back members are unconfirmed"
  },
  "A02a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A02b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A03a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A03b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A04a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A04b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A05a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A05b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A06a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A06b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A07a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Products component-pattern creation and read-back members are unconfirmed"
  },
  "A07b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Product.Products component-pattern creation and read-back members are unconfirmed"
  },
  "A08a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Selection.VisProperties.SetRealColor: assembly occurrence selection is unconfirmed"
  },
  "A08b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Selection.VisProperties.SetRealColor: assembly occurrence selection is unconfirmed"
  },
  "A09a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Selection.VisProperties.SetRealColor: assembly occurrence selection is unconfirmed"
  },
  "A09b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Selection.VisProperties.SetRealColor: assembly occurrence selection is unconfirmed"
  },
  "A10a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Selection.VisProperties.SetRealColor: assembly occurrence selection is unconfirmed"
  },
  "A10b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Position.GetComponents: numeric answer-key placement is missing; Selection.VisProperties.SetRealColor: assembly occurrence selection is unconfirmed"
  },
  "A11a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A11b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A11c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A12a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A12b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A12c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A13a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A13b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A14a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A14b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A14c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A15a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A15b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A15c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A16a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A16b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A16c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A17a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A17b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A18a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A18b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A18c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A19a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A19b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A19c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A20a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; ShapeFactory.AddNewMirror: mirrored CATPart writer and probe read-back are missing"
  },
  "A20b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; ShapeFactory.AddNewMirror: mirrored CATPart writer and probe read-back are missing"
  },
  "A20c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; ShapeFactory.AddNewMirror: mirrored CATPart writer and probe read-back are missing"
  },
  "A21a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Products component-pattern creation and read-back members are unconfirmed"
  },
  "A21b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Products component-pattern creation and read-back members are unconfirmed"
  },
  "A21c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Products component-pattern creation and read-back members are unconfirmed"
  },
  "A22a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Products component-pattern creation and read-back members are unconfirmed"
  },
  "A22b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Products component-pattern creation and read-back members are unconfirmed"
  },
  "A23a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A23b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A23c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A24a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A24b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed"
  },
  "A25a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A25b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed; Product component suppression and read-back members are unconfirmed"
  },
  "A25c": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed; Product component suppression and read-back members are unconfirmed"
  },
  "A25d": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A26a": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "A26b": {
   "scripted": false,
-  "why_not": "assembly build and read-back not implemented"
+  "why_not": "Product.Connections(\"CATIAConstraints\").AddMonoEltCst: Product.CreateReferenceFromName grounding-reference name form is unconfirmed; Product.Connections(\"CATIAConstraints\").AddBiEltCst: Product.CreateReferenceFromName face-reference name form is unconfirmed"
  },
  "C01a": {
   "scripted": false,
