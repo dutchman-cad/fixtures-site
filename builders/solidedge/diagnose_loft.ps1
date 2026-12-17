@@ -31,7 +31,7 @@ Imports System.Web.Script.Serialization
 
 Public Module SolidEdgeFixtureBuilder
     Public VisibleForRepresentations As Boolean = False
-    Public Const BuilderVersion As String = "2026.12.16.4"
+    Public Const BuilderVersion As String = "2026.12.16.6"
     Public RunFolder As String
     ' "k/n" when this run is part k of n (the run folder and every results row say so); "" for a whole run.
     Public PartLabel As String = ""
@@ -5006,8 +5006,8 @@ Public Module SolidEdgeFixtureBuilder
             ' title block fields: the recipe's own values; author and company are the fixed builder identity
 4025: stepName = "title block"
 4026: BlankProperties(dft)
-            dft.SummaryInfo.Author = "Fixture Builder"
-            dft.SummaryInfo.Company = "Fixture Builder"
+            dft.SummaryInfo.Author = "cad-fixture-recipes"
+            dft.SummaryInfo.Company = "cad-fixture-recipes"
 4029: Dim tb2 As Object = data("title_block")
 4030: If TypeOf tb2 Is Dictionary(Of String, Object) Then
 4031: Dim t2 As Dictionary(Of String, Object) = DDict(tb2)
@@ -5583,7 +5583,7 @@ Public Module SolidEdgeFixtureBuilder
             Loop
             Directory.CreateDirectory(RunFolder)
             RunFolder = Path.GetFullPath(RunFolder)
-            LogMessage("Output folder: " & RunFolder)
+            LogMessage("Output folder: " & System.IO.Path.GetFileName(RunFolder))
 4605: If versionWarning <> "" Then LogMessage(versionWarning)
 4606: Dim designs As Object() = CType(serializer.DeserializeObject(payload), Object())
             ' The first failure decides the whole run: what every recipe needs is checked once, before recipe 1.
@@ -5842,7 +5842,7 @@ Public Module SolidEdgeFixtureBuilder
                     GC.WaitForPendingFinalizers()
                     row("seconds") = clock.Elapsed.TotalSeconds
                     rows.Add(row)
-                    File.WriteAllText(Path.Combine(RunFolder, "results.json"), serializer.Serialize(rows))
+                    File.WriteAllText(Path.Combine(RunFolder, "results.json"), SolidEdgeFixtureHost.HidePrivatePath(serializer.Serialize(rows), True))
                 End Try
             Next
 4866: If interrupted IsNot Nothing Then Throw interrupted

@@ -1,8 +1,8 @@
 Attribute VB_Name = "FixtureBuilder"
 Option Explicit
 ' SolidWorks 2018+. Tools > Macro > New, import this .bas, run main.
-' Fixture Builder version 2026.12.16.1 (sheet metal, expect.json checks, round 5).
-Private Const BUILDER_VERSION As String = "2026.12.16.1"
+' Fixture Builder version 2026.12.16.3 (sheet metal, expect.json checks, round 5).
+Private Const BUILDER_VERSION As String = "2026.12.16.3"
 ' The neutral value written into the summary fields SolidWorks lets a macro set (author, saved-by) before each save.
 Private Const NEUTRAL_VALUE As String = "Fixture Builder"
 ' No PowerShell, no terminal: the zip is written by the macro itself.
@@ -14872,12 +14872,12 @@ Private Function Unsupported(ByVal index As Long) As String
         Case 38: Unsupported = ""
         Case 39: Unsupported = ""
         Case 40: Unsupported = ""
-        Case 41: Unsupported = "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
-        Case 42: Unsupported = "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
-        Case 43: Unsupported = "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
-        Case 44: Unsupported = "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
-        Case 45: Unsupported = "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
-        Case 46: Unsupported = "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+        Case 41: Unsupported = "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented"
+        Case 42: Unsupported = "thread: FeatureManager.CreateDefinition(swFmSweepThread), IThreadFeatureData.InitializeThreadData: initialization signature, profile lookup and Size table entry are not yet confirmed; CreateFeature and GetDefinition read-back remain unimplemented"
+        Case 43: Unsupported = "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented"
+        Case 44: Unsupported = "thread: FeatureManager.CreateDefinition(swFmSweepThread), IThreadFeatureData.InitializeThreadData: initialization signature, profile lookup and Size table entry are not yet confirmed; CreateFeature and GetDefinition read-back remain unimplemented"
+        Case 45: Unsupported = "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented"
+        Case 46: Unsupported = "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented; thread_len equation binding and changed-length read-back are not yet confirmed"
         Case 47: Unsupported = ""
         Case 48: Unsupported = ""
         Case 49: Unsupported = ""

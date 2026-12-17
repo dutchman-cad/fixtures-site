@@ -1,6 +1,6 @@
 Attribute VB_Name = "TempProbe"
 Option Explicit
-' TempProbe 2026.12.16.1. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\TempProbe.swp, File > Import File, pick
+' TempProbe 2026.12.16.3. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\TempProbe.swp, File > Import File, pick
 ' this .bas, click inside main and press Run.
 ' It makes one new part (a 10 mm block), saves it as C:\cadmpeg-repro\probe\TempProbe.SLDPRT, closes it, reads the saved file
 ' back (compressed parts included) and says PASS or FAIL. It opens, changes and deletes nothing else.
@@ -48,7 +48,7 @@ Public Sub main()
     Else
         verdict = verdict & vbCrLf & vbCrLf & "TEMP does NOT point at C:\cadmpeg-repro\tmp: close SolidWorks and start it with Start-SolidWorks-Clean.cmd."
     End If
-    verdict = verdict & vbCrLf & "TempProbe 2026.12.16.1, SolidWorks revision " & revision
+    verdict = verdict & vbCrLf & "TempProbe 2026.12.16.3, SolidWorks revision " & revision
     On Error Resume Next
     channel = FreeFile
     Open PROBE_RESULT For Output As #channel
@@ -58,7 +58,7 @@ Public Sub main()
     MsgBox verdict, vbInformation, "TempProbe"
     Exit Sub
 Failed:
-    MsgBox "FAIL: TempProbe stopped with error " & CStr(Err.Number) & ". Nothing was checked." & vbCrLf & "TempProbe 2026.12.16.1", vbExclamation, "TempProbe"
+    MsgBox "FAIL: TempProbe stopped with error " & CStr(Err.Number) & ". Nothing was checked." & vbCrLf & "TempProbe 2026.12.16.3", vbExclamation, "TempProbe"
 End Sub
 
 Private Sub MakeFolder(ByVal path As String)

@@ -525,27 +525,27 @@
  },
  "P17a": {
   "scripted": false,
-  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+  "why_not": "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented"
  },
  "P17b": {
   "scripted": false,
-  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+  "why_not": "thread: FeatureManager.CreateDefinition(swFmSweepThread), IThreadFeatureData.InitializeThreadData: initialization signature, profile lookup and Size table entry are not yet confirmed; CreateFeature and GetDefinition read-back remain unimplemented"
  },
  "P17c": {
   "scripted": false,
-  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+  "why_not": "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented"
  },
  "P17d": {
   "scripted": false,
-  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+  "why_not": "thread: FeatureManager.CreateDefinition(swFmSweepThread), IThreadFeatureData.InitializeThreadData: initialization signature, profile lookup and Size table entry are not yet confirmed; CreateFeature and GetDefinition read-back remain unimplemented"
  },
  "P17e": {
   "scripted": false,
-  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+  "why_not": "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented"
  },
  "P17f": {
   "scripted": false,
-  "why_not": "Cosmetic Thread and Thread feature adapters require documented selection marks and standard-table profile mapping; this builder has neither adapter."
+  "why_not": "thread: FeatureManager.InsertCosmeticThread3(Standard, StandardType, Size, EndCondition, Depth, Note): Standard/StandardType values and Size table entry are not yet confirmed; cosmetic feature GetDefinition read-back remains unimplemented; thread_len equation binding and changed-length read-back are not yet confirmed"
  },
  "P18a": {
   "scripted": true,
