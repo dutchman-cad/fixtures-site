@@ -877,27 +877,27 @@
  },
  "P17a": {
   "scripted": false,
-  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+  "why_not": "The standard thread table belongs to PartDesign::Hole only; it cannot thread an outside cylindrical face."
  },
  "P17b": {
   "scripted": false,
-  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+  "why_not": "The standard thread table belongs to PartDesign::Hole only; it cannot thread an outside cylindrical face."
  },
  "P17c": {
-  "scripted": false,
-  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+  "scripted": true,
+  "why_not": ""
  },
  "P17d": {
   "scripted": false,
-  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+  "why_not": "The standard thread table belongs to PartDesign::Hole only; it cannot thread an outside cylindrical face."
  },
  "P17e": {
   "scripted": false,
-  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+  "why_not": "The standard thread table belongs to PartDesign::Hole only; it cannot thread an outside cylindrical face."
  },
  "P17f": {
   "scripted": false,
-  "why_not": "No native standard-table Thread feature adapter is implemented; a helix or sweep would not preserve the requested thread construction."
+  "why_not": "The standard thread table belongs to PartDesign::Hole only; it cannot thread an outside cylindrical face."
  },
  "P18a": {
   "scripted": true,
