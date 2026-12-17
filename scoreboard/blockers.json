@@ -217,6 +217,12 @@
    "title": "Every feature rebuilt, shape differs",
    "explain": "All features rebuilt, yet the written shape differs from the original; the cause is not traced yet."
   },
+  "sketch-no-curve": {
+   "code": "sketch-no-curve",
+   "owner": "Dutchman mapping",
+   "title": "Sketch curve not resolved",
+   "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft."
+  },
   "sketch-plane-unsupported": {
    "code": "sketch-plane-unsupported",
    "owner": "Dutchman mapping",
@@ -279,7 +285,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 62,
+     "cells": 61,
      "examples": [
       {
        "recipe": "P04f",
@@ -425,6 +431,21 @@
        "recipe": "S02e",
        "cell": "cells/S02e/inventor.json",
        "page": "#c-S02e-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 7,
+     "code": "sketch-no-curve",
+     "owner": "Dutchman mapping",
+     "title": "Sketch curve not resolved",
+     "explain": "A sketch curve has no neutral form that Dutchman can hand to SolidCraft.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "X09a",
+       "cell": "cells/X09a/inventor.json",
+       "page": "#c-X09a-inventor"
       }
      ]
     }
@@ -2046,7 +2067,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 376
+   "cells": 375
   },
   {
    "code": "native-not-mapped",
@@ -2214,6 +2235,11 @@
    "cells": 1
   },
   {
+   "code": "sketch-no-curve",
+   "owner": "Dutchman mapping",
+   "cells": 1
+  },
+  {
    "code": "sweep-boundary-unresolved",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2234,7 +2260,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-17T03:57:41+00:00",
+ "generated": "2026-12-17T04:14:37+00:00",
  "measured_at": "2026-12-16T14:23:51.817415Z",
  "dutchman": "0.6.0"
 }
