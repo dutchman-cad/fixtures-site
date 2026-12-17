@@ -4764,6 +4764,9 @@
   "/scoreboard/cells/P17b/fusion.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P17c/freecad.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P17c/fusion.json": {
    "cache-control": "public, max-age=300"
   },

@@ -485,8 +485,8 @@
   "fusion": {
    "name": "Fusion",
    "cells": 426,
-   "full": 241,
-   "stopped": 185,
+   "full": 243,
+   "stopped": 183,
    "blockers": [
     {
      "rank": 1,
@@ -529,7 +529,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 35,
+     "cells": 37,
      "examples": [
       {
        "recipe": "P07a",
@@ -560,41 +560,6 @@
     },
     {
      "rank": 3,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 11,
-     "examples": [
-      {
-       "recipe": "P17a",
-       "cell": "cells/P17a/fusion.json",
-       "page": "#c-P17a-fusion"
-      },
-      {
-       "recipe": "P17c",
-       "cell": "cells/P17c/fusion.json",
-       "page": "#c-P17c-fusion"
-      },
-      {
-       "recipe": "P17f",
-       "cell": "cells/P17f/fusion.json",
-       "page": "#c-P17f-fusion"
-      },
-      {
-       "recipe": "S13a",
-       "cell": "cells/S13a/fusion.json",
-       "page": "#c-S13a-fusion"
-      },
-      {
-       "recipe": "S13b",
-       "cell": "cells/S13b/fusion.json",
-       "page": "#c-S13b-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 4,
      "code": "thin-extrude-thickness",
      "owner": "Dutchman mapping",
      "title": "Thin extrude thickness unresolved",
@@ -625,6 +590,41 @@
        "recipe": "F63e",
        "cell": "cells/F63e/fusion.json",
        "page": "#c-F63e-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 7,
+     "examples": [
+      {
+       "recipe": "P17a",
+       "cell": "cells/P17a/fusion.json",
+       "page": "#c-P17a-fusion"
+      },
+      {
+       "recipe": "P17c",
+       "cell": "cells/P17c/fusion.json",
+       "page": "#c-P17c-fusion"
+      },
+      {
+       "recipe": "P17f",
+       "cell": "cells/P17f/fusion.json",
+       "page": "#c-P17f-fusion"
+      },
+      {
+       "recipe": "F17e",
+       "cell": "cells/F17e/fusion.json",
+       "page": "#c-F17e-fusion"
+      },
+      {
+       "recipe": "F51c",
+       "cell": "cells/F51c/fusion.json",
+       "page": "#c-F51c-fusion"
       }
      ]
     },
@@ -1716,8 +1716,8 @@
   },
   "freecad": {
    "name": "FreeCAD",
-   "cells": 298,
-   "full": 213,
+   "cells": 299,
+   "full": 214,
    "stopped": 85,
    "blockers": [
     {
@@ -2378,12 +2378,12 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 231
+   "cells": 233
   },
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 182
+   "cells": 178
   },
   {
    "code": "face-edge-ref",
@@ -2576,7 +2576,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-17T07:29:21+00:00",
- "measured_at": "2026-12-17T06:17:40.170764Z",
+ "generated": "2026-12-17T07:49:13+00:00",
+ "measured_at": "2026-12-17T07:44:57.812571Z",
  "dutchman": "0.6.0"
 }
