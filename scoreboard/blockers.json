@@ -285,7 +285,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 61,
+     "cells": 52,
      "examples": [
       {
        "recipe": "P04f",
@@ -320,7 +320,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 41,
+     "cells": 50,
      "examples": [
       {
        "recipe": "P04d",
@@ -2067,12 +2067,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 374
+   "cells": 365
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 161
+   "cells": 170
   },
   {
    "code": "model-check-fails",
@@ -2260,7 +2260,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-17T05:34:49+00:00",
+ "generated": "2026-12-17T06:03:10+00:00",
  "measured_at": "2026-12-16T14:23:51.817415Z",
  "dutchman": "0.6.0"
 }
