@@ -16,7 +16,7 @@ import zlib
 # Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 # output folder. An existing folder is never reused, cleared or overwritten.
 SCRIPT_NAME = "build_inventor"
-BUILDER_VERSION = "2026.12.16.1"
+BUILDER_VERSION = "2026.12.16.2"
 RECIPE_SECONDS = 120
 # HeightDatumTypeEnum kHeightDatumInner and BendTransitionEnum kArcBendTransition / kStraightLineBendTransition.
 HEIGHT_DATUM_INNER = 75522
@@ -2139,7 +2139,9 @@ class Builder:
             self.step = 'Add'
             if "rail" in op:
                 rail_sketch = guarded_call("Sketches3D.Add", self.cd.Sketches3D.Add)
-                rail = guarded_call("SketchLines3D.AddByTwoPoints", rail_sketch.SketchLines3D.AddByTwoPoints, self.p(op["rail"][0]), self.p(op["rail"][1]))
+                guarded_call("SketchLines3D.AddByTwoPoints", rail_sketch.SketchLines3D.AddByTwoPoints, self.p(op["rail"][0]), self.p(op["rail"][1]))
+                # LoftRails.Add refuses a sketch line or a path (E_INVALIDARG); it takes an open 3D profile.
+                rail = guarded_call("Profiles3D.AddOpen", rail_sketch.Profiles3D.AddOpen)
                 guarded_call('definition.LoftRails.Add', definition.LoftRails.Add, rail)
             result = guarded_call('f.LoftFeatures.Add', f.LoftFeatures.Add, definition)
         elif kind == "sweep":

@@ -103,7 +103,7 @@ Private outputRoot As String
 ' Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 ' output folder. An existing folder is never reused, cleared or overwritten.
 Private Const ScriptName As String = "build_inventor"
-Private Const BuilderVersion As String = "2026.12.16.1"
+Private Const BuilderVersion As String = "2026.12.16.2"
 Private planes As Dictionary(Of String, Object)
 ' Sketch points created so far in the current sketch, and projected lines (2016-2021 connect new geometry to them).
 Private joints As New List(Of Object)()
@@ -4104,8 +4104,11 @@ Sub BuildOpCore(o As Object)
             Dim loft_definition As Object = InteropCall("LoftFeatures", f.LoftFeatures, "CreateLoftDefinition", New Object() {Collection(loft_profiles), operation}, False, Function() f.LoftFeatures.CreateLoftDefinition(Collection(loft_profiles), operation))
             If o.ContainsKey("rail") Then
                 Dim railSketch As Object = cd.Sketches3D.Add()
-                Dim rail As Object = railSketch.SketchLines3D.AddByTwoPoints(P3(o("rail")(0)), P3(o("rail")(1)))
-                loft_definition.LoftRails.Add(rail)
+                railSketch.SketchLines3D.AddByTwoPoints(P3(o("rail")(0)), P3(o("rail")(1)))
+                ' LoftRails.Add refuses a sketch line or a path (E_INVALIDARG); it takes an open 3D profile. The profile needs
+                ' its own variable: VB writes a late-bound argument back after the call, and AddOpen refuses that (Member not found).
+                Dim railProfile As Object = railSketch.Profiles3D.AddOpen()
+                loft_definition.LoftRails.Add(railProfile)
             End If
             result = f.LoftFeatures.Add(loft_definition)
         Case "sweep"

@@ -324,20 +324,20 @@
   "why_not": ""
  },
  "P05c": {
-  "scripted": false,
-  "why_not": "Two-distance chamfer unavailable: unconfirmed NXOpen.Features.ChamferBuilder.ChamferOption.AsymmetricOffsets."
+  "scripted": true,
+  "why_not": ""
  },
  "P05d": {
   "scripted": false,
-  "why_not": "Two-distance chamfer unavailable: unconfirmed NXOpen.Features.ChamferBuilder.ChamferOption.AsymmetricOffsets."
+  "why_not": "NXOpen.Features.ChamferBuilder.Option supports OffsetAndAngle; reference-face selection and offset-direction reversal signatures are not confirmed in public NX Open documentation."
  },
  "P05e": {
   "scripted": false,
-  "why_not": "Flipped, edge-set and distance-and-angle chamfers need chamfer builder members (flip, reference face) not confirmed in public NX Open documentation."
+  "why_not": "NXOpen.Features.ChamferBuilder.Option supports OffsetAndAngle; reference-face selection and offset-direction reversal signatures are not confirmed in public NX Open documentation."
  },
  "P05f": {
   "scripted": false,
-  "why_not": "Flipped, edge-set and distance-and-angle chamfers need chamfer builder members (flip, reference face) not confirmed in public NX Open documentation."
+  "why_not": "NXOpen.Features.ChamferBuilder.Option supports OffsetAndAngle; reference-face selection and offset-direction reversal signatures are not confirmed in public NX Open documentation."
  },
  "P06a": {
   "scripted": true,
@@ -349,19 +349,19 @@
  },
  "P07a": {
   "scripted": false,
-  "why_not": "Feature patterns need NXOpen.Features.PatternFeatureBuilder; its member names are not confirmed in public NX Open documentation."
+  "why_not": "NXOpen.Features.PatternFeatureBuilder.FeatureList and PatternService are documented; PatternService.RectangularDefinition spacing/count/direction configuration signatures remain unconfirmed offline."
  },
  "P07b": {
   "scripted": false,
-  "why_not": "Feature patterns need NXOpen.Features.PatternFeatureBuilder; its member names are not confirmed in public NX Open documentation."
+  "why_not": "NXOpen.Features.PatternFeatureBuilder.FeatureList and PatternService are documented; PatternService.RectangularDefinition spacing/count/direction configuration signatures remain unconfirmed offline."
  },
  "P08a": {
   "scripted": false,
-  "why_not": "Feature patterns need NXOpen.Features.PatternFeatureBuilder; its member names are not confirmed in public NX Open documentation."
+  "why_not": "NXOpen.Features.PatternFeatureBuilder.FeatureList and PatternService are documented; PatternService.CircularDefinition axis/count/angular-spacing configuration signatures remain unconfirmed offline."
  },
  "P08b": {
   "scripted": false,
-  "why_not": "Feature patterns need NXOpen.Features.PatternFeatureBuilder; its member names are not confirmed in public NX Open documentation."
+  "why_not": "NXOpen.Features.PatternFeatureBuilder.FeatureList and PatternService are documented; PatternService.CircularDefinition axis/count/angular-spacing configuration signatures remain unconfirmed offline."
  },
  "P09a": {
   "scripted": false,
@@ -449,7 +449,7 @@
  },
  "P18a": {
   "scripted": false,
-  "why_not": "Feature patterns need NXOpen.Features.PatternFeatureBuilder; its member names are not confirmed in public NX Open documentation."
+  "why_not": "NXOpen.Features.PatternFeatureBuilder.FeatureList and PatternService are documented; PatternService.RectangularDefinition spacing/count/direction configuration signatures remain unconfirmed offline."
  },
  "S01a": {
   "scripted": false,
