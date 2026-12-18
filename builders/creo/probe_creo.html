@@ -29,14 +29,31 @@ function creoProbe(version) {
   const personal = (path) => /OneDrive/i.test(path) ||
     /^[A-Za-z]:[\\\/]+(Users|Documents and Settings)[\\\/]+(?!(Public|Default|All Users)([\\\/]|$))/i.test(path) ||
     /^[\\\/]{2}/.test(path) || /^\/(home|Users)\/(?!Shared(\/|$))/.test(path);
+  // Scrub each string on its own, never the JSON text: a path that ends in a backslash would otherwise lose its
+  // closing quote ("C:\\Users\\Public\\x\\") and the value would no longer parse.
+  const scrubValue = (v) => {
+    if (typeof v === 'string') return scrub(v);
+    if (Array.isArray(v)) return v.map(scrubValue);
+    if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach((k) => { o[scrub(k)] = scrubValue(v[k]); }); return o; }
+    return v;
+  };
+  // Creo's JS bridge crashed on a string argument that was not a string: strings passed to Creo go through S().
+  const S = (x) => (x === undefined || x === null ? '' : String(x));
+  // The check about to run is written to creo_probe_progress.txt first, so a crash leaves the last call named.
+  const trail = [];
+  const progress = (text) => {
+    trail.push(new Date().toISOString() + ' ' + S(text));
+    try { if (typeof writeFileAsString === 'function') writeFileAsString('creo_probe_progress.txt', S(trail.join('\n') + '\n')); } catch (e) { }
+  };
   function check(name, fn) {
+    progress('check ' + name);
     total++;
     const t0 = Date.now();
     let row;
     try {
       const v = fn();
       row = { status: 'ok' };
-      if (v !== undefined && v !== null) row.value = JSON.parse(scrub(JSON.stringify(v)));
+      if (v !== undefined && v !== null) row.value = scrubValue(JSON.parse(JSON.stringify(v)));
       passed++;
     } catch (e) {
       const type = (e && e.constructor && e.constructor.name) || 'Error';
@@ -46,7 +63,7 @@ function creoProbe(version) {
     report.checks[name] = row;
     return row.status === 'ok';
   }
-  const BUILDER_CALLS = ["CopyAndRetrieve", "Create", "CreateAssembly", "CreateComponentPath", "CreateFromFileName", "CreateParam", "CreatePart", "Delete", "Display", "Erase", "ExportIntf3D", "GetConfigOption", "GetCurrentDirectory", "GetMassProperty", "GetModelFromDescr", "GetParam", "GetPrincipalUnits", "GetUnit", "ListFeaturesByType", "ListItems", "ListParams", "ListUnitSystems", "Regenerate", "RetrieveModel", "RunMacro", "Save", "SetConfigOption", "SetPrincipalUnits"];
+  const BUILDER_CALLS = ["CopyAndRetrieve", "Create", "CreateAssembly", "CreateComponentPath", "CreateFromFileName", "CreateParam", "CreatePart", "Delete", "Display", "Erase", "ExportIntf3D", "GetConfigOption", "GetCurrentDirectory", "GetMassProperty", "GetModel", "GetModelFromDescr", "GetParam", "GetPrincipalUnits", "GetUnit", "ListFeaturesByType", "ListItems", "ListParams", "ListUnitSystems", "Regenerate", "RetrieveModel", "RunMacro", "Save", "SetConfigOption", "SetPrincipalUnits"];
   const keep = {};
   check('globals', () => ({
     pfcGetCurrentSession: typeof pfcGetCurrentSession, pfcCreate: typeof pfcCreate,
@@ -70,7 +87,7 @@ function creoProbe(version) {
   check('config_options', () => {
     const c = {};
     for (const o of ['template_solidpart', 'template_designasm', 'template_sheetmetalpart', 'pro_unit_length', 'web_link_file_read']) {
-      try { c[o] = s.GetConfigOption(o); } catch (e) { c[o] = 'unreadable'; }
+      try { c[o] = s.GetConfigOption(S(o)); } catch (e) { c[o] = 'unreadable'; }
     }
     return c;
   });
@@ -79,7 +96,7 @@ function creoProbe(version) {
     for (let o = s; o && names.length < 600; o = Object.getPrototypeOf(o)) names.push(...Object.getOwnPropertyNames(o));
     return Array.from(new Set(names)).sort();
   });
-  check('create_part', () => { keep.p = s.CreatePart('cfprobe_p'); return keep.p.FileName; });
+  check('create_part', () => { keep.p = s.CreatePart(S('cfprobe_p')); return keep.p.FileName; });
   const p = keep.p;
   if (p) {
     check('part_features', () => {
@@ -89,18 +106,18 @@ function creoProbe(version) {
     });
     check('create_feature_call', () => { p.CreateFeature(null); return 'returned'; });
     check('create_parameter', () => {
-      const prm = p.CreateParam('cf_probe_w', pfcCreateDoubleParamValue(20.0));
+      const prm = p.CreateParam(S('cf_probe_w'), pfcCreateDoubleParamValue(20.0));
       return prm.Value.DoubleValue;
     });
     check('save_part', () => { p.Save(); return 'saved'; });
     check('mass_property', () => { const m = p.GetMassProperty(void 0); return { volume: m.Volume, area: m.SurfaceArea }; });
-    check('export_step_part', () => { p.ExportIntf3D('cfprobe_p', pfcExportType.EXPORT_STEP, void 0); return 'exported'; });
-    check('copy_part', () => { keep.q = p.CopyAndRetrieve('cfprobe_q', null); keep.q.Save(); return keep.q.FileName; });
-    check('create_assembly', () => { keep.a = s.CreateAssembly('cfprobe_a'); return keep.a.FileName; });
+    check('export_step_part', () => { p.ExportIntf3D(S('cfprobe_p'), pfcExportType.EXPORT_STEP, void 0); return 'exported'; });
+    check('copy_part', () => { keep.q = p.CopyAndRetrieve(S('cfprobe_q'), null); keep.q.Save(); return keep.q.FileName; });
+    check('create_assembly', () => { keep.a = s.CreateAssembly(S('cfprobe_a')); return keep.a.FileName; });
     if (keep.a) {
       check('assemble_component', () => keep.a.AssembleComponent(p, void 0).FeatTypeName);
       check('save_assembly', () => { keep.a.Save(); return 'saved'; });
-      check('export_step_assembly', () => { keep.a.ExportIntf3D('cfprobe_a', pfcExportType.EXPORT_STEP, void 0); return 'exported'; });
+      check('export_step_assembly', () => { keep.a.ExportIntf3D(S('cfprobe_a'), pfcExportType.EXPORT_STEP, void 0); return 'exported'; });
     }
     // Millimeters: the unit a new part gets here, and the unit systems the builder can switch a part to.
     check('units', () => ({
@@ -137,13 +154,13 @@ function creoProbe(version) {
   report.total = total;
   const text = JSON.stringify(report, null, 1);
   if (typeof writeFileAsString === 'function') {
-    try { writeFileAsString('creo_probe.json', text); report.saved = 'creo_probe.json'; } catch (e) { }
+    try { writeFileAsString(S('creo_probe.json'), S(text)); report.saved = 'creo_probe.json'; } catch (e) { }
   }
   return text;
 }
 </script>
 <script>
-  const PROBE_VERSION = '2026.12.01.1';
+  const PROBE_VERSION = '2026.12.18.1';
   function show(text) {
     document.getElementById('out').value = text;
     try {
