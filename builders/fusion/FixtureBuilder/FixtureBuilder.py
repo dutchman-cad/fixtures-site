@@ -24,7 +24,7 @@ import time
 import zipfile
 from pathlib import Path
 
-BUILDER_VERSION = '2026.12.16.3'
+BUILDER_VERSION = '2026.12.16.4'
 # Run in parts: 'all' runs every recipe in one go. Put a part number here (or in part.txt beside this script, or
 # FIXTURE_PART) to run only that part: about 20 recipes, its own folder and zip, "part k of N" in results.json.
 RUN_PART = 'all'
@@ -471,13 +471,15 @@ def build(design, recipe, adsk, component=None):
         ok, actual = evaluator.getPointAtParameter(uv)
         return bool(ok) and actual.distanceTo(point) <= 1e-5
     def circle_edge_at(selector, owner):
-        # A circular edge given by a point on it and the tangent there, on one inserted component.
+        # A circular edge (full circle or trimmed arc) given by a point and tangent.
+        # Fillets produce Arc3D top edges; do not confuse circular with closed.
         wanted = selector['edge']
         point = P(wanted['through'])
         found = []
         for body in (owner.component if owner else root).bRepBodies:
             for edge in body.edges:
-                if edge.geometry.curveType != core.Curve3DTypes.Circle3DCurveType:
+                if edge.geometry.curveType not in (core.Curve3DTypes.Circle3DCurveType,
+                                                    core.Curve3DTypes.Arc3DCurveType):
                     continue
                 evaluator = edge.evaluator
                 ok, parameter = guarded_call('CurveEvaluator3D.getParameterAtPoint', lambda: evaluator.getParameterAtPoint(point))
