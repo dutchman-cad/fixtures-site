@@ -4,20 +4,20 @@
   "why_not": ""
  },
  "A01b": {
-  "scripted": false,
-  "why_not": "Grounding, visibility and suppression changes after placement need member names not confirmed in public NX Open documentation."
+  "scripted": true,
+  "why_not": ""
  },
  "A01c": {
-  "scripted": false,
-  "why_not": "Grounding, visibility and suppression changes after placement need member names not confirmed in public NX Open documentation."
+  "scripted": true,
+  "why_not": ""
  },
  "A01d": {
   "scripted": true,
   "why_not": ""
  },
  "A01e": {
-  "scripted": false,
-  "why_not": "Grounding, visibility and suppression changes after placement need member names not confirmed in public NX Open documentation."
+  "scripted": true,
+  "why_not": ""
  },
  "A02a": {
   "scripted": true,
@@ -61,11 +61,11 @@
  },
  "A07a": {
   "scripted": false,
-  "why_not": "Component patterns need the component pattern builders, not confirmed in public NX Open documentation."
+  "why_not": "Component patterns require ComponentAssembly.CreateComponentPatternBuilder; ComponentPatternBuilder.PatternService configuration members are unconfirmed offline."
  },
  "A07b": {
   "scripted": false,
-  "why_not": "Component patterns need the component pattern builders, not confirmed in public NX Open documentation."
+  "why_not": "Component patterns require ComponentAssembly.CreateComponentPatternBuilder; ComponentPatternBuilder.PatternService configuration members are unconfirmed offline."
  },
  "A08a": {
   "scripted": false,
@@ -108,8 +108,8 @@
   "why_not": ""
  },
  "A12b": {
-  "scripted": false,
-  "why_not": "Grounding, visibility and suppression changes after placement need member names not confirmed in public NX Open documentation."
+  "scripted": true,
+  "why_not": ""
  },
  "A12c": {
   "scripted": true,
@@ -205,23 +205,23 @@
  },
  "A21a": {
   "scripted": false,
-  "why_not": "Component patterns need the component pattern builders, not confirmed in public NX Open documentation."
+  "why_not": "Component patterns require ComponentAssembly.CreateComponentPatternBuilder; ComponentPatternBuilder.PatternService configuration members are unconfirmed offline."
  },
  "A21b": {
   "scripted": false,
-  "why_not": "Component patterns need the component pattern builders, not confirmed in public NX Open documentation."
+  "why_not": "Component patterns require ComponentAssembly.CreateComponentPatternBuilder; ComponentPatternBuilder.PatternService configuration members are unconfirmed offline."
  },
  "A21c": {
   "scripted": false,
-  "why_not": "Component patterns need the component pattern builders, not confirmed in public NX Open documentation."
+  "why_not": "Component patterns require ComponentAssembly.CreateComponentPatternBuilder; ComponentPatternBuilder.PatternService configuration members are unconfirmed offline."
  },
  "A22a": {
   "scripted": false,
-  "why_not": "Component patterns need the component pattern builders, not confirmed in public NX Open documentation."
+  "why_not": "Component patterns require ComponentAssembly.CreateComponentPatternBuilder; ComponentPatternBuilder.PatternService configuration members are unconfirmed offline."
  },
  "A22b": {
   "scripted": false,
-  "why_not": "Component patterns need the component pattern builders, not confirmed in public NX Open documentation."
+  "why_not": "Component patterns require ComponentAssembly.CreateComponentPatternBuilder; ComponentPatternBuilder.PatternService configuration members are unconfirmed offline."
  },
  "A23a": {
   "scripted": true,
@@ -240,12 +240,12 @@
   "why_not": ""
  },
  "A25b": {
-  "scripted": false,
-  "why_not": "Grounding, visibility and suppression changes after placement need member names not confirmed in public NX Open documentation."
+  "scripted": true,
+  "why_not": ""
  },
  "A25c": {
-  "scripted": false,
-  "why_not": "Grounding, visibility and suppression changes after placement need member names not confirmed in public NX Open documentation."
+  "scripted": true,
+  "why_not": ""
  },
  "A25d": {
   "scripted": false,
