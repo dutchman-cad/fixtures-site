@@ -994,12 +994,12 @@
   "why_not": ""
  },
  "S09a": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "Solid Edge 2026: ContourFlanges.Add builds the edge flange live (S09a 18456.637 mm3; outside-dimension reading 16856.637), but the recipe leaves inside or outside dimensions open. Unblock: compare the live ranges and bend centres."
  },
  "S09b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "Solid Edge 2026: ContourFlanges.Add builds the edge flange live (S09b 19456.637 mm3; outside-dimension reading 17856.637), but the recipe leaves inside or outside dimensions open. Unblock: compare the live ranges and bend centres."
  },
  "S10a": {
   "scripted": false,
