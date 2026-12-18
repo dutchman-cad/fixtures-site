@@ -895,8 +895,8 @@
   "why_not": ""
  },
  "W11b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "weld_bead: a different other-side size has no setting of its own (ICosmeticWeldBeadFeatureData has one BeadSize; only the weld symbol holds a second size, and the recipes leave the symbol off); make it by hand"
  },
  "W12a": {
   "scripted": true,
