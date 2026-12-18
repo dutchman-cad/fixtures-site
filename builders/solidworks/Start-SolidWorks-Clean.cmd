@@ -1,5 +1,5 @@
 @echo off
-rem Start-SolidWorks-Clean 2026.12.16.3: starts SolidWorks with a Windows TEMP folder that holds no user name.
+rem Start-SolidWorks-Clean 2026.12.18.1: starts SolidWorks with a Windows TEMP folder that holds no user name.
 rem SolidWorks writes its TEMP folder into every file it saves. Put this file in C:\cadmpeg-repro and double-click it.
 rem It creates C:\cadmpeg-repro\tmp, sets TEMP and TMP for this SolidWorks only, and changes nothing else on the computer.
 setlocal EnableExtensions DisableDelayedExpansion
