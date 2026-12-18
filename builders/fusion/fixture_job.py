@@ -24,7 +24,7 @@ import time
 import zipfile
 from pathlib import Path
 
-BUILDER_VERSION = '2026.12.16.4'
+BUILDER_VERSION = '2026.12.18.1'
 # Run in parts: 'all' runs every recipe in one go. Put a part number here (or in part.txt beside this script, or
 # FIXTURE_PART) to run only that part: about 20 recipes, its own folder and zip, "part k of N" in results.json.
 RUN_PART = 'all'
@@ -3345,6 +3345,42 @@ def new_output_folder(parent, base):
     raise RuntimeError('No free output folder name under the output parent')
 
 
+def drawing_settings(text):
+    """Explicit consent only; no environment variable can enable a cloud upload."""
+    settings = {'drawings_cloud': False, 'drawings_remove_sources': False}
+    recipes = []
+    for raw in text.splitlines():
+        line = raw.split('#', 1)[0].strip()
+        if '=' in line:
+            key, value = (item.strip() for item in line.split('=', 1))
+            if key not in settings or value not in ('yes', 'no'):
+                raise RuntimeError('Unknown recipes.txt setting or value: ' + line)
+            settings[key] = value == 'yes'
+        else:
+            recipes.append(line)
+    if settings['drawings_remove_sources'] and not settings['drawings_cloud']:
+        raise RuntimeError('drawings_remove_sources requires drawings_cloud=yes')
+    return '\n'.join(recipes), settings
+
+
+def drawing_mode(script_file):
+    path = Path(script_file).resolve().parent / 'recipes.txt' if script_file else None
+    text = path.read_text(encoding='utf-8-sig') if path and path.is_file() else ''
+    return drawing_settings(text)[1]
+
+
+def drawing_mode_refusal(adsk):
+    try:
+        import importlib
+        drawing = getattr(adsk, 'drawing', None) or importlib.import_module('adsk.drawing')
+        if not callable(drawing.DrawingManager.get):
+            raise AttributeError('DrawingManager.get')
+    except (ImportError, AttributeError):
+        return 'not scripted: this Fusion has no drawing API'
+    return ('not scripted: cloud drawings require verified public API references for recipe views, '
+            'dimensions, sheets and DXF/PDF export; no source design was uploaded')
+
+
 def recipes_txt_ids(script_file):
     # recipes.txt beside the script: the recipe ids to build, or None when there is no such file.
     if not script_file:
@@ -3353,6 +3389,7 @@ def recipes_txt_ids(script_file):
     if not path.is_file():
         return None
     text = '\n'.join(line.split('#', 1)[0] for line in path.read_text(encoding='utf-8-sig').splitlines())
+    text, _ = drawing_settings(text)
     ids = [part for part in re.split(r'[\s,;]+', text) if part]
     known = {r['id'].lower(): r['id'] for r in RECIPES}
     unknown = [part for part in ids if part.lower() not in known]
@@ -3432,6 +3469,7 @@ def preflight_checks(app, recipes):
 
 
 def run_main(app, adsk):
+    drawings = drawing_mode(globals().get('__file__'))
     wanted = globals().get('RECIPE_FILTER')
     if not wanted:
         wanted = recipes_txt_ids(globals().get('__file__'))
@@ -3499,6 +3537,8 @@ def run_main(app, adsk):
                    version=version, build=build_number, seconds=0, output_folder=out.name)
         doc = None
         try:
+            if drawings['drawings_cloud'] and any(op.get('type') == 'drawing' for op in recipe['ops']):
+                raise NotScripted(drawing_mode_refusal(adsk))
             if not recipe.get('scripted', True):
                 raise NotScripted(recipe.get('why_not') or 'Marked not scripted by recipe spec')
             translated = translate(recipe['ops'])
