@@ -422,24 +422,24 @@
   "why_not": ""
  },
  "D21a": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Unmeasured hidden-line display; the display probe failed before creating its part view. Unblock: verify a display setter and its value after save and reopen."
+  "scripted": true,
+  "why_not": ""
  },
  "D21b": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Unmeasured hidden-line display; the display probe failed before creating its part view. Unblock: verify a display setter and its value after save and reopen."
+  "scripted": true,
+  "why_not": ""
  },
  "D21c": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Unmeasured tangent-edge display; the display probe failed before creating its part view. Unblock: verify a display setter and its value after save and reopen."
+  "scripted": true,
+  "why_not": ""
  },
  "D21d": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Unmeasured tangent-edge display; the display probe failed before creating its part view. Unblock: verify a display setter and its value after save and reopen."
+  "scripted": true,
+  "why_not": ""
  },
  "D21e": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Unmeasured individual edge visibility; the display probe failed before creating its part view. Unblock: verify a display setter and its value after save and reopen."
+  "scripted": true,
+  "why_not": ""
  },
  "D22a": {
   "scripted": true,
