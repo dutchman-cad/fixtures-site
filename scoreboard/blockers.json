@@ -1486,7 +1486,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 71,
+     "cells": 69,
      "examples": [
       {
        "recipe": "P04f",
@@ -1512,6 +1512,26 @@
        "recipe": "P06b",
        "cell": "cells/P06b/freecad.json",
        "page": "#c-P06b-freecad"
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "code": "native-not-mapped",
+     "owner": "cadmpeg decode",
+     "title": "Native feature not read",
+     "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "N18a",
+       "cell": "cells/N18a/freecad.json",
+       "page": "#c-N18a-freecad"
+      },
+      {
+       "recipe": "N18b",
+       "cell": "cells/N18b/freecad.json",
+       "page": "#c-N18b-freecad"
       }
      ]
     }
@@ -1858,12 +1878,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 389
+   "cells": 387
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 251
+   "cells": 253
   },
   {
    "code": "no-reader",
@@ -2031,7 +2051,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-19T16:09:32+00:00",
+ "generated": "2026-12-19T16:20:01+00:00",
  "measured_at": "2026-12-19T16:03:09.779368Z",
  "dutchman": "0.6.2"
 }
