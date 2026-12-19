@@ -1,11 +1,14 @@
 Attribute VB_Name = "FixtureLauncher"
 Option Explicit
 ' Dutchman Fixtures launcher for SolidWorks. Import this module once; it rarely changes.
-' Run main to build and send a batch. Run settings to change your answers or to opt in to automatic upload (off unless you turn it on). Run upload to resend the last zip.
+' Run main to build and send a batch. Run settings to change your answers or to opt in to automatic upload (off unless you turn it on). Run upload to resend the last zip. A zip too big for a Discord message (over 10 MB) is offered for upload to your contributor page when a run ends.
 ' Late binding only: no references are needed.
-Private Const LAUNCHER_VERSION As String = "1"
+Private Const LAUNCHER_VERSION As String = "2"
 Private Const MANIFEST_URL As String = "https://fixtures.dutchmancad.xyz/builders/solidworks/latest.json"
 Private Const BAS_URL As String = "https://fixtures.dutchmancad.xyz/builders/solidworks/FixtureBuilder.bas"
+' Discord's limit for a message with a file on a free account, and what the contributor page takes for one builder zip.
+Private Const DISCORD_LIMIT_BYTES As Long = 10485760
+Private Const PORTAL_LIMIT_MB As Long = 300
 ' SHA-256 through Windows' CryptoAPI (advapi32, present on every Windows); .NET's SHA256Managed only as the fallback, since
 ' its COM class needs .NET 3.5, which a fresh Windows 10/11 does not have turned on.
 Private Declare PtrSafe Function CryptAcquireContextW Lib "advapi32.dll" (ByRef phProv As LongPtr, ByVal pszContainer As LongPtr, ByVal pszProvider As LongPtr, ByVal dwProvType As Long, ByVal dwFlags As Long) As Long
@@ -941,9 +944,77 @@ Private Sub FinishRun()
         ' A person is at the screen: select the file in Explorer, then the same text the builder shows. Its path is shown whole (only this computer
         ' sees the box); everything else in it goes through the privacy scrub.
         RevealZip sendPath
+        If OfferBigZip(sendPath, zipPath, finishText) Then Exit Sub
+        finishText = finishText & ZipPageLines(sendPath)
         MsgBox BoxText(finishText, sendPath), vbInformation, "Dutchman Fixtures"
     End If
 End Sub
+
+Private Function ZipBytes(ByVal path As String) As Double
+    ' The size of the file in bytes; 0 when it cannot be read.
+    On Error Resume Next
+    ZipBytes = CDbl(CreateObject("Scripting.FileSystemObject").GetFile(path).Size)
+    If Err.Number <> 0 Then ZipBytes = 0
+    Err.Clear
+End Function
+
+Private Function MegabytesText(ByVal bytes As Double) As String
+    MegabytesText = Format$(bytes / 1048576#, "0.0") & " MB"
+End Function
+
+Private Function PageLinkText() As String
+    ' Where to put a zip that is too big for Discord: the stored link (the page has an upload area), else how to find it. Shown whole in a box only; never logged.
+    If Len(LoadLink()) > 0 Then
+        PageLinkText = "Open your contributor page and drop the zip there (it takes files up to " & CStr(PORTAL_LIMIT_MB) & " MB):" & vbLf & gLink
+    Else
+        PageLinkText = "Open your contributor page (the link Dutchy sent you, or DM Dutchy 'upload link') and drop the zip there; it takes files up to " & CStr(PORTAL_LIMIT_MB) & " MB."
+    End If
+End Function
+
+Private Function ZipPageLines(ByVal sendPath As String) As String
+    ' "" for a zip that fits in a Discord message; else the size and the page link, added to the finish box.
+    Dim bytes As Double
+    bytes = ZipBytes(sendPath)
+    If bytes <= DISCORD_LIMIT_BYTES Then Exit Function
+    ZipPageLines = vbLf & vbLf & "This zip is " & MegabytesText(bytes) & ", too big for a Discord message." & vbLf & PageLinkText()
+End Function
+
+Private Function EnsureLink() As Boolean
+    ' True when a link is stored. With none, ask once and store it the way settings does (the link only: automatic upload stays off).
+    Dim link As String
+    If Len(LoadLink()) > 0 Then
+        EnsureLink = True
+        Exit Function
+    End If
+    link = InputBox("Paste your private upload link (like https://fixtures.dutchmancad.xyz/v/...). Leave empty to skip the upload.", "Dutchman Fixtures", "")
+    link = CleanLink(link)
+    If Len(link) = 0 Then Exit Function
+    SaveSetting SETTINGS_APP, SETTINGS_SECTION, "UploadLink", link
+    gLink = link
+    LogLine "upload link saved from the finish question: " & MaskToken(link)
+    EnsureLink = True
+End Function
+
+Private Function OfferBigZip(ByVal sendPath As String, ByVal zipPath As String, ByVal finishText As String) As Boolean
+    ' A zip over Discord's limit: ask, per run, whether to upload it to the contributor page now (nothing is sent without a Yes). True when the
+    ' upload went through and its own box was shown; False when the finish box should still be shown, with the page link in it.
+    Dim bytes As Double, reply As VbMsgBoxResult
+    bytes = ZipBytes(sendPath)
+    If bytes <= DISCORD_LIMIT_BYTES Then Exit Function
+    LogLine "zip is " & MegabytesText(bytes) & ", over the Discord limit"
+    If bytes > CDbl(PORTAL_LIMIT_MB) * 1048576# Then Exit Function
+    reply = MsgBox(Scrub("This zip is " & MegabytesText(bytes) & ", too big for a Discord message." & vbCrLf & _
+        "Upload it to your contributor page now?"), vbYesNo + vbQuestion, "Dutchman Fixtures")
+    If reply <> vbYes Then
+        LogLine "big zip: upload not wanted this run"
+        Exit Function
+    End If
+    If Not EnsureLink() Then
+        LogLine "big zip: no link given"
+        Exit Function
+    End If
+    OfferBigZip = UploadZip(zipPath)
+End Function
 
 Private Sub RevealZip(ByVal zipPath As String)
     ' Never waits; if Explorer will not start, carry on.
@@ -1017,7 +1088,7 @@ Failed:
     PostFile = 1
 End Function
 
-Private Sub UploadZip(ByVal zipPath As String)
+Private Function UploadZip(ByVal zipPath As String) As Boolean
     Dim fs As Object, fileName As String, code As Long, receipt As String, url As String
     Set fs = CreateObject("Scripting.FileSystemObject")
     fileName = fs.GetFileName(zipPath)
@@ -1026,9 +1097,11 @@ Private Sub UploadZip(ByVal zipPath As String)
     code = PostFile(url, zipPath, receipt)
     LogLine "upload exit " & CStr(code) & " receipt: " & receipt
     If code = 0 Then
+        UploadZip = True
         MsgBox Scrub("Uploaded. Receipt:" & vbCrLf & Left$(Scrub(receipt), 600) & vbCrLf & vbCrLf & "Zip kept at: " & zipPath), vbInformation, "Dutchman Fixtures"
     Else
-        MsgBox Scrub("The upload did not work (" & Left$(Scrub(receipt), 300) & ")." & vbCrLf & _
-            "Send this zip to Dutchy in a Discord direct message:" & vbCrLf & zipPath & vbCrLf & "You can also run upload to try again."), vbExclamation, "Dutchman Fixtures"
+        ' The zip's path and the page link are shown whole (only this computer sees the box); the rest goes through the scrub.
+        MsgBox BoxText(Scrub("The upload did not work (" & Left$(Scrub(receipt), 300) & ")." & vbCrLf & _
+            "Send this zip to Dutchy in a Discord direct message:" & vbCrLf & zipPath & vbCrLf & "You can also run upload to try again.") & vbCrLf & vbCrLf & PageLinkText(), zipPath), vbExclamation, "Dutchman Fixtures"
     End If
-End Sub
+End Function

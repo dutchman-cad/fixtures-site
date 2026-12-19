@@ -16,8 +16,11 @@ import zlib
 # Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 # output folder. An existing folder is never reused, cleared or overwritten.
 SCRIPT_NAME = "build_inventor"
-BUILDER_VERSION = "2026.12.16.2"
+BUILDER_VERSION = "2026.12.18.1"
 RECIPE_SECONDS = 120
+# Discord's limit for a message with a file on a free account, and what the contributor page takes for one builder zip.
+DISCORD_LIMIT_BYTES = 10 * 1024 * 1024
+PORTAL_LIMIT_MB = 300
 # HeightDatumTypeEnum kHeightDatumInner and BendTransitionEnum kArcBendTransition / kStraightLineBendTransition.
 HEIGHT_DATUM_INNER = 75522
 BEND_TRANSITION_ARC = 28164
@@ -4228,6 +4231,19 @@ def run(app, output, designs=None):
                 pass
 
 
+def big_zip_note(zip_path):
+    """"" for a zip that fits in a Discord message; else the size and where to put it instead (the contributor page; this builder sends nothing itself)."""
+    try:
+        size = os.path.getsize(str(zip_path))
+    except OSError:
+        return ""
+    if size <= DISCORD_LIMIT_BYTES:
+        return ""
+    return ("This zip is %.1f MB, too big for a Discord message.\n"
+            "Open your contributor page (the link Dutchy sent you, or DM Dutchy 'upload link') and drop the zip there; it takes files up to %d MB."
+            % (size / 1048576.0, PORTAL_LIMIT_MB))
+
+
 def finish_message(rows, zip_path, part=None, stopped=""):
     """The outcome and the next step, in plain words. The last line is always the full path of the file to attach."""
     def count(status):
@@ -4535,7 +4551,7 @@ def run_recipes_inner(app, output, designs, only, shared, state):
         shown = hand_off(zip_path)   # only the finished, checked zip goes to the Desktop; the run folder stays neutral
     if part:
         part["next"] = finish_part(output, part, [row["id"] for row in final if row.get("skipped")])
-    print(finish_message(final, shown, part, stopped))
+    print(finish_message(final, shown, part, "\n".join(x for x in (stopped, big_zip_note(shown)) if x)))
     if not unattended(shared) and sys.platform == "win32":
         reveal_file(shown)  # a person at a console; a batch (shared folder, redirected output) never opens windows
     return results

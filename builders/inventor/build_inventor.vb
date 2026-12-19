@@ -103,7 +103,7 @@ Private outputRoot As String
 ' Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 ' output folder. An existing folder is never reused, cleared or overwritten.
 Private Const ScriptName As String = "build_inventor"
-Private Const BuilderVersion As String = "2026.12.16.2"
+Private Const BuilderVersion As String = "2026.12.18.1"
 Private planes As Dictionary(Of String, Object)
 ' Sketch points created so far in the current sketch, and projected lines (2016-2021 connect new geometry to them).
 Private joints As New List(Of Object)()
@@ -622,7 +622,8 @@ Sub RunRecipes(major As Integer, output As String)
     ' Unattended (FIXTURE_UNATTENDED=1 or a shared-folder batch): no Desktop copy, no Explorer window and no message box, only the log line above.
     If Not unattended Then
         Dim shownPath As String = HandOff(zipPath)
-        Dim finishText As String = FinishMessage(finalRows.Count, okCount, failCount, skipCount, shownPath, extraText)
+        Dim bigNote As String = BigZipNote(shownPath)
+        Dim finishText As String = FinishMessage(finalRows.Count, okCount, failCount, skipCount, shownPath, extraText & If(extraText <> "" AndAlso bigNote <> "", vbLf, "") & bigNote)
         ' A person is at the screen: show the zip in Explorer, then the message.
         Try
             System.Diagnostics.Process.Start("explorer.exe", "/select,""" & shownPath & """")
@@ -911,6 +912,17 @@ Sub RedactProfile(path As String)
 End Sub
 Function FinishMessage(total As Integer, built As Integer, failed As Integer, notScripted As Integer, zipPath As String, extra As String) As String
     Return CStr(total) & " recipe" & If(total = 1, "", "s") & ": " & CStr(built) & " built, " & CStr(failed) & " failed, " & CStr(notScripted) & " not scripted (details in run.log)." & vbLf & If(extra <> "", extra & vbLf, "") & "Attach this file in the DM:" & vbLf & zipPath
+End Function
+
+Function BigZipNote(zipPath As String) As String
+    ' "" for a zip that fits in a Discord message (10 MB, a free account's limit). Over it, the size and where to put the zip instead: the contributor page takes files up to 300 MB.
+    Try
+        Dim size As Long = New System.IO.FileInfo(zipPath).Length
+        If size <= 10L * 1024L * 1024L Then Return ""
+        Return "This zip is " & (size / 1048576.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) & " MB, too big for a Discord message." & vbLf & "Open your contributor page (the link Dutchy sent you, or DM Dutchy 'upload link') and drop the zip there; it takes files up to 300 MB."
+    Catch ex As Exception
+        Return ""
+    End Try
 End Function
 
 Function RecipeFilter() As List(Of String)
