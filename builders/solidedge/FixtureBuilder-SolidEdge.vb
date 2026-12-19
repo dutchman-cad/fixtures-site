@@ -8,7 +8,7 @@ Imports System.Web.Script.Serialization
 
 Public Module SolidEdgeFixtureBuilder
     Public VisibleForRepresentations As Boolean = False
-    Public Const BuilderVersion As String = "2026.12.18.6"
+    Public Const BuilderVersion As String = "2026.12.19.1"
     Public RunFolder As String
     ' "k/n" when this run is part k of n (the run folder and every results row say so); "" for a whole run.
     Public PartLabel As String = ""
@@ -28981,12 +28981,25 @@ Public Module FixtureBuilderProgram
         If person Then
             SolidEdgeFixtureHost.ShowZip()
             ' The one real path a person sees: the zip on their own Desktop, in their own box.
-            Box(summary & vbCrLf & vbCrLf & "Attach this file in the DM:" & vbCrLf & SolidEdgeFixtureHost.HandedOver, MsgBoxStyle.Information)
+            Box(summary & vbCrLf & vbCrLf & BigZipNote(SolidEdgeFixtureHost.HandedOver) & "Attach this file in the DM:" & vbCrLf & SolidEdgeFixtureHost.HandedOver, MsgBoxStyle.Information)
         Else
             Console.WriteLine(summary)
             Console.WriteLine(SolidEdgeFixtureHost.HidePrivatePath(SolidEdgeFixtureHost.HandedOver, False))
         End If
         Return 0
+    End Function
+
+    ' "" for a zip that fits in a Discord message (10 MB, a free account's limit). Over it, the size and where to put the zip instead:
+    ' the contributor page takes files up to 300 MB. This builder sends nothing itself.
+    Private Function BigZipNote(ByVal zipPath As String) As String
+        Try
+            Dim size As Long = FileLen(zipPath)
+            If size <= 10L * 1024L * 1024L Then Return ""
+            Return "This zip is " & (size / 1048576.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) & " MB, too big for a Discord message." & vbCrLf & _
+                "Open your contributor page (the link Dutchy sent you, or DM Dutchy 'upload link') and drop the zip there; it takes files up to 300 MB." & vbCrLf & vbCrLf
+        Catch ex As Exception
+            Return ""
+        End Try
     End Function
     Private Function DesignsPayload() As String
         Dim b As New System.Text.StringBuilder()
