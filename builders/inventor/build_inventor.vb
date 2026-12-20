@@ -103,7 +103,7 @@ Private outputRoot As String
 ' Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 ' output folder. An existing folder is never reused, cleared or overwritten.
 Private Const ScriptName As String = "build_inventor"
-Private Const BuilderVersion As String = "2026.12.18.1"
+Private Const BuilderVersion As String = "2026.12.19.1"
 Private planes As Dictionary(Of String, Object)
 ' Sketch points created so far in the current sketch, and projected lines (2016-2021 connect new geometry to them).
 Private joints As New List(Of Object)()
@@ -406,6 +406,13 @@ Sub RunRecipes(major As Integer, output As String)
             For Each operation As Object In design("ops")
                 Preflight(operation)
             Next
+            If CStr(design("ops")(0)("type")) = "drawing" Then
+                Dim drawingNotes As New List(Of String)()
+                Dim drawingFiles As String() = BuildDrawing(design, root, drawingNotes)
+                row("files") = drawingFiles
+                archiveFiles.AddRange(drawingFiles)
+                row("notes") = drawingNotes.ToArray()
+            Else
             Dim docType As Integer = 12290
             lastDocType = 12290
             For Each operation As Object In design("ops")
@@ -492,11 +499,12 @@ Sub RunRecipes(major As Integer, output As String)
             For Each fileName As String In madeFiles
                 If Not archiveFiles.Contains(fileName) Then archiveFiles.Add(fileName)
             Next
-            row("status") = "ok"
             templateNotes.AddRange(assemblyNotes)
             If templateNotes.Count > 0 Then
                 row("notes") = templateNotes.ToArray()
             End If
+            End If
+            row("status") = "ok"
         Catch ex As NotSupportedException
             row("status") = "not_scripted"
             row("error") = SafeError(ex.Message, root)
@@ -959,8 +967,15 @@ Function SelectDesigns(designs As Object, only As List(Of String)) As Object
     If only Is Nothing Then
         Return designs
     End If
+    only = New List(Of String)(only)
+    For Each design As Object In designs
+        If only.Contains(CStr(design("id"))) Then
+            For Each operation As Object In design("ops")
+                If CStr(operation("type")) = "drawing" AndAlso Not only.Contains(CStr(operation("model"))) Then only.Add(CStr(operation("model")))
+            Next
+        End If
+    Next
     If only.Contains("A27a") AndAlso Not only.Contains("A27b") Then
-        only = New List(Of String)(only)
         only.Add("A27b")
     End If
     Dim picked As New List(Of Object)()
@@ -1073,7 +1088,7 @@ Sub Preflight(o As Object)
         splitSketchNames.Add(CStr(o("name")))
     End If
     If CStr(o("type")) = "drawing" Then
-        Throw New NotSupportedException("drawing: the Python builder (build_inventor.py) builds drawings; the iLogic rule does not script them")
+        Return ' The shared generation-time drawing_check validates these operations.
     End If
     Dim supported As String = "|sketch|extrude|revolve|hole|fillet|fillet_variable|chamfer|pattern_rect|pattern_circ|shell|loft|sweep|thread|assembly|sheetmetal|app_specific|"
     If Not supported.Contains("|" & CStr(o("type")) & "|") Then
@@ -4235,6 +4250,322 @@ Sub SanitizeStep(target As String)
     Dim text As String = latin.GetString(data)
     System.IO.File.WriteAllBytes(target, latin.GetBytes(text.Substring(0, found.Index) & entity & text.Substring(found.Index + found.Length)))
 End Sub
+
+' --- Drawing recipes: kept separate from the part and assembly runtime ---
+Function DrawingEnum(typeName As String, name As String) As Integer
+    ' Like UnitsEnum: resolve the installed API value without a compile-time interop dependency.
+    For Each loaded As System.Reflection.Assembly In AppDomain.CurrentDomain.GetAssemblies()
+        Dim kind As Type = loaded.GetType("Inventor." & typeName, False)
+        If kind IsNot Nothing Then Return CInt([Enum].Parse(kind, name))
+    Next
+    Throw New InvalidOperationException("Inventor." & typeName & "." & name & " unavailable")
+End Function
+Function DrawingScale(spec As Object) As Double
+    Dim parts As String() = CStr(G(spec, "scale", "1:1")).Split(":"c)
+    Return Double.Parse(parts(0), System.Globalization.CultureInfo.InvariantCulture) / Double.Parse(parts(1), System.Globalization.CultureInfo.InvariantCulture)
+End Function
+Function DrawingPoint(point As Object) As Object
+    Return tg.CreatePoint(CDbl(point(0))/10, CDbl(point(1))/10, CDbl(point(2))/10)
+End Function
+Function DrawingOrientation(spec As Object) As Integer
+    Select Case CStr(G(spec, "orientation", "Front"))
+        Case "Back" : Return DrawingEnum("ViewOrientationTypeEnum", "kBackViewOrientation")
+        Case "Top" : Return DrawingEnum("ViewOrientationTypeEnum", "kTopViewOrientation")
+        Case "Bottom" : Return DrawingEnum("ViewOrientationTypeEnum", "kBottomViewOrientation")
+        Case "Left" : Return DrawingEnum("ViewOrientationTypeEnum", "kLeftViewOrientation")
+        Case "Right" : Return DrawingEnum("ViewOrientationTypeEnum", "kRightViewOrientation")
+        Case Else : Return DrawingEnum("ViewOrientationTypeEnum", "kFrontViewOrientation")
+    End Select
+End Function
+Function DrawingSize(spec As Object) As Integer
+    Select Case CStr(G(spec, "size", G(spec, "sheet", "A4")))
+        Case "A3" : Return DrawingEnum("DrawingSheetSizeEnum", "kA3DrawingSheetSize")
+        Case "Letter" : Return DrawingEnum("DrawingSheetSizeEnum", "kADrawingSheetSize")
+        Case Else : Return DrawingEnum("DrawingSheetSizeEnum", "kA4DrawingSheetSize")
+    End Select
+End Function
+Function DrawingIntents(sheet As Object, view As Object, point As Object) As List(Of Object)
+    Dim found As New List(Of Object)()
+    Dim projectedPoint As Object = view.ModelToSheetSpace(DrawingPoint(point))
+    For Each curve As Object In view.DrawingCurves
+        Try
+            ' A point intent is on the drawing curve, in sheet coordinates (cm).
+            Dim a As Object = curve.StartPoint, b As Object = curve.EndPoint
+            Dim dx As Double = CDbl(b.X)-CDbl(a.X), dy As Double = CDbl(b.Y)-CDbl(a.Y)
+            Dim length2 As Double = dx*dx+dy*dy
+            If CInt(curve.CurveType) = DrawingEnum("CurveTypeEnum", "kLineSegmentCurve") AndAlso length2 > 0 Then
+                Dim t As Double = ((CDbl(projectedPoint.X)-CDbl(a.X))*dx+(CDbl(projectedPoint.Y)-CDbl(a.Y))*dy)/length2
+                If t >= -0.00001 AndAlso t <= 1.00001 AndAlso Math.Abs((CDbl(projectedPoint.X)-CDbl(a.X))*dy-(CDbl(projectedPoint.Y)-CDbl(a.Y))*dx) < 0.0001 Then
+                    found.Add(sheet.CreateGeometryIntent(curve, projectedPoint))
+                End If
+            Else
+                Dim center As Object = curve.CenterPoint
+                If Math.Abs(CDbl(center.X)-CDbl(projectedPoint.X))+Math.Abs(CDbl(center.Y)-CDbl(projectedPoint.Y)) < 0.0001 Then
+                    found.Add(sheet.CreateGeometryIntent(curve, DrawingEnum("PointIntentEnum", "kCenterPointIntent")))
+                Else
+                    Dim radius As Double = CDbl(curve.ModelGeometry.Geometry.Radius)*CDbl(view.Scale)
+                    If Math.Abs(Math.Sqrt((CDbl(projectedPoint.X)-CDbl(center.X))^2+(CDbl(projectedPoint.Y)-CDbl(center.Y))^2)-radius) < 0.0001 Then found.Add(sheet.CreateGeometryIntent(curve, projectedPoint))
+                End If
+            End If
+        Catch ex As Exception
+            ' Silhouettes without a model edge cannot supply a model dimension.
+        End Try
+    Next
+    Return found
+End Function
+Function DrawingDimension(sheet As Object, views As List(Of Object), spec As Object, index As Integer) As Double
+    Dim gen As Object = sheet.DrawingDimensions.GeneralDimensions
+    Dim kind As String = CStr(spec("type"))
+    Dim expected As Double = CDbl(G(spec, "value", -1))
+    If kind = "angle" AndAlso expected < 0 Then
+        Dim ends1 As Object = spec("edges")(0), ends2 As Object = spec("edges")(1)
+        For i As Integer = 0 To 1
+            For j As Integer = 0 To 1
+                If Math.Abs(CDbl(ends1(i)(0))-CDbl(ends2(j)(0)))+Math.Abs(CDbl(ends1(i)(1))-CDbl(ends2(j)(1))) < 0.000001 Then
+                    Dim ux As Double = CDbl(ends1(1-i)(0))-CDbl(ends1(i)(0)), uy As Double = CDbl(ends1(1-i)(1))-CDbl(ends1(i)(1))
+                    Dim vx As Double = CDbl(ends2(1-j)(0))-CDbl(ends2(j)(0)), vy As Double = CDbl(ends2(1-j)(1))-CDbl(ends2(j)(1))
+                    expected = Math.Acos(Math.Max(-1,Math.Min(1,(ux*vx+uy*vy)/Math.Sqrt((ux*ux+uy*uy)*(vx*vx+vy*vy)))))*180/Math.PI
+                End If
+            Next
+        Next
+        If expected < 0 Then Throw New NotSupportedException("drawing angle: the edges must share a vertex when no value is supplied")
+    End If
+    For Each view As Object In views
+        Dim text As Object = tg.CreatePoint2d(CDbl(view.Center.X), CDbl(view.Center.Y)-CDbl(view.Height)/2-0.8-index*0.7)
+        If spec.ContainsKey("between") Then
+            For Each curve As Object In view.DrawingCurves
+                Dim diameter As Object = Nothing
+                Try
+                    Dim center As Object = curve.CenterPoint
+                    Dim p As Object = view.ModelToSheetSpace(DrawingPoint(spec("between")(0)))
+                    Dim q As Object = view.ModelToSheetSpace(DrawingPoint(spec("between")(1)))
+                    If Math.Abs((CDbl(p.X)+CDbl(q.X))/2-CDbl(center.X))+Math.Abs((CDbl(p.Y)+CDbl(q.Y))/2-CDbl(center.Y)) > 0.0001 Then Continue For
+                    If Math.Abs(CDbl(curve.ModelGeometry.Geometry.Radius)*20-expected) > 0.01 Then Continue For
+                    diameter = gen.AddDiameter(text,sheet.CreateGeometryIntent(curve))
+                    If Math.Abs(CDbl(diameter.ModelValue)*10-expected) <= 0.01 Then Return CDbl(diameter.ModelValue)*10
+                Catch ex As Exception
+                End Try
+                If diameter IsNot Nothing Then diameter.Delete()
+            Next
+            Dim first As List(Of Object) = DrawingIntents(sheet, view, spec("between")(0))
+            Dim second As List(Of Object) = DrawingIntents(sheet, view, spec("between")(1))
+            For Each a As Object In first
+                For Each b As Object In second
+                    Dim dimension As Object = Nothing
+                    Try
+                        dimension = gen.AddLinear(text, a, b)
+                        Dim read As Double = CDbl(dimension.ModelValue)*10
+                        If Math.Abs(read-expected) <= 0.01 Then Return read
+                    Catch ex As Exception
+                    End Try
+                    If dimension IsNot Nothing Then dimension.Delete()
+                Next
+            Next
+        Else
+            For Each curve As Object In view.DrawingCurves
+                Dim dimension As Object = Nothing
+                Try
+                    If kind = "radius" Then
+                        If Math.Abs(CDbl(curve.ModelGeometry.Geometry.Radius)*10-expected) > 0.01 Then Continue For
+                        dimension = gen.AddRadius(text, sheet.CreateGeometryIntent(curve))
+                    ElseIf kind = "angle" Then
+                        ' Find the two model edges by their recipe XY endpoints.
+                        Dim pair As New List(Of Object)()
+                        For Each ends As Object In spec("edges")
+                            For Each candidate As Object In view.DrawingCurves
+                                If CInt(candidate.CurveType) <> DrawingEnum("CurveTypeEnum", "kLineSegmentCurve") Then Continue For
+                                Dim edge As Object = candidate.ModelGeometry
+                                If DrawingEdgeMatches(edge, ends) Then
+                                    pair.Add(candidate)
+                                    Exit For
+                                End If
+                            Next
+                        Next
+                        If pair.Count <> 2 Then Continue For
+                        For Each opposite As Boolean In New Boolean() {False, True}
+                            dimension = gen.AddAngular(text, sheet.CreateGeometryIntent(pair(0)), sheet.CreateGeometryIntent(pair(1)), Type.Missing, Type.Missing, Type.Missing, opposite)
+                            Dim degrees As Double = CDbl(dimension.ModelValue)*180/Math.PI
+                            If expected < 0 OrElse Math.Abs(degrees-expected) <= 0.01 Then Return degrees
+                            dimension.Delete() : dimension = Nothing
+                        Next
+                    Else
+                        If CInt(curve.CurveType) <> DrawingEnum("CurveTypeEnum", "kLineSegmentCurve") Then Continue For
+                        Dim edge As Object = curve.ModelGeometry
+                        If Math.Abs(CDbl(edge.StartVertex.Point.DistanceTo(edge.StopVertex.Point))*10-expected) > 0.01 Then Continue For
+                        dimension = gen.AddLinear(text, sheet.CreateGeometryIntent(curve), Type.Missing, DrawingEnum("DimensionTypeEnum", "kAlignedDimensionType"))
+                    End If
+                    If dimension IsNot Nothing Then
+                        Dim read As Double = CDbl(dimension.ModelValue)*10
+                        If Math.Abs(read-expected) <= 0.01 Then Return read
+                    End If
+                Catch ex As Exception
+                End Try
+                If dimension IsNot Nothing Then dimension.Delete()
+            Next
+        End If
+    Next
+    Throw New Exception("No view shows the requested " & kind & " dimension of " & CStr(expected))
+End Function
+Function DrawingEdgeMatches(edge As Object, ends As Object) As Boolean
+    Dim a As Object = edge.StartVertex.Point, b As Object = edge.StopVertex.Point
+    Return (DrawingNear(a, ends(0)) AndAlso DrawingNear(b, ends(1))) OrElse (DrawingNear(a, ends(1)) AndAlso DrawingNear(b, ends(0)))
+End Function
+Function DrawingNear(point As Object, xy As Object) As Boolean
+    Return Math.Abs(CDbl(point.X)*10-CDbl(xy(0))) < 0.01 AndAlso Math.Abs(CDbl(point.Y)*10-CDbl(xy(1))) < 0.01
+End Function
+Sub DrawingTitle(sheet As Object, drawing As Object, block As Object)
+    ' Keep the template's existing prompted values for the default title block.
+    If Not TypeOf block Is Dictionary(Of String,Object) AndAlso sheet.TitleBlock IsNot Nothing Then Return
+    Dim definition As Object = Nothing
+    If sheet.TitleBlock IsNot Nothing Then
+        definition = sheet.TitleBlock.Definition
+    ElseIf drawing.TitleBlockDefinitions.Count > 0 Then
+        definition = drawing.TitleBlockDefinitions.Item(1)
+    Else
+        Throw New Exception("The drawing template has no title block")
+    End If
+    Dim prompts As New List(Of String)()
+    For Each box As Object In definition.Sketch.TextBoxes
+        Dim formatted As String = CStr(box.FormattedText)
+        If formatted.Contains("<Prompt>") Then
+            Dim label As String = Regex.Replace(formatted,"<[^>]+>","").ToLowerInvariant()
+            Dim value As String = ""
+            If TypeOf block Is Dictionary(Of String,Object) Then
+                If label.Contains("title") OrElse (label.Contains("name") AndAlso Not label.Contains("design")) Then value = CStr(block("title"))
+                If label.Contains("design") OrElse label.Contains("draw") OrElse label.Contains("author") Then value = CStr(G(block,"designer",""))
+            End If
+            prompts.Add(value)
+        End If
+    Next
+    If sheet.TitleBlock Is Nothing OrElse prompts.Count > 0 Then sheet.AddTitleBlock(definition,Type.Missing,prompts.ToArray())
+End Sub
+Sub DrawingBlankPaths(target As String, root As String)
+    ' Preserve stream offsets: replace saved absolute folders with equal-length neutral folders.
+    Dim latin As System.Text.Encoding = System.Text.Encoding.GetEncoding(28591)
+    Dim raw As String = latin.GetString(System.IO.File.ReadAllBytes(target))
+    For Each form As String In New String() {root, root.Replace("\", "/"), root.Replace("/", "\")}
+        If form.Length <= 3 Then Continue For
+        Dim neutral As String = "C:\" & New String("_"c,form.Length-3)
+        For Each encoding As System.Text.Encoding In New System.Text.Encoding() {System.Text.Encoding.ASCII,System.Text.Encoding.Unicode}
+            Dim needle As String = latin.GetString(encoding.GetBytes(form))
+            Dim replacement As String = latin.GetString(encoding.GetBytes(neutral))
+            raw = Regex.Replace(raw,Regex.Escape(needle),Function(match) replacement,RegexOptions.IgnoreCase)
+        Next
+    Next
+    System.IO.File.WriteAllBytes(target,latin.GetBytes(raw))
+End Sub
+Function BuildDrawing(design As Object, root As String, notes As List(Of String)) As String()
+    Dim op As Object = design("ops")(0)
+    Dim modelPath As String = System.IO.Path.Combine(root, CStr(op("model")) & ".ipt")
+    If Not System.IO.File.Exists(modelPath) Then modelPath = System.IO.Path.ChangeExtension(modelPath, ".iam")
+    If Not System.IO.File.Exists(modelPath) Then Throw New NotSupportedException("drawing model unavailable: " & CStr(op("model")) & " (build it in the same folder first)")
+    Dim model As Object = Nothing, drawing As Object = Nothing
+    Try
+        model = app.Documents.Open(modelPath, False)
+        ' The 2016 default may be Standard.dwg, which cannot be saved as IDW.
+        Dim template As String = If(System.Environment.GetEnvironmentVariable("FIXTURE_TEMPLATE_DRAWING"), "")
+        If template = "" Then
+            Dim folder As String = CStr(app.DesignProjectManager.ActiveDesignProject.TemplatesPath)
+            If Directory.Exists(folder) Then
+                For Each candidate As String In Directory.GetFiles(folder, "*.idw", SearchOption.AllDirectories)
+                    If template = "" OrElse System.IO.Path.GetFileName(candidate).ToLowerInvariant() = "iso.idw" Then template = candidate
+                Next
+            End If
+        End If
+        drawing = app.Documents.Add(DrawingEnum("DocumentTypeEnum", "kDrawingDocumentObject"), template, False)
+        drawing.UnitsOfMeasure.LengthUnits = DrawingEnum("UnitsTypeEnum", "kMillimeterLengthUnits")
+        Dim sheets As Object = G(op, "sheets", New Object() {op})
+        Dim number As Integer = 0
+        For Each spec As Object In sheets
+            number += 1
+            Dim orientation As Integer = If(CStr(G(spec, "orientation", "landscape")) = "portrait", DrawingEnum("PageOrientationTypeEnum", "kPortraitPageOrientation"), DrawingEnum("PageOrientationTypeEnum", "kLandscapePageOrientation"))
+            Dim sheet As Object
+            If number = 1 Then
+                sheet = drawing.ActiveSheet
+                sheet.Size = DrawingSize(spec) : sheet.Orientation = orientation
+            Else
+                sheet = drawing.Sheets.Add(DrawingSize(spec), orientation)
+            End If
+            Dim views As New List(Of Object)()
+            Dim base As Object = Nothing
+            Dim beside As Integer = 0, above As Integer = 0
+            For Each viewSpec As Object In spec("views")
+                Dim made As Object = Nothing
+                Dim style As Integer = DrawingEnum("DrawingViewStyleEnum", "kHiddenLineRemovedDrawingViewStyle")
+                Select Case CStr(viewSpec("type"))
+                    Case "base"
+                        made = sheet.DrawingViews.AddBaseView(model, tg.CreatePoint2d(CDbl(sheet.Width)*0.3, CDbl(sheet.Height)*0.45), DrawingScale(viewSpec), DrawingOrientation(viewSpec), style)
+                        base = made
+                    Case "projected"
+                        Dim vertical As Boolean = CStr(G(viewSpec, "direction", "")) = "vertical" OrElse CStr(G(viewSpec, "orientation", "")) = "Top" OrElse CStr(G(viewSpec, "orientation", "")) = "Bottom"
+                        Dim x As Double = CDbl(base.Center.X), y As Double = CDbl(base.Center.Y)
+                        If vertical Then
+                            above += 1 : y += (CDbl(base.Height)+1.5)*above
+                        Else
+                            beside += 1 : x += (CDbl(base.Width)+1.5)*beside
+                        End If
+                        If viewSpec.ContainsKey("scale") Then
+                            made = sheet.DrawingViews.AddProjectedView(base, tg.CreatePoint2d(x,y), style, DrawingScale(viewSpec))
+                        Else
+                            made = sheet.DrawingViews.AddProjectedView(base, tg.CreatePoint2d(x,y), style)
+                        End If
+                    Case "iso"
+                        made = sheet.DrawingViews.AddBaseView(model, tg.CreatePoint2d(CDbl(sheet.Width)*0.75, CDbl(sheet.Height)*0.8), DrawingScale(viewSpec), DrawingEnum("ViewOrientationTypeEnum", "kIsoTopRightViewOrientation"), style)
+                    Case "section"
+                        Dim cut As Object = base.ModelToSheetSpace(tg.CreatePoint(CDbl(viewSpec("line")("x"))/10,0,0))
+                        Dim sketch As Object = base.Sketches.Add()
+                        sketch.Edit()
+                        Try
+                            sketch.SketchLines.AddByTwoPoints(sketch.SheetToSketchSpace(tg.CreatePoint2d(cut.X,CDbl(base.Center.Y)+CDbl(base.Height)/2+1)), sketch.SheetToSketchSpace(tg.CreatePoint2d(cut.X,CDbl(base.Center.Y)-CDbl(base.Height)/2-1)))
+                        Finally
+                            sketch.ExitEdit()
+                        End Try
+                        made = sheet.DrawingViews.AddSectionView(base, sketch, tg.CreatePoint2d(CDbl(base.Center.X)+(beside+1)*(CDbl(base.Width)+2),base.Center.Y), style)
+                        If made.DrawingCurves.Count = 0 Then Throw New Exception("section view has no drawing curves")
+                End Select
+                If CBool(G(viewSpec,"labels",False)) Then made.ShowLabel = True
+                If viewSpec.ContainsKey("scale") AndAlso Math.Abs(CDbl(made.Scale)-DrawingScale(viewSpec)) > 0.000001 Then Throw New Exception("view scale does not match recipe")
+                If CStr(viewSpec("type")) = "base" OrElse CStr(viewSpec("type")) = "projected" Then views.Add(made)
+            Next
+            Dim index As Integer = 0
+            For Each dimensionSpec As Object In G(spec,"dimensions",New Object() {})
+                notes.Add("dimension readback: " & CStr(DrawingDimension(sheet,views,dimensionSpec,index)))
+                index += 1
+            Next
+            DrawingTitle(sheet, drawing, G(op,"title_block","default"))
+        Next
+        BlankProperties(drawing)
+        Dim block As Object = G(op,"title_block","default")
+        If TypeOf block Is Dictionary(Of String,Object) Then
+            drawing.PropertySets.Item("Inventor Summary Information").Item("Title").Value = block("title")
+            drawing.PropertySets.Item("Design Tracking Properties").Item("Designer").Value = G(block,"designer","")
+        End If
+        drawing.Update()
+        Dim id As String = CStr(design("id"))
+        drawing.SaveAs(System.IO.Path.Combine(root,id & ".idw"),False)
+        Dim translator As Object = app.ApplicationAddIns.ItemById("{0AC6FD96-2F4D-42CE-8BE0-8AEA580399E4}")
+        Dim context As Object = app.TransientObjects.CreateTranslationContext()
+        context.Type = DrawingEnum("IOMechanismEnum", "kFileBrowseIOMechanism")
+        Dim options As Object = app.TransientObjects.CreateNameValueMap()
+        If translator.HasSaveCopyAsOptions(drawing,context,options) Then options.Value("Sheet_Range") = DrawingEnum("PrintRangeEnum", "kPrintAllSheets")
+        Dim medium As Object = app.TransientObjects.CreateDataMedium()
+        medium.FileName = System.IO.Path.Combine(root,id & ".pdf")
+        translator.SaveCopyAs(drawing,context,options,medium)
+        drawing.SaveAsInventorDWG(System.IO.Path.Combine(root,id & ".dwg"),True)
+        notes.Add("DXF not exported: Inventor 2016 opens the modal DXF options wizard; PDF and Inventor DWG are exported instead")
+        drawing.Close(True) : drawing = Nothing
+        DrawingBlankPaths(System.IO.Path.Combine(root,id & ".idw"),root)
+        DrawingBlankPaths(System.IO.Path.Combine(root,id & ".pdf"),root)
+        DrawingBlankPaths(System.IO.Path.Combine(root,id & ".dwg"),root)
+        Return New String() {id & ".idw",id & ".pdf",id & ".dwg"}
+    Finally
+        Try
+            If drawing IsNot Nothing Then drawing.Close(True)
+        Finally
+            If model IsNot Nothing Then model.Close(True)
+        End Try
+    End Try
+End Function
 
 
 ' JSON for the rule's own files (designs, results, progress, template memory). Inventor 2025 and later run iLogic on

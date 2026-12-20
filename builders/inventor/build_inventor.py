@@ -16,7 +16,7 @@ import zlib
 # Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 # output folder. An existing folder is never reused, cleared or overwritten.
 SCRIPT_NAME = "build_inventor"
-BUILDER_VERSION = "2026.12.18.1"
+BUILDER_VERSION = "2026.12.19.1"
 RECIPE_SECONDS = 120
 # Discord's limit for a message with a file on a free account, and what the contributor page takes for one builder zip.
 DISCORD_LIMIT_BYTES = 10 * 1024 * 1024
