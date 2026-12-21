@@ -1,191 +1,191 @@
 {
  "A01a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A01a in creo_recipes.creojs, or make a01a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A01b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A01b in creo_recipes.creojs, or make a01b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A01c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A01c in creo_recipes.creojs, or make a01c.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A01d": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A01d in creo_recipes.creojs, or make a01d.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A01e": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A01e in creo_recipes.creojs, or make a01e.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A02a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A02a in creo_recipes.creojs, or make a02a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A02b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A02b in creo_recipes.creojs, or make a02b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A03a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A03a in creo_recipes.creojs, or make a03a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A03b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A03b in creo_recipes.creojs, or make a03b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A04a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A04a in creo_recipes.creojs, or make a04a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A04b": {
   "scripted": false,
-  "why_not": "its base A04a is not built: run A04a first (it is in an earlier part, or failed), in this same folder"
+  "why_not": "no assembly instance answer key"
  },
  "A05a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A05a in creo_recipes.creojs, or make a05a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A05b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A05b in creo_recipes.creojs, or make a05b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A06a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A06a in creo_recipes.creojs, or make a06a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A06b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A06b in creo_recipes.creojs, or make a06b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A07a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A07a in creo_recipes.creojs, or make a07a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A07b": {
   "scripted": false,
-  "why_not": "its base A07a is not built: run A07a first (it is in an earlier part, or failed), in this same folder"
+  "why_not": "no assembly instance answer key"
  },
  "A08a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A08a in creo_recipes.creojs, or make a08a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A08b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A08b in creo_recipes.creojs, or make a08b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A09a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A09a in creo_recipes.creojs, or make a09a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A09b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A09b in creo_recipes.creojs, or make a09b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A10a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A10a in creo_recipes.creojs, or make a10a.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A10b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A10b in creo_recipes.creojs, or make a10b.asm by hand from its steps and run the builder again"
+  "why_not": "no assembly instance answer key"
  },
  "A11a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A11a in creo_recipes.creojs, or make a11a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A11b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A11b in creo_recipes.creojs, or make a11b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A11c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A11c in creo_recipes.creojs, or make a11c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A12a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A12a in creo_recipes.creojs, or make a12a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A12b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A12b in creo_recipes.creojs, or make a12b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A12c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A12c in creo_recipes.creojs, or make a12c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A13a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A13a in creo_recipes.creojs, or make a13a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A13b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A13b in creo_recipes.creojs, or make a13b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A14a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A14a in creo_recipes.creojs, or make a14a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A14b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A14b in creo_recipes.creojs, or make a14b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A14c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A14c in creo_recipes.creojs, or make a14c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A15a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A15a in creo_recipes.creojs, or make a15a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A15b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A15b in creo_recipes.creojs, or make a15b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A15c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A15c in creo_recipes.creojs, or make a15c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A16a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A16a in creo_recipes.creojs, or make a16a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A16b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A16b in creo_recipes.creojs, or make a16b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A16c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A16c in creo_recipes.creojs, or make a16c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A17a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A17a in creo_recipes.creojs, or make a17a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A17b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A17b in creo_recipes.creojs, or make a17b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A18a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A18a in creo_recipes.creojs, or make a18a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A18b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A18b in creo_recipes.creojs, or make a18b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A18c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A18c in creo_recipes.creojs, or make a18c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A19a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A19a in creo_recipes.creojs, or make a19a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A19b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A19b in creo_recipes.creojs, or make a19b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A19c": {
   "scripted": false,
@@ -193,39 +193,39 @@
  },
  "A20a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A20a in creo_recipes.creojs, or make a20a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p04a.prt; build it first"
  },
  "A20b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A20b in creo_recipes.creojs, or make a20b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p04a.prt; build it first"
  },
  "A20c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A20c in creo_recipes.creojs, or make a20c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p04a.prt; build it first"
  },
  "A21a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A21a in creo_recipes.creojs, or make a21a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A21b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A21b in creo_recipes.creojs, or make a21b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A21c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A21c in creo_recipes.creojs, or make a21c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A22a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A22a in creo_recipes.creojs, or make a22a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A22b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A22b in creo_recipes.creojs, or make a22b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A23a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A23a in creo_recipes.creojs, or make a23a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A23b": {
   "scripted": false,
@@ -233,39 +233,39 @@
  },
  "A23c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A23c in creo_recipes.creojs, or make a23c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A24a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A24a in creo_recipes.creojs, or make a24a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A24b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A24b in creo_recipes.creojs, or make a24b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A25a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A25a in creo_recipes.creojs, or make a25a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A25b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A25b in creo_recipes.creojs, or make a25b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A25c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A25c in creo_recipes.creojs, or make a25c.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A25d": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A25d in creo_recipes.creojs, or make a25d.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A26a": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A26a in creo_recipes.creojs, or make a26a.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "A26b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write A26b in creo_recipes.creojs, or make a26b.asm by hand from its steps and run the builder again"
+  "why_not": "needs p01a.prt; build it first"
  },
  "P01a": {
   "scripted": false,

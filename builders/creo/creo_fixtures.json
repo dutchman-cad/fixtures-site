@@ -1,6 +1,6 @@
 {
  "app": "Creo",
- "builder": "2026.12.18.2",
+ "builder": "2026.12.21.1",
  "creo_tools": [
   [
    "Planes XY · XZ · YZ (coordinates as written)",
@@ -7532,7 +7532,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -7578,7 +7578,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -7624,7 +7624,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -7670,7 +7670,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -7716,7 +7716,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "builds_on": "A01a",
@@ -7785,7 +7785,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -7855,7 +7855,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "builds_on": "A01a",
@@ -7924,7 +7924,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -7994,7 +7994,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "builds_on": "A01a",
@@ -8063,7 +8063,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8140,7 +8140,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8213,7 +8213,7 @@
     "p03a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8288,7 +8288,7 @@
     "p03a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8353,7 +8353,7 @@
     "p01a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8420,7 +8420,7 @@
     "p01a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "builds_on": "A01a",
@@ -8476,7 +8476,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8540,7 +8540,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "builds_on": "A01a",
@@ -8592,7 +8592,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8645,7 +8645,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "builds_on": "A01a",
@@ -8697,7 +8697,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8750,7 +8750,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "builds_on": "A01a",
@@ -8801,7 +8801,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {},
@@ -8853,7 +8853,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "no assembly instance answer key"
   },
   {
    "expect": {
@@ -9465,7 +9465,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -9656,7 +9656,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -9863,7 +9863,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -10068,7 +10068,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -10392,7 +10392,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -11219,7 +11219,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -11432,7 +11432,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -11645,7 +11645,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -12528,7 +12528,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -12730,7 +12730,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -16887,7 +16887,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -17089,7 +17089,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -17301,7 +17301,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {
@@ -17515,7 +17515,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": ""
+   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
   },
   {
    "expect": {

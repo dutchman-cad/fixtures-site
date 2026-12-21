@@ -209,3 +209,16 @@ a Discord direct message.
 ## Probe run
 
 In the builder page, tick **Probe run**, then click Run. Leave Creo alone while it tries P01a and P01b, then checks the unfinished revolve (P02a) and hole (P03a) routes. Send `probe-results.json` from the working folder. It records each command and check, including failures, and continues to the next step. These commands have never been tried in Creo; the first run tells us which ones need correcting. Normal runs guard each step and stop a recipe if its check fails.
+
+## Build the assemblies
+
+1. Build the required part files with the trails (or by hand). Keep the `.prt` files in one public working folder with `build_creo.html` and your own `creojs.js`.
+2. In Creo, select that parts folder with **File → Manage Session → Select Working Directory**, then open `build_creo.html` in Creo's browser.
+3. Choose an A-family run in the Run selector and press **Run**. A missing file reports, for example, `needs p01a.prt; build it first`. Build it in this folder and retry.
+4. Pick the working folder on the page, make the zip and send the zip. It contains the saved assemblies, STEP exports and check results.
+
+The generic route places fixed components at the answer key's millimeter translations and rotations; it does not create mechanism joints, motion limits or configuration relationships. Those checks remain explicitly unverified. Paths such as `Pair1/Pin` are flattened unless `levels` requires a hierarchy; in that case intermediate assemblies use identity transforms and leaves keep their root-frame transforms. Intermediate assemblies are saved in the working folder and included in the zip with the native assembly.
+
+A11–A26 have placement keys. A12, A13, A15, A17 and A25 require p02a.prt, which the trail set cannot yet make; they stay listed with that reason and can run after that part is made by hand. A01–A10 lack instance answer keys and stay blocked. A19c and A23b retain their Creo capability blockers. Suppressed instances currently report not scripted. Other keyed designs build fixed geometry from existing parts, subject to these limitations and the existing checks.
+
+`AssembleComponent` is covered by the probe. `pfcMatrix3D.Set`, `pfcTransform3D.Create`, `pfcComponentConstraint.Create(ASM_CONSTRAINT_FIX)`, `pfcComponentConstraints.Append` and `SetConstraints` are unconfirmed on a real Creo installation. The probe's builder_api inventory includes the new method names, including Set and Append. The placement/fix route needs real Creo verification before relying on it. PTC's public pfc reference was unavailable from the build environment; no vendor code is included.
