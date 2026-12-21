@@ -40,10 +40,19 @@ function creoProbe(version) {
   // Creo's JS bridge crashed on a string argument that was not a string: strings passed to Creo go through S().
   const S = (x) => (x === undefined || x === null ? '' : String(x));
   // The check about to run is written to creo_probe_progress.txt first, so a crash leaves the last call named.
+  // Some Creo.JS releases have no writeFileAsString (Creo 10.0.11.0): no file then, so the report carries the same
+  // list and says why. A crash on such a release leaves nothing, and the missing file does not mean an early stop.
   const trail = [];
+  report.progress = { file: '', why_not: 'no check has run yet', lines: trail };
   const progress = (text) => {
     trail.push(new Date().toISOString() + ' ' + S(text));
-    try { if (typeof writeFileAsString === 'function') writeFileAsString('creo_probe_progress.txt', S(trail.join('\n') + '\n')); } catch (e) { }
+    const p = report.progress;
+    if (typeof writeFileAsString !== 'function') { p.why_not = 'this Creo.JS has no writeFileAsString'; return; }
+    try {
+      writeFileAsString('creo_probe_progress.txt', S(trail.join('\n') + '\n'));
+      p.file = 'creo_probe_progress.txt';
+      p.why_not = '';
+    } catch (e) { p.file = ''; p.why_not = scrub(S(e && (e.message || e))); }
   };
   function check(name, fn) {
     progress('check ' + name);
@@ -160,13 +169,14 @@ function creoProbe(version) {
 }
 </script>
 <script>
-  const PROBE_VERSION = '2026.12.18.1';
+  const PROBE_VERSION = '2026.12.21.1';
   function show(text) {
     document.getElementById('out').value = text;
     try {
       const r = JSON.parse(text);
       document.getElementById('summary').textContent = 'Creo probe: ' + r.passed + ' of ' + r.total +
-        ' checks passed. Next: click Download, save it on your Desktop, and attach creo_probe_js.json in a Discord direct message to Dutchy.';
+        ' checks passed. Next: click Download, save it on your Desktop, and attach creo_probe_js.json in a Discord direct message to Dutchy.' +
+        (r.progress && !r.progress.file ? ' Your Creo can\'t write creo_probe_progress.txt from a page, so don\'t look for it: the download has the same list.' : '');
     } catch (e) { document.getElementById('summary').textContent = 'The probe returned text that is not a report; send it as it is.'; }
   }
   function run() {

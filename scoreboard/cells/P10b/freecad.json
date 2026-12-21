@@ -18,16 +18,16 @@
   "index": null
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "model-check-fails",
+  "owner": "cadmpeg decode",
+  "title": "Read model fails its checks",
+  "explain": "cadmpeg read the file, but its model of it fails internal consistency checks.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P10b-freecad",
  "downloads": [],
- "generated": "2026-12-21T21:10:37+00:00",
+ "generated": "2026-12-21T21:31:18+00:00",
  "measured_at": "2026-12-21T19:36:54.657780Z",
  "dutchman": "0.6.2",
  "solidcraft": "0.52.0"
