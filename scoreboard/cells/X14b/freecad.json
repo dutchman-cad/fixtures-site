@@ -13,10 +13,7 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "fillet, radius group",
-  "index": 5
- },
+ "first_stop": null,
  "reason": {
   "code": "unclassified",
   "owner": "unclassified",
@@ -27,7 +24,7 @@
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X14b-freecad",
  "downloads": [],
- "generated": "2026-12-21T19:39:04+00:00",
+ "generated": "2026-12-21T21:10:37+00:00",
  "measured_at": "2026-12-21T19:36:54.657780Z",
  "dutchman": "0.6.2",
  "solidcraft": "0.52.0"
