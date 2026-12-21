@@ -38,6 +38,23 @@
    "content-type": "text/html; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/catia/3dx/": {
+   "cache-control": "no-cache",
+   "content-type": "text/html; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/catia/3dx/FixtureBuilder-3DX.catvbs": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"FixtureBuilder-3DX.catvbs\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/catia/3dx/probe_3dx.catvbs": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"probe_3dx.catvbs\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/catia/FixtureBuilder.CATScript": {
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"FixtureBuilder.CATScript\"",
@@ -7390,6 +7407,10 @@
  "redirects": {
   "/builders/alibre/README.md": {
    "location": "/builders/alibre/",
+   "status": 301
+  },
+  "/builders/catia/3dx/README.md": {
+   "location": "/builders/catia/3dx/",
    "status": 301
   },
   "/builders/catia/README.md": {
