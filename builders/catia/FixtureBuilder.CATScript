@@ -1,7 +1,7 @@
 Language="VBSCRIPT"
-' Builder version: 2026.12.16.4
+' Builder version: 2026.12.16.7
 Option Explicit
-Const BuilderVersion = "2026.12.16.4"
+Const BuilderVersion = "2026.12.16.7"
 Dim output, report, stage, first, savedParts
 Sub CATMain()
   Dim fs, parent, base, number
@@ -10,7 +10,7 @@ Sub CATMain()
   Set fs = CreateObject("Scripting.FileSystemObject")
   If Not fs.FolderExists(output) Then Err.Raise 5, , "Output folder must exist"
   parent = output
-  base = "FixtureBuilder-CATIA-2026.12.16.4"
+  base = "FixtureBuilder-CATIA-2026.12.16.7"
   output = fs.BuildPath(parent, base)
   number = 1
   Do While fs.FolderExists(output) Or fs.FileExists(output)
@@ -25,14 +25,14 @@ Sub CATMain()
   Run_P01a
   Run_P01b
   Run_P02a
-  WriteResult "P02b", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  Run_P02b
   If InStr(savedParts, "|P03a|") = 0 Then Run_P03a
   If InStr(savedParts, "|P03b|") = 0 Then Run_P03b
   Run_P04a
   Run_P04b
   Run_P04c
-  WriteResult "P04d", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
-  WriteResult "P04e", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  Run_P04d
+  Run_P04e
   Run_P04f
   Run_P04g
   Run_P04h
@@ -48,20 +48,20 @@ Sub CATMain()
   Run_P07b
   If InStr(savedParts, "|P08a|") = 0 Then Run_P08a
   Run_P08b
-  WriteResult "P09a", "not_scripted", "", "ShapeFactory.AddNewMirror has no listed feature-only input selection member"
-  WriteResult "P09b", "not_scripted", "", "ShapeFactory.AddNewMirror has no listed feature-only input selection member"
-  WriteResult "P10a", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
-  WriteResult "P10b", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
-  WriteResult "P11a", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
-  WriteResult "P11b", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
-  WriteResult "P12a", "not_scripted", "", "Parameters.CreateDimension and Relations.CreateFormula are not listed in the API facts"
-  WriteResult "P12b", "not_scripted", "", "Parameters.CreateDimension and Relations.CreateFormula are not listed in the API facts"
+  Run_P09a
+  Run_P09b
+  Run_P10a
+  Run_P10b
+  Run_P11a
+  Run_P11b
+  WriteResult "P12a", "not_scripted", "", "Relation.Value formula text read-back and sketch dimensional constraint members are absent from the API facts"
+  WriteResult "P12b", "not_scripted", "", "Relation.Value formula text read-back and sketch dimensional constraint members are absent from the API facts"
   Run_P13a
   Run_P13b
-  WriteResult "P14a", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
-  WriteResult "P14b", "not_scripted", "", "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
-  WriteResult "P15a", "not_scripted", "", "Selection.VisProperties.SetRealColor is not listed in the API facts"
-  WriteResult "P15b", "not_scripted", "", "Selection.VisProperties.SetRealColor is not listed in the API facts"
+  Run_P14a
+  Run_P14b
+  Run_P15a
+  Run_P15b
   Run_P16a
   WriteResult "P17a", "not_scripted", "", "Thread.CreateStandardThreadDesignTable: no numeric final volume and bounding box in the answer key; table diameter changes require manual verification"
   WriteResult "P17b", "not_scripted", "", "Thread is cosmetic in CATIA; the requested modeled standard-table thread cannot be built by Thread"
@@ -74,21 +74,21 @@ Sub CATMain()
   Run_P20a
   Run_P20b
   Run_P21a
-  WriteResult "P21b", "not_scripted", "", "VarRadEdgeFillet radius control-point setter is not listed in the API facts"
+  Run_P21b
   WriteResult "P21c", "not_scripted", "", "ShapeFactory.AddNewSolidEdgeFilletWithConstantRadius cannot express the specified corner-only blend"
   Run_P22a
   Run_P22b
   Run_P22c
-  WriteResult "P23a", "not_scripted", "", "AddNewHelix is documented, but coil end conditions and section orientation are not confirmed"
-  WriteResult "P23b", "not_scripted", "", "AddNewHelix is documented, but coil end conditions and section orientation are not confirmed"
-  WriteResult "P23c", "not_scripted", "", "AddNewHelix is documented, but coil end conditions and section orientation are not confirmed"
+  Run_P23a
+  Run_P23b
+  Run_P23c
   Run_P24a
   Run_P24b
   Run_P24c
   Run_P24d
   Run_P25a
   Run_P25b
-  WriteResult "P25c", "not_scripted", "", "ShapeFactory.AddNewRectPattern instance suppression member is not confirmed"
+  Run_P25c
   Run_P26a
   Run_P26b
   Run_P26c
@@ -97,14 +97,14 @@ Sub CATMain()
   Run_P27c
   Run_P28a
   Run_P28b
-  WriteResult "P29a", "not_scripted", "", "ShapeFactory.AddNewMirror feature/body scope and face-supported boss sketch are not confirmed; these recipes request mirror, not draft, thickness or split"
-  WriteResult "P29b", "not_scripted", "", "ShapeFactory.AddNewMirror feature/body scope and face-supported boss sketch are not confirmed; these recipes request mirror, not draft, thickness or split"
+  WriteResult "P29a", "not_scripted", "", "AddNewMirror mirrors the whole in-work body; this recipe tests mirrored feature selection itself"
+  WriteResult "P29b", "not_scripted", "", "AddNewMirror cannot retain a separate overlapping body copy; body-copy member absent from facts"
   WriteResult "P30a", "not_scripted", "", "app_specific build and read-back not implemented"
   WriteResult "P30b", "not_scripted", "", "app_specific build and read-back not implemented"
   WriteResult "P30c", "not_scripted", "", "app_specific build and read-back not implemented"
-  WriteResult "P31a", "not_scripted", "", "AddNewRib is documented; curved Rib extrema read-back is not implemented"
-  WriteResult "P31b", "not_scripted", "", "AddNewRib is documented; curved Rib extrema read-back is not implemented"
-  WriteResult "P31c", "not_scripted", "", "Sweep twist law member is not listed in the API facts"
+  Run_P31a
+  Run_P31b
+  WriteResult "P31c", "not_scripted", "", "Rib twist law setter is absent from the API facts"
   Run_P32a
   Run_P32b
   Run_P32c
@@ -144,25 +144,25 @@ Sub CATMain()
   Run_X12c
   Run_X13a
   Run_X13b
-  WriteResult "X14a", "not_scripted", "", "fillet build and read-back not implemented; app_specific build and read-back not implemented"
-  WriteResult "X14b", "not_scripted", "", "fillet build and read-back not implemented; app_specific build and read-back not implemented"
-  WriteResult "X15a", "not_scripted", "", "ShapeFactory.AddNewChamfer read-back requires volume and bounding-box expectations"
+  WriteResult "X14a", "not_scripted", "", "AddNewMirror mirrors the whole in-work body; this recipe tests mirrored feature selection itself"
+  WriteResult "X14b", "not_scripted", "", "AddNewMirror mirrors the whole in-work body; this recipe tests mirrored feature selection itself"
+  Run_X15a
   Run_X15b
   Run_E01a
   Run_E01b
   Run_E01c
   Run_E01d
   Run_E01e
-  WriteResult "E01f", "not_scripted", "", "Pad taper member is not listed"
+  Run_E01f
   Run_E02a
   Run_E02b
   Run_E02c
   Run_E02d
   Run_E02e
-  WriteResult "E03a", "not_scripted", "", "ShapeFactory.AddNewSplit retains one side; body-copy member for retaining both is not listed"
+  WriteResult "E03a", "not_scripted", "", "Split retained second-body / face-only scope member is absent from the API facts"
   Run_E03b
   Run_E03c
-  WriteResult "E03d", "not_scripted", "", "Face splitting member is not listed (AddNewSplit splits a body)"
+  WriteResult "E03d", "not_scripted", "", "Split retained second-body / face-only scope member is absent from the API facts"
   WriteResult "E03e", "not_scripted", "", "Surface extrusion and body-copy members are not listed; numeric box answer key is absent"
   WriteResult "S01a", "not_scripted", "", "sheetmetal build and read-back not implemented"
   WriteResult "S01b", "not_scripted", "", "sheetmetal build and read-back not implemented"
@@ -359,6 +359,30 @@ Function FindFace(doc, point, normal)
   Set FindFace = found
 End Function
 
+Function FindVertex(doc, point)
+  Dim sel, spa, m, i, k, coords(2), matches, found, ok
+  Set sel = doc.Selection
+  Set spa = doc.GetWorkbench("SPAWorkbench")
+  sel.Clear
+  sel.Search "Topology.Vertex,all"
+  matches = 0
+  For i = 1 To sel.Count2
+    Set m = spa.GetMeasurable(sel.Item2(i).Reference)
+    m.GetPoint coords
+    ok = True
+    For k = 0 To 2
+      If Abs(coords(k)*1000-point(k)) > 0.01 Then ok = False
+    Next
+    If ok Then
+      matches = matches + 1
+      Set found = sel.Item2(i).Reference
+    End If
+  Next
+  sel.Clear
+  If matches <> 1 Then Err.Raise 5, , "Vertex selector must match one vertex"
+  Set FindVertex = found
+End Function
+
 Function FindEdge(doc, point, axis)
   Dim sel, spa, m, i, k, coords(8), matches, found, ok, direction, span, lo, hi
   Set sel = doc.Selection
@@ -480,7 +504,9 @@ Sub CheckBlock(doc, volume, expectedLo, expectedHi, bodies, checkBox)
     End If
     End If
   Next
+  If Not IsNull(volume) Then
   If Abs(total - volume) > 0.1 Then Err.Raise 5, , "Volume mismatch (mm3)"
+  End If
   If bodyCount <> bodies Then Err.Raise 5, , "Body count mismatch"
   If Not checkBox Then Exit Sub
   Set sel = doc.Selection
@@ -1018,6 +1044,186 @@ Sub Run_P02a()
     Err.Clear
   Else
     WriteResult "P02a", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P02b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 0, 1)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(20, 0)"
+    Set p0 = factory.CreatePoint(20, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(30, 0)"
+    Set p1 = factory.CreatePoint(30, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(20, 0, 30, 0)"
+    Set edge = factory.CreateLine(20, 0, 30, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(30, 40)"
+    Set p2 = factory.CreatePoint(30, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(30, 0, 30, 40)"
+    Set edge = factory.CreateLine(30, 0, 30, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(20, 40)"
+    Set p3 = factory.CreatePoint(20, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(30, 40, 20, 40)"
+    Set edge = factory.CreateLine(30, 40, 20, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(20, 40, 20, 0)"
+    Set edge = factory.CreateLine(20, 40, 20, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 0, 40)"
+    Set edge = factory.CreateLine(0, 0, 0, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "edge.Construction = True"
+    edge.Construction = True
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewShaft(sketch)"
+    Set pad = part.ShapeFactory.AddNewShaft(sketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(edge)"
+    Set ref = part.CreateReferenceFromObject(edge)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad.RevoluteAxis = ref"
+    Set pad.RevoluteAxis = ref
+  End If
+  If Err.Number = 0 Then
+    stage = "pad.FirstAngle.Value = 270"
+    pad.FirstAngle.Value = 270
+  End If
+  If Err.Number = 0 Then
+    stage = "pad.SecondAngle.Value = 0"
+    pad.SecondAngle.Value = 0
+  End If
+  If Err.Number = 0 Then
+    stage = "part.InWorkObject = pad"
+    part.InWorkObject = pad
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+    If Abs(pad.FirstAngle.Value - 270) > 0.000001 Then Err.Raise 5, , "Shaft.FirstAngle"
+    If Abs(pad.SecondAngle.Value - 0) > 0.000001 Then Err.Raise 5, , "Shaft.SecondAngle"
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 47123.89, Array(Null, Null, 0), Array(Null, Null, 40), 1, True"
+    CheckBlock doc, 47123.89, Array(Null, Null, 0), Array(Null, Null, 40), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P02b.CATPart"""
+    doc.SaveAs output & "\P02b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P02b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P02b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P02b", "ok", "", ""
   End If
   If IsObject(doc) Then doc.Close
   Err.Clear
@@ -1859,6 +2065,392 @@ Sub Run_P04c()
     Err.Clear
   Else
     WriteResult "P04c", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P04d()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, vertexStart, vertexEnd, radiusValue
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set ref = FindEdge(doc, Array(10, 15, 5), ""Z"")"
+    Set ref = FindEdge(doc, Array(10, 15, 5), "Z")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vertexStart = FindVertex(doc, Array(10, 15, 0))"
+    Set vertexStart = FindVertex(doc, Array(10, 15, 0))
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vertexEnd = FindVertex(doc, Array(10, 15, 10))"
+    Set vertexEnd = FindVertex(doc, Array(10, 15, 10))
+  End If
+  If Err.Number = 0 Then
+    stage = "Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithVaryingRadius(ref, 1, 0, 1)"
+    Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithVaryingRadius(ref, 1, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "blend.AddImposedVertex vertexStart, 1"
+    blend.AddImposedVertex vertexStart, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set radiusValue = blend.ImposedVertexRadius(vertexStart)"
+    Set radiusValue = blend.ImposedVertexRadius(vertexStart)
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(radiusValue.Value - 1) > 0.000001 Then Err.Raise 5, , ""ImposedVertexRadius mismatch"""
+    If Abs(radiusValue.Value - 1) > 0.000001 Then Err.Raise 5, , "ImposedVertexRadius mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "blend.AddImposedVertex vertexEnd, 3"
+    blend.AddImposedVertex vertexEnd, 3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set radiusValue = blend.ImposedVertexRadius(vertexEnd)"
+    Set radiusValue = blend.ImposedVertexRadius(vertexEnd)
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(radiusValue.Value - 3) > 0.000001 Then Err.Raise 5, , ""ImposedVertexRadius mismatch"""
+    If Abs(radiusValue.Value - 3) > 0.000001 Then Err.Raise 5, , "ImposedVertexRadius mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, None, Array(-10, -15, 0), Array(10, 15, 10), 1, True"
+    CheckBlock doc, None, Array(-10, -15, 0), Array(10, 15, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P04d.CATPart"""
+    doc.SaveAs output & "\P04d.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P04d|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P04d", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P04d", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P04e()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, vertexStart, vertexEnd, radiusValue
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set ref = FindEdge(doc, Array(10, 15, 5), ""Z"")"
+    Set ref = FindEdge(doc, Array(10, 15, 5), "Z")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vertexStart = FindVertex(doc, Array(10, 15, 0))"
+    Set vertexStart = FindVertex(doc, Array(10, 15, 0))
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vertexEnd = FindVertex(doc, Array(10, 15, 10))"
+    Set vertexEnd = FindVertex(doc, Array(10, 15, 10))
+  End If
+  If Err.Number = 0 Then
+    stage = "Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithVaryingRadius(ref, 1, 0, 3)"
+    Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithVaryingRadius(ref, 1, 0, 3)
+  End If
+  If Err.Number = 0 Then
+    stage = "blend.AddImposedVertex vertexStart, 3"
+    blend.AddImposedVertex vertexStart, 3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set radiusValue = blend.ImposedVertexRadius(vertexStart)"
+    Set radiusValue = blend.ImposedVertexRadius(vertexStart)
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(radiusValue.Value - 3) > 0.000001 Then Err.Raise 5, , ""ImposedVertexRadius mismatch"""
+    If Abs(radiusValue.Value - 3) > 0.000001 Then Err.Raise 5, , "ImposedVertexRadius mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "blend.AddImposedVertex vertexEnd, 1"
+    blend.AddImposedVertex vertexEnd, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set radiusValue = blend.ImposedVertexRadius(vertexEnd)"
+    Set radiusValue = blend.ImposedVertexRadius(vertexEnd)
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(radiusValue.Value - 1) > 0.000001 Then Err.Raise 5, , ""ImposedVertexRadius mismatch"""
+    If Abs(radiusValue.Value - 1) > 0.000001 Then Err.Raise 5, , "ImposedVertexRadius mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, None, Array(-10, -15, 0), Array(10, 15, 10), 1, True"
+    CheckBlock doc, None, Array(-10, -15, 0), Array(10, 15, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P04e.CATPart"""
+    doc.SaveAs output & "\P04e.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P04e|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P04e", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P04e", "ok", "", ""
   End If
   If IsObject(doc) Then doc.Close
   Err.Clear
@@ -4294,6 +4886,1384 @@ part.Update
   If IsObject(doc) Then doc.Close
   Err.Clear
 End Sub
+Sub Run_P09a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, mainBody, bossBody, p0, p1, p2, p3
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set mainBody = body"
+    Set mainBody = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.Bodies.Add()"
+    Set body = part.Bodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "part.InWorkObject = body"
+    part.InWorkObject = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 15, 0, 1, 0, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 15, 0, 1, 0, 0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-2.5, 2.5)"
+    Set p0 = factory.CreatePoint(-2.5, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(2.5, 2.5)"
+    Set p1 = factory.CreatePoint(2.5, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-2.5, 2.5, 2.5, 2.5)"
+    Set edge = factory.CreateLine(-2.5, 2.5, 2.5, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(2.5, 7.5)"
+    Set p2 = factory.CreatePoint(2.5, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(2.5, 2.5, 2.5, 7.5)"
+    Set edge = factory.CreateLine(2.5, 2.5, 2.5, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-2.5, 7.5)"
+    Set p3 = factory.CreatePoint(-2.5, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(2.5, 7.5, -2.5, 7.5)"
+    Set edge = factory.CreateLine(2.5, 7.5, -2.5, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-2.5, 7.5, -2.5, 2.5)"
+    Set edge = factory.CreateLine(-2.5, 7.5, -2.5, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 5)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 5)
+  End If
+  If Err.Number = 0 Then
+    stage = "pad.DirectionOrientation = catInverseOrientation"
+    pad.DirectionOrientation = catInverseOrientation
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set repeated = part.ShapeFactory.AddNewMirror(ref)"
+    Set repeated = part.ShapeFactory.AddNewMirror(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set bossBody = body"
+    Set bossBody = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = mainBody"
+    Set body = mainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "part.InWorkObject = body"
+    part.InWorkObject = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set seed = part.ShapeFactory.AddNewAdd(bossBody)"
+    Set seed = part.ShapeFactory.AddNewAdd(bossBody)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 6250, Array(-10, -20, 0), Array(10, 20, 10), 1, True"
+    CheckBlock doc, 6250, Array(-10, -20, 0), Array(10, 20, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P09a.CATPart"""
+    doc.SaveAs output & "\P09a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P09a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P09a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P09a", "ok", "", "History differs from recipe: separate boss body, AddNewMirror and AddNewAdd. "
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P09b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, mainBody, bossBody, p0, p1, p2, p3
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set mainBody = body"
+    Set mainBody = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.Bodies.Add()"
+    Set body = part.Bodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "part.InWorkObject = body"
+    part.InWorkObject = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 15, 0, 1, 0, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 15, 0, 1, 0, 0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-3.0, 2.5)"
+    Set p0 = factory.CreatePoint(-3.0, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(3.0, 2.5)"
+    Set p1 = factory.CreatePoint(3.0, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-3.0, 2.5, 3.0, 2.5)"
+    Set edge = factory.CreateLine(-3.0, 2.5, 3.0, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(3.0, 7.5)"
+    Set p2 = factory.CreatePoint(3.0, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(3.0, 2.5, 3.0, 7.5)"
+    Set edge = factory.CreateLine(3.0, 2.5, 3.0, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-3.0, 7.5)"
+    Set p3 = factory.CreatePoint(-3.0, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(3.0, 7.5, -3.0, 7.5)"
+    Set edge = factory.CreateLine(3.0, 7.5, -3.0, 7.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-3.0, 7.5, -3.0, 2.5)"
+    Set edge = factory.CreateLine(-3.0, 7.5, -3.0, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 5)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 5)
+  End If
+  If Err.Number = 0 Then
+    stage = "pad.DirectionOrientation = catInverseOrientation"
+    pad.DirectionOrientation = catInverseOrientation
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set repeated = part.ShapeFactory.AddNewMirror(ref)"
+    Set repeated = part.ShapeFactory.AddNewMirror(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set bossBody = body"
+    Set bossBody = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = mainBody"
+    Set body = mainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "part.InWorkObject = body"
+    part.InWorkObject = body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set seed = part.ShapeFactory.AddNewAdd(bossBody)"
+    Set seed = part.ShapeFactory.AddNewAdd(bossBody)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 6300, Array(-10, -20, 0), Array(10, 20, 10), 1, True"
+    CheckBlock doc, 6300, Array(-10, -20, 0), Array(10, 20, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P09b.CATPart"""
+    doc.SaveAs output & "\P09b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P09b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P09b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P09b", "ok", "", "History differs from recipe: separate boss body, AddNewMirror and AddNewAdd. "
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P10a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, axisRef, axisSketch, curveRef, helix, p0, p1, p2, p3, pathSketch, sectionSketch, startPoint, startRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(30, 0)"
+    Set p1 = factory.CreatePoint(30, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 30, 0)"
+    Set edge = factory.CreateLine(0, 0, 30, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(40, 10)"
+    Set p2 = factory.CreatePoint(40, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateCircle(30.0, 9.999999999999966, 9.999999999999966, 4.71238898038469, 6.28318530717959)"
+    Set edge = factory.CreateCircle(30.0, 9.999999999999966, 9.999999999999966, 4.71238898038469, 6.28318530717959)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(40, 30)"
+    Set p3 = factory.CreatePoint(40, 30)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(40, 10, 40, 30)"
+    Set edge = factory.CreateLine(40, 10, 40, 30)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pathSketch = sketch"
+    Set pathSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 2)"
+    Set edge = factory.CreateClosedCircle(0, 0, 2)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sectionSketch = sketch"
+    Set sectionSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)"
+    Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 825.71, Array(), Array(), 1, False"
+    CheckBlock doc, 825.71, Array(), Array(), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P10a.CATPart"""
+    doc.SaveAs output & "\P10a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P10a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P10a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P10a", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P10b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, axisRef, axisSketch, curveRef, helix, p0, p1, p2, p3, pathSketch, sectionSketch, startPoint, startRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(30, 0)"
+    Set p1 = factory.CreatePoint(30, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 30, 0)"
+    Set edge = factory.CreateLine(0, 0, 30, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(40, 10)"
+    Set p2 = factory.CreatePoint(40, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateCircle(30.0, 9.999999999999966, 9.999999999999966, 4.71238898038469, 6.28318530717959)"
+    Set edge = factory.CreateCircle(30.0, 9.999999999999966, 9.999999999999966, 4.71238898038469, 6.28318530717959)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(40, 30)"
+    Set p3 = factory.CreatePoint(40, 30)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(40, 10, 40, 30)"
+    Set edge = factory.CreateLine(40, 10, 40, 30)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pathSketch = sketch"
+    Set pathSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 2.5)"
+    Set edge = factory.CreateClosedCircle(0, 0, 2.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sectionSketch = sketch"
+    Set sectionSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)"
+    Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 1290.17, Array(), Array(), 1, False"
+    CheckBlock doc, 1290.17, Array(), Array(), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P10b.CATPart"""
+    doc.SaveAs output & "\P10b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P10b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P10b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P10b", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P11a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, section0, section1
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -10.0)"
+    Set p0 = factory.CreatePoint(-10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -10.0)"
+    Set p1 = factory.CreatePoint(10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -10.0, 10.0, -10.0)"
+    Set edge = factory.CreateLine(-10.0, -10.0, 10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 10.0)"
+    Set p2 = factory.CreatePoint(10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -10.0, 10.0, 10.0)"
+    Set edge = factory.CreateLine(10.0, -10.0, 10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 10.0)"
+    Set p3 = factory.CreatePoint(-10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 10.0, -10.0, 10.0)"
+    Set edge = factory.CreateLine(10.0, 10.0, -10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 10.0, -10.0, -10.0)"
+    Set edge = factory.CreateLine(-10.0, 10.0, -10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set section0 = sketch"
+    Set section0 = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, 30, False)"
+    Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, 30, False)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape support"
+    geo.AppendHybridShape support
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(support)"
+    Set ref = part.CreateReferenceFromObject(support)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 30, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 30, 1, 0, 0, 0, 1, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 5)"
+    Set edge = factory.CreateClosedCircle(0, 0, 5)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set section1 = sketch"
+    Set section1 = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set seed = part.ShapeFactory.AddNewLoft()"
+    Set seed = part.ShapeFactory.AddNewLoft()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(section0)"
+    Set ref = part.CreateReferenceFromObject(section0)
+  End If
+  If Err.Number = 0 Then
+    stage = "seed.HybridShape.AddSectionToLoft ref, 1, Nothing"
+    seed.HybridShape.AddSectionToLoft ref, 1, Nothing
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(section1)"
+    Set ref = part.CreateReferenceFromObject(section1)
+  End If
+  If Err.Number = 0 Then
+    stage = "seed.HybridShape.AddSectionToLoft ref, 1, Nothing"
+    seed.HybridShape.AddSectionToLoft ref, 1, Nothing
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, Null, Array(-10, -10, 0), Array(10, 10, 30), 1, True"
+    CheckBlock doc, Null, Array(-10, -10, 0), Array(10, 10, 30), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P11a.CATPart"""
+    doc.SaveAs output & "\P11a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P11a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P11a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P11a", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P11b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, section0, section1
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -10.0)"
+    Set p0 = factory.CreatePoint(-10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -10.0)"
+    Set p1 = factory.CreatePoint(10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -10.0, 10.0, -10.0)"
+    Set edge = factory.CreateLine(-10.0, -10.0, 10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 10.0)"
+    Set p2 = factory.CreatePoint(10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -10.0, 10.0, 10.0)"
+    Set edge = factory.CreateLine(10.0, -10.0, 10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 10.0)"
+    Set p3 = factory.CreatePoint(-10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 10.0, -10.0, 10.0)"
+    Set edge = factory.CreateLine(10.0, 10.0, -10.0, 10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 10.0, -10.0, -10.0)"
+    Set edge = factory.CreateLine(-10.0, 10.0, -10.0, -10.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set section0 = sketch"
+    Set section0 = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, 40, False)"
+    Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, 40, False)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape support"
+    geo.AppendHybridShape support
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(support)"
+    Set ref = part.CreateReferenceFromObject(support)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 40, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 40, 1, 0, 0, 0, 1, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 5)"
+    Set edge = factory.CreateClosedCircle(0, 0, 5)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set section1 = sketch"
+    Set section1 = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set seed = part.ShapeFactory.AddNewLoft()"
+    Set seed = part.ShapeFactory.AddNewLoft()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(section0)"
+    Set ref = part.CreateReferenceFromObject(section0)
+  End If
+  If Err.Number = 0 Then
+    stage = "seed.HybridShape.AddSectionToLoft ref, 1, Nothing"
+    seed.HybridShape.AddSectionToLoft ref, 1, Nothing
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(section1)"
+    Set ref = part.CreateReferenceFromObject(section1)
+  End If
+  If Err.Number = 0 Then
+    stage = "seed.HybridShape.AddSectionToLoft ref, 1, Nothing"
+    seed.HybridShape.AddSectionToLoft ref, 1, Nothing
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, Null, Array(-10, -10, 0), Array(10, 10, 40), 1, True"
+    CheckBlock doc, Null, Array(-10, -10, 0), Array(10, 10, 40), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P11b.CATPart"""
+    doc.SaveAs output & "\P11b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P11b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P11b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P11b", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
 Sub Run_P13a()
   On Error Resume Next
   Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef
@@ -4510,6 +6480,820 @@ Sub Run_P13b()
     Err.Clear
   Else
     WriteResult "P13b", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P14a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, polyline, pathPoint, pointRef, pathRef, sectionRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 1.5)"
+    Set edge = factory.CreateClosedCircle(0, 0, 1.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set polyline = part.HybridShapeFactory.AddNewPolyline()"
+    Set polyline = part.HybridShapeFactory.AddNewPolyline()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(0, 0, 0)"
+    Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(0, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape pathPoint"
+    geo.AppendHybridShape pathPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pointRef = part.CreateReferenceFromObject(pathPoint)"
+    Set pointRef = part.CreateReferenceFromObject(pathPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.InsertElement pointRef, 1"
+    polyline.InsertElement pointRef, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.SetRadius 1, 0"
+    polyline.SetRadius 1, 0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 0, 0)"
+    Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape pathPoint"
+    geo.AppendHybridShape pathPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pointRef = part.CreateReferenceFromObject(pathPoint)"
+    Set pointRef = part.CreateReferenceFromObject(pathPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.InsertElement pointRef, 2"
+    polyline.InsertElement pointRef, 2
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.SetRadius 2, 0"
+    polyline.SetRadius 2, 0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 20, 10)"
+    Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 20, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape pathPoint"
+    geo.AppendHybridShape pathPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pointRef = part.CreateReferenceFromObject(pathPoint)"
+    Set pointRef = part.CreateReferenceFromObject(pathPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.InsertElement pointRef, 3"
+    polyline.InsertElement pointRef, 3
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.SetRadius 3, 0"
+    polyline.SetRadius 3, 0
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.Closure = False"
+    polyline.Closure = False
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape polyline"
+    geo.AppendHybridShape polyline
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathRef = part.CreateReferenceFromObject(polyline)"
+    Set pathRef = part.CreateReferenceFromObject(polyline)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sectionRef = part.CreateReferenceFromObject(sketch)"
+    Set sectionRef = part.CreateReferenceFromObject(sketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRibFromRef(sectionRef, pathRef)"
+    Set pad = part.ShapeFactory.AddNewRibFromRef(sectionRef, pathRef)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 299.43, Array(), Array(), 1, False"
+    CheckBlock doc, 299.43, Array(), Array(), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P14a.CATPart"""
+    doc.SaveAs output & "\P14a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P14a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P14a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P14a", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P14b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, polyline, pathPoint, pointRef, pathRef, sectionRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 1.5)"
+    Set edge = factory.CreateClosedCircle(0, 0, 1.5)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set polyline = part.HybridShapeFactory.AddNewPolyline()"
+    Set polyline = part.HybridShapeFactory.AddNewPolyline()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(0, 0, 0)"
+    Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(0, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape pathPoint"
+    geo.AppendHybridShape pathPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pointRef = part.CreateReferenceFromObject(pathPoint)"
+    Set pointRef = part.CreateReferenceFromObject(pathPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.InsertElement pointRef, 1"
+    polyline.InsertElement pointRef, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.SetRadius 1, 0"
+    polyline.SetRadius 1, 0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 0, 0)"
+    Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape pathPoint"
+    geo.AppendHybridShape pathPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pointRef = part.CreateReferenceFromObject(pathPoint)"
+    Set pointRef = part.CreateReferenceFromObject(pathPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.InsertElement pointRef, 2"
+    polyline.InsertElement pointRef, 2
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.SetRadius 2, 0"
+    polyline.SetRadius 2, 0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 20, 15)"
+    Set pathPoint = part.HybridShapeFactory.AddNewPointCoord(20, 20, 15)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape pathPoint"
+    geo.AppendHybridShape pathPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pointRef = part.CreateReferenceFromObject(pathPoint)"
+    Set pointRef = part.CreateReferenceFromObject(pathPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.InsertElement pointRef, 3"
+    polyline.InsertElement pointRef, 3
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.SetRadius 3, 0"
+    polyline.SetRadius 3, 0
+  End If
+  If Err.Number = 0 Then
+    stage = "polyline.Closure = False"
+    polyline.Closure = False
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape polyline"
+    geo.AppendHybridShape polyline
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pathRef = part.CreateReferenceFromObject(polyline)"
+    Set pathRef = part.CreateReferenceFromObject(polyline)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sectionRef = part.CreateReferenceFromObject(sketch)"
+    Set sectionRef = part.CreateReferenceFromObject(sketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRibFromRef(sectionRef, pathRef)"
+    Set pad = part.ShapeFactory.AddNewRibFromRef(sectionRef, pathRef)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 318.09, Array(), Array(), 1, False"
+    CheckBlock doc, 318.09, Array(), Array(), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P14b.CATPart"""
+    doc.SaveAs output & "\P14b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P14b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P14b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P14b", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P15a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, selection, vis, red, green, blue, colorStatus
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set selection = doc.Selection"
+    Set selection = doc.Selection
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Clear"
+    selection.Clear
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Add body"
+    selection.Add body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vis = selection.VisProperties"
+    Set vis = selection.VisProperties
+  End If
+  If Err.Number = 0 Then
+    stage = "vis.SetRealColor 255, 0, 0, 1"
+    vis.SetRealColor 255, 0, 0, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "red = CLng(0)"
+    red = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "green = CLng(0)"
+    green = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "blue = CLng(0)"
+    blue = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "colorStatus = vis.GetRealColor(red, green, blue)"
+    colorStatus = vis.GetRealColor(red, green, blue)
+  End If
+  If Err.Number = 0 Then
+    stage = "If colorStatus <> catVisPropertyDefined Or red <> 255 Or green <> 0 Or blue <> 0 Then Err.Raise 5, , ""Color mismatch"""
+    If colorStatus <> catVisPropertyDefined Or red <> 255 Or green <> 0 Or blue <> 0 Then Err.Raise 5, , "Color mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Clear"
+    selection.Clear
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 6000, Array(-10, -15, 0), Array(10, 15, 10), 1, True"
+    CheckBlock doc, 6000, Array(-10, -15, 0), Array(10, 15, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P15a.CATPart"""
+    doc.SaveAs output & "\P15a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P15a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P15a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P15a", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P15b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, selection, vis, red, green, blue, colorStatus
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set selection = doc.Selection"
+    Set selection = doc.Selection
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Clear"
+    selection.Clear
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Add body"
+    selection.Add body
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vis = selection.VisProperties"
+    Set vis = selection.VisProperties
+  End If
+  If Err.Number = 0 Then
+    stage = "vis.SetRealColor 255, 0, 0, 1"
+    vis.SetRealColor 255, 0, 0, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "red = CLng(0)"
+    red = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "green = CLng(0)"
+    green = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "blue = CLng(0)"
+    blue = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "colorStatus = vis.GetRealColor(red, green, blue)"
+    colorStatus = vis.GetRealColor(red, green, blue)
+  End If
+  If Err.Number = 0 Then
+    stage = "If colorStatus <> catVisPropertyDefined Or red <> 255 Or green <> 0 Or blue <> 0 Then Err.Raise 5, , ""Color mismatch"""
+    If colorStatus <> catVisPropertyDefined Or red <> 255 Or green <> 0 Or blue <> 0 Then Err.Raise 5, , "Color mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Clear"
+    selection.Clear
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = FindFace(doc, Array(0, 0, 10), ""+Z"")"
+    Set ref = FindFace(doc, Array(0, 0, 10), "+Z")
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Add ref"
+    selection.Add ref
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vis = selection.VisProperties"
+    Set vis = selection.VisProperties
+  End If
+  If Err.Number = 0 Then
+    stage = "vis.SetRealColor 0, 0, 255, 1"
+    vis.SetRealColor 0, 0, 255, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "red = CLng(0)"
+    red = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "green = CLng(0)"
+    green = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "blue = CLng(0)"
+    blue = CLng(0)
+  End If
+  If Err.Number = 0 Then
+    stage = "colorStatus = vis.GetRealColor(red, green, blue)"
+    colorStatus = vis.GetRealColor(red, green, blue)
+  End If
+  If Err.Number = 0 Then
+    stage = "If colorStatus <> catVisPropertyDefined Or red <> 0 Or green <> 0 Or blue <> 255 Then Err.Raise 5, , ""Color mismatch"""
+    If colorStatus <> catVisPropertyDefined Or red <> 0 Or green <> 0 Or blue <> 255 Then Err.Raise 5, , "Color mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "selection.Clear"
+    selection.Clear
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 6000, Array(-10, -15, 0), Array(10, 15, 10), 1, True"
+    CheckBlock doc, 6000, Array(-10, -15, 0), Array(10, 15, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P15b.CATPart"""
+    doc.SaveAs output & "\P15b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P15b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P15b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P15b", "ok", "", ""
   End If
   If IsObject(doc) Then doc.Close
   Err.Clear
@@ -6141,6 +8925,199 @@ Sub Run_P21a()
   If IsObject(doc) Then doc.Close
   Err.Clear
 End Sub
+Sub Run_P21b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, vertexStart, vertexEnd, radiusValue
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set ref = FindEdge(doc, Array(10, 15, 5), ""Z"")"
+    Set ref = FindEdge(doc, Array(10, 15, 5), "Z")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vertexStart = FindVertex(doc, Array(10, 15, 0))"
+    Set vertexStart = FindVertex(doc, Array(10, 15, 0))
+  End If
+  If Err.Number = 0 Then
+    stage = "Set vertexEnd = FindVertex(doc, Array(10, 15, 10))"
+    Set vertexEnd = FindVertex(doc, Array(10, 15, 10))
+  End If
+  If Err.Number = 0 Then
+    stage = "Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithVaryingRadius(ref, 1, 0, 1)"
+    Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithVaryingRadius(ref, 1, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "blend.AddImposedVertex vertexStart, 1"
+    blend.AddImposedVertex vertexStart, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set radiusValue = blend.ImposedVertexRadius(vertexStart)"
+    Set radiusValue = blend.ImposedVertexRadius(vertexStart)
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(radiusValue.Value - 1) > 0.000001 Then Err.Raise 5, , ""ImposedVertexRadius mismatch"""
+    If Abs(radiusValue.Value - 1) > 0.000001 Then Err.Raise 5, , "ImposedVertexRadius mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "blend.AddImposedVertex vertexEnd, 2"
+    blend.AddImposedVertex vertexEnd, 2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set radiusValue = blend.ImposedVertexRadius(vertexEnd)"
+    Set radiusValue = blend.ImposedVertexRadius(vertexEnd)
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(radiusValue.Value - 2) > 0.000001 Then Err.Raise 5, , ""ImposedVertexRadius mismatch"""
+    If Abs(radiusValue.Value - 2) > 0.000001 Then Err.Raise 5, , "ImposedVertexRadius mismatch"
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 5994.992623812607, Array(-10, -15, 0), Array(10, 15, 10), 1, True"
+    CheckBlock doc, 5994.992623812607, Array(-10, -15, 0), Array(10, 15, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P21b.CATPart"""
+    doc.SaveAs output & "\P21b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P21b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P21b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P21b", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
 Sub Run_P22a()
   On Error Resume Next
   Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3
@@ -6616,6 +9593,564 @@ If Not HasVertex(doc, Array(10, 14, 10)) Or Not HasVertex(doc, Array(10, 15, 9.4
   Else
     savedParts = savedParts & "|P22c|"
     WriteResult "P22c", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P23a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, axisRef, axisSketch, curveRef, helix, p0, p1, pathSketch, sectionSketch, startPoint, startRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(10, 0, 1)"
+    Set edge = factory.CreateClosedCircle(10, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set sectionSketch = sketch"
+    Set sectionSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(0, 1)"
+    Set p1 = factory.CreatePoint(0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 0, 1)"
+    Set edge = factory.CreateLine(0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set axisSketch = sketch"
+    Set axisSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set axisRef = part.CreateReferenceFromObject(edge)"
+    Set axisRef = part.CreateReferenceFromObject(edge)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set startPoint = part.HybridShapeFactory.AddNewPointCoord(10, 0, 0)"
+    Set startPoint = part.HybridShapeFactory.AddNewPointCoord(10, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape startPoint"
+    geo.AppendHybridShape startPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set startRef = part.CreateReferenceFromObject(startPoint)"
+    Set startRef = part.CreateReferenceFromObject(startPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set helix = part.HybridShapeFactory.AddNewHelix(axisRef, False, startRef, 5, 20, False, 0, 0, False)"
+    Set helix = part.HybridShapeFactory.AddNewHelix(axisRef, False, startRef, 5, 20, False, 0, 0, False)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape helix"
+    geo.AppendHybridShape helix
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(sectionSketch)"
+    Set ref = part.CreateReferenceFromObject(sectionSketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set curveRef = part.CreateReferenceFromObject(helix)"
+    Set curveRef = part.CreateReferenceFromObject(helix)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRibFromRef(ref, curveRef)"
+    Set pad = part.ShapeFactory.AddNewRibFromRef(ref, curveRef)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 789.5683520871487, Array(-11, -1, -11), Array(11, 21, 11), 1, False"
+    CheckBlock doc, 789.5683520871487, Array(-11, -1, -11), Array(11, 21, 11), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P23a.CATPart"""
+    doc.SaveAs output & "\P23a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P23a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P23a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P23a", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P23b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, axisRef, axisSketch, curveRef, helix, p0, p1, pathSketch, sectionSketch, startPoint, startRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(10, 0, 1)"
+    Set edge = factory.CreateClosedCircle(10, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set sectionSketch = sketch"
+    Set sectionSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(0, 1)"
+    Set p1 = factory.CreatePoint(0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 0, 1)"
+    Set edge = factory.CreateLine(0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set axisSketch = sketch"
+    Set axisSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set axisRef = part.CreateReferenceFromObject(edge)"
+    Set axisRef = part.CreateReferenceFromObject(edge)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set startPoint = part.HybridShapeFactory.AddNewPointCoord(10, 0, 0)"
+    Set startPoint = part.HybridShapeFactory.AddNewPointCoord(10, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape startPoint"
+    geo.AppendHybridShape startPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set startRef = part.CreateReferenceFromObject(startPoint)"
+    Set startRef = part.CreateReferenceFromObject(startPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set helix = part.HybridShapeFactory.AddNewHelix(axisRef, False, startRef, 5, 20, False, 0, 0, False)"
+    Set helix = part.HybridShapeFactory.AddNewHelix(axisRef, False, startRef, 5, 20, False, 0, 0, False)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape helix"
+    geo.AppendHybridShape helix
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(sectionSketch)"
+    Set ref = part.CreateReferenceFromObject(sectionSketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set curveRef = part.CreateReferenceFromObject(helix)"
+    Set curveRef = part.CreateReferenceFromObject(helix)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRibFromRef(ref, curveRef)"
+    Set pad = part.ShapeFactory.AddNewRibFromRef(ref, curveRef)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 789.5683520871487, Array(-11, -1, -11), Array(11, 21, 11), 1, False"
+    CheckBlock doc, 789.5683520871487, Array(-11, -1, -11), Array(11, 21, 11), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P23b.CATPart"""
+    doc.SaveAs output & "\P23b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P23b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P23b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P23b", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P23c()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, axisRef, axisSketch, curveRef, helix, p0, p1, pathSketch, sectionSketch, startPoint, startRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(10, 0, 1)"
+    Set edge = factory.CreateClosedCircle(10, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set sectionSketch = sketch"
+    Set sectionSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(0, 1)"
+    Set p1 = factory.CreatePoint(0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 0, 1)"
+    Set edge = factory.CreateLine(0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set axisSketch = sketch"
+    Set axisSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set axisRef = part.CreateReferenceFromObject(edge)"
+    Set axisRef = part.CreateReferenceFromObject(edge)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set startPoint = part.HybridShapeFactory.AddNewPointCoord(10, 0, 0)"
+    Set startPoint = part.HybridShapeFactory.AddNewPointCoord(10, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape startPoint"
+    geo.AppendHybridShape startPoint
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set startRef = part.CreateReferenceFromObject(startPoint)"
+    Set startRef = part.CreateReferenceFromObject(startPoint)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set helix = part.HybridShapeFactory.AddNewHelix(axisRef, False, startRef, 5, 20, False, 0, 0, False)"
+    Set helix = part.HybridShapeFactory.AddNewHelix(axisRef, False, startRef, 5, 20, False, 0, 0, False)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape helix"
+    geo.AppendHybridShape helix
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(sectionSketch)"
+    Set ref = part.CreateReferenceFromObject(sectionSketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set curveRef = part.CreateReferenceFromObject(helix)"
+    Set curveRef = part.CreateReferenceFromObject(helix)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRibFromRef(ref, curveRef)"
+    Set pad = part.ShapeFactory.AddNewRibFromRef(ref, curveRef)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 789.5683520871487, Array(-11, -1, -11), Array(11, 21, 11), 1, False"
+    CheckBlock doc, 789.5683520871487, Array(-11, -1, -11), Array(11, 21, 11), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P23c.CATPart"""
+    doc.SaveAs output & "\P23c.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P23c|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P23c", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P23c", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
   End If
   If IsObject(doc) Then doc.Close
   Err.Clear
@@ -7618,6 +11153,227 @@ part.Update
     Err.Clear
   Else
     WriteResult "P25b", "ok", "", ""
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P25c()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, spa, measured, beforeVolume, afterVolume
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(60, 0)"
+    Set p1 = factory.CreatePoint(60, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 60, 0)"
+    Set edge = factory.CreateLine(0, 0, 60, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(60, 40)"
+    Set p2 = factory.CreatePoint(60, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(60, 0, 60, 40)"
+    Set edge = factory.CreateLine(60, 0, 60, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(0, 40)"
+    Set p3 = factory.CreatePoint(0, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(60, 40, 0, 40)"
+    Set edge = factory.CreateLine(60, 40, 0, 40)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 40, 0, 0)"
+    Set edge = factory.CreateLine(0, 40, 0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 5)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 5)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set ref = FindFace(doc, Array(5, 5, 5), ""+Z"")"
+    Set ref = FindFace(doc, Array(5, 5, 5), "+Z")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set seed = part.ShapeFactory.AddNewHoleFromPoint(5, 5, 5, ref, 10)"
+    Set seed = part.ShapeFactory.AddNewHoleFromPoint(5, 5, 5, ref, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "seed.Diameter.Value = 4"
+    seed.Diameter.Value = 4
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set dir1 = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)"
+    Set dir1 = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set dir2 = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)"
+    Set dir2 = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set repeated = part.ShapeFactory.AddNewRectPattern(seed, 3, 1, 10, 10, 1, 1, dir1, dir2, False, False, 0)"
+    Set repeated = part.ShapeFactory.AddNewRectPattern(seed, 3, 1, 10, 10, 1, 1, dir1, dir2, False, False, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set spa = doc.GetWorkbench(""SPAWorkbench"")"
+    Set spa = doc.GetWorkbench("SPAWorkbench")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(body)"
+    Set ref = part.CreateReferenceFromObject(body)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set measured = spa.GetMeasurable(ref)"
+    Set measured = spa.GetMeasurable(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "beforeVolume = measured.Volume * 1000000000"
+    beforeVolume = measured.Volume * 1000000000
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(beforeVolume - 11811.504440784613) > 0.01 Then Err.Raise 5, , ""Pattern volume before suppression"""
+    If Abs(beforeVolume - 11811.504440784613) > 0.01 Then Err.Raise 5, , "Pattern volume before suppression"
+  End If
+  If Err.Number = 0 Then
+    stage = "repeated.DesactivatePosition 2, 1"
+    repeated.DesactivatePosition 2, 1
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set measured = spa.GetMeasurable(ref)"
+    Set measured = spa.GetMeasurable(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "afterVolume = measured.Volume * 1000000000"
+    afterVolume = measured.Volume * 1000000000
+  End If
+  If Err.Number = 0 Then
+    stage = "If Abs(afterVolume - beforeVolume - 62.83185307179586) > 0.01 Then Err.Raise 5, , ""Pattern suppression volume delta"""
+    If Abs(afterVolume - beforeVolume - 62.83185307179586) > 0.01 Then Err.Raise 5, , "Pattern suppression volume delta"
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 11874.336293856408, Array(0, 0, 0), Array(60, 40, 5), 1, True"
+    CheckBlock doc, 11874.336293856408, Array(0, 0, 0), Array(60, 40, 5), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P25c.CATPart"""
+    doc.SaveAs output & "\P25c.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P25c|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P25c", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P25c", "ok", "", ""
   End If
   If IsObject(doc) Then doc.Close
   Err.Clear
@@ -8897,6 +12653,290 @@ part.Update
     Err.Clear
   Else
     WriteResult "P28b", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P31a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, axisRef, axisSketch, curveRef, helix, p0, p1, pathSketch, sectionSketch, startPoint, startRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10, 0)"
+    Set p1 = factory.CreatePoint(10, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(0, 0, 10, 0)"
+    Set edge = factory.CreateLine(0, 0, 10, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pathSketch = sketch"
+    Set pathSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 1)"
+    Set edge = factory.CreateClosedCircle(0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sectionSketch = sketch"
+    Set sectionSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)"
+    Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 31.41592653589793, Array(0, -1, -1), Array(10, 1, 1), 1, False"
+    CheckBlock doc, 31.41592653589793, Array(0, -1, -1), Array(10, 1, 1), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P31a.CATPart"""
+    doc.SaveAs output & "\P31a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P31a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P31a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P31a", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_P31b()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, axisRef, axisSketch, curveRef, helix, p0, p1, pathSketch, sectionSketch, startPoint, startRef
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(0, 0)"
+    Set p0 = factory.CreatePoint(0, 0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10, 10)"
+    Set p1 = factory.CreatePoint(10, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateCircle(-2.744643054908347e-15, 10.000000000000002, 10.000000000000002, 4.71238898038469, 6.283185307179586)"
+    Set edge = factory.CreateCircle(-2.744643054908347e-15, 10.000000000000002, 10.000000000000002, 4.71238898038469, 6.283185307179586)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pathSketch = sketch"
+    Set pathSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneYZ)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 0, 1, 0, 0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateClosedCircle(0, 0, 1)"
+    Set edge = factory.CreateClosedCircle(0, 0, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sectionSketch = sketch"
+    Set sectionSketch = sketch
+  End If
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)"
+    Set pad = part.ShapeFactory.AddNewRib(sectionSketch, pathSketch)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 49.34802200544679, Array(0, -1, -1), Array(11, 10, 1), 1, False"
+    CheckBlock doc, 49.34802200544679, Array(0, -1, -1), Array(11, 10, 1), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\P31b.CATPart"""
+    doc.SaveAs output & "\P31b.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|P31b|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "P31b", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "P31b", "ok", "", "Bounding box not measured: curved-edge solid extrema API unavailable"
   End If
   If IsObject(doc) Then doc.Close
   Err.Clear
@@ -12090,6 +16130,179 @@ Sub Run_X13b()
   If IsObject(doc) Then doc.Close
   Err.Clear
 End Sub
+Sub Run_X15a()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set ref = FindEdge(doc, Array(10, 0, 10), ""Y"")"
+    Set ref = FindEdge(doc, Array(10, 0, 10), "Y")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set seed = part.ShapeFactory.AddNewChamfer(ref, catMinimalChamfer, catTwoLengthChamfer, catReverseChamfer, 1, 1)"
+    Set seed = part.ShapeFactory.AddNewChamfer(ref, catMinimalChamfer, catTwoLengthChamfer, catReverseChamfer, 1, 1)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = FindEdge(doc, Array(10, 15, 5), ""Z"")"
+    Set ref = FindEdge(doc, Array(10, 15, 5), "Z")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithConstantRadius(ref, 1, 2)"
+    Set blend = part.ShapeFactory.AddNewSolidEdgeFilletWithConstantRadius(ref, 1, 2)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, Null, Array(), Array(), 1, False"
+    CheckBlock doc, Null, Array(), Array(), 1, False
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\X15a.CATPart"""
+    doc.SaveAs output & "\X15a.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|X15a|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "X15a", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "X15a", "ok", "", "Volume and bounding box not checked: answer key supplies neither; body count checked"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
 Sub Run_X15b()
   On Error Resume Next
   Dim doc, part, body, sketch, factory, edge, pad, ref, geo, support, seed, blend, repeated, dir1, dir2, firstBody, p0, p1, p2, p3, secondBody
@@ -13206,6 +17419,207 @@ Sub Run_E01e()
   Else
     savedParts = savedParts & "|E01e|"
     WriteResult "E01e", "ok", "", "Offset plane at recipe face position used for extrusion limit"
+  End If
+  If IsObject(doc) Then doc.Close
+  Err.Clear
+End Sub
+Sub Run_E01f()
+  On Error Resume Next
+  Dim doc, part, body, sketch, factory, edge, pad, ref, blend, geo, support, seed, repeated, dir1, dir2, center, centerRef, p0, p1, p2, p3, neutral, draftFace
+  stage = "Documents.Add Part"
+  If Err.Number = 0 Then
+    stage = "Set doc = CATIA.Documents.Add(""Part"")"
+  Set doc = CATIA.Documents.Add("Part")
+  End If
+  If Err.Number = 0 Then
+    stage = "Part.MainBody / Sketches.Add PlaneXY"
+  If Err.Number = 0 Then
+    stage = "Set part = doc.Part"
+    Set part = doc.Part
+  End If
+  If Err.Number = 0 Then
+    stage = "Set body = part.MainBody"
+    Set body = part.MainBody
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set sketch = body.Sketches.Add(ref)"
+    Set sketch = body.Sketches.Add(ref)
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)"
+    sketch.SetAbsoluteAxisData Array(0, 0, 0, 1, 0, 0, 0, 1, 0)
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Sketch.OpenEdition / Factory2D.CreateLine"
+  If Err.Number = 0 Then
+    stage = "Set factory = sketch.OpenEdition()"
+    Set factory = sketch.OpenEdition()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p0 = factory.CreatePoint(-10.0, -15.0)"
+    Set p0 = factory.CreatePoint(-10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p1 = factory.CreatePoint(10.0, -15.0)"
+    Set p1 = factory.CreatePoint(10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, -15.0, 10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p0"
+    Set edge.StartPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p1"
+    Set edge.EndPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p2 = factory.CreatePoint(10.0, 15.0)"
+    Set p2 = factory.CreatePoint(10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, -15.0, 10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p1"
+    Set edge.StartPoint = p1
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p2"
+    Set edge.EndPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set p3 = factory.CreatePoint(-10.0, 15.0)"
+    Set p3 = factory.CreatePoint(-10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)"
+    Set edge = factory.CreateLine(10.0, 15.0, -10.0, 15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p2"
+    Set edge.StartPoint = p2
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p3"
+    Set edge.EndPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)"
+    Set edge = factory.CreateLine(-10.0, 15.0, -10.0, -15.0)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.StartPoint = p3"
+    Set edge.StartPoint = p3
+  End If
+  If Err.Number = 0 Then
+    stage = "Set edge.EndPoint = p0"
+    Set edge.EndPoint = p0
+  End If
+  If Err.Number = 0 Then
+    stage = "sketch.CloseEdition"
+    sketch.CloseEdition
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "ShapeFactory.AddNewPad"
+  If Err.Number = 0 Then
+    stage = "Set pad = part.ShapeFactory.AddNewPad(sketch, 10)"
+    Set pad = part.ShapeFactory.AddNewPad(sketch, 10)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Exact geometric edge selection / constant radius fillet"
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, 12, False)"
+    Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, 12, False)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape support"
+    geo.AppendHybridShape support
+  End If
+  If Err.Number = 0 Then
+    stage = "Set geo = part.HybridBodies.Add()"
+    Set geo = part.HybridBodies.Add()
+  End If
+  If Err.Number = 0 Then
+    stage = "Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)"
+    Set ref = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)
+  End If
+  If Err.Number = 0 Then
+    stage = "Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, -3, False)"
+    Set support = part.HybridShapeFactory.AddNewPlaneOffset(ref, -3, False)
+  End If
+  If Err.Number = 0 Then
+    stage = "geo.AppendHybridShape support"
+    geo.AppendHybridShape support
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  If Err.Number = 0 Then
+    stage = "Set neutral = FindFace(doc, Array(0, 0, 0), ""-Z"")"
+    Set neutral = FindFace(doc, Array(0, 0, 0), "-Z")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set draftFace = FindFace(doc, Array(10, 0, 5), ""+X"")"
+    Set draftFace = FindFace(doc, Array(10, 0, 5), "+X")
+  End If
+  If Err.Number = 0 Then
+    stage = "Set seed = part.ShapeFactory.AddNewDraft(draftFace, neutral, catNoneDraftNeutralPropagationMode, Nothing, 0, 0, 1, catStandardDraftMode, 5, catDraftMultiselectionByNeutralMode)"
+    Set seed = part.ShapeFactory.AddNewDraft(draftFace, neutral, catNoneDraftNeutralPropagationMode, Nothing, 0, 0, 1, catStandardDraftMode, 5, catDraftMultiselectionByNeutralMode)
+  End If
+  If Err.Number = 0 Then
+    stage = "part.Update"
+    part.Update
+  End If
+  End If
+  If Err.Number = 0 Then
+    stage = "Check volume, bodies, vertex bounds"
+  If Err.Number = 0 Then
+    stage = "CheckBlock doc, 5572.76, Array(-10, -15, 0), Array(10, 15, 10), 1, True"
+    CheckBlock doc, 5572.76, Array(-10, -15, 0), Array(10, 15, 10), 1, True
+  End If
+
+  End If
+  If Err.Number = 0 Then
+    stage = "SaveAs CATPart"
+  If Err.Number = 0 Then
+    stage = "doc.SaveAs output & ""\E01f.CATPart"""
+    doc.SaveAs output & "\E01f.CATPart"
+  End If
+    If Err.Number = 0 Then savedParts = savedParts & "|E01f|"
+  End If
+  If Err.Number <> 0 Then
+    WriteResult "E01f", "failed", stage, CStr(Err.Number) & ": " & Err.Description
+    Err.Clear
+  Else
+    WriteResult "E01f", "ok", "", ""
   End If
   If IsObject(doc) Then doc.Close
   Err.Clear

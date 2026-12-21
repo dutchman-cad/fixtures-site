@@ -3260,8 +3260,8 @@
   },
   "catia": {
     "designs": 280,
-    "scripted": 90,
-    "not_yet": 190,
+    "scripted": 112,
+    "not_yet": 168,
     "live": {}
   }
 }

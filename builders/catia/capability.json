@@ -360,8 +360,8 @@
   "why_not": ""
  },
  "E01f": {
-  "scripted": false,
-  "why_not": "Pad taper member is not listed"
+  "scripted": true,
+  "why_not": ""
  },
  "E02a": {
   "scripted": true,
@@ -385,7 +385,7 @@
  },
  "E03a": {
   "scripted": false,
-  "why_not": "ShapeFactory.AddNewSplit retains one side; body-copy member for retaining both is not listed"
+  "why_not": "Split retained second-body / face-only scope member is absent from the API facts"
  },
  "E03b": {
   "scripted": true,
@@ -397,7 +397,7 @@
  },
  "E03d": {
   "scripted": false,
-  "why_not": "Face splitting member is not listed (AddNewSplit splits a body)"
+  "why_not": "Split retained second-body / face-only scope member is absent from the API facts"
  },
  "E03e": {
   "scripted": false,
@@ -420,8 +420,8 @@
   "why_not": ""
  },
  "P02b": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P03a": {
   "scripted": true,
@@ -444,12 +444,12 @@
   "why_not": ""
  },
  "P04d": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P04e": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P04f": {
   "scripted": true,
@@ -512,36 +512,36 @@
   "why_not": ""
  },
  "P09a": {
-  "scripted": false,
-  "why_not": "ShapeFactory.AddNewMirror has no listed feature-only input selection member"
+  "scripted": true,
+  "why_not": ""
  },
  "P09b": {
-  "scripted": false,
-  "why_not": "ShapeFactory.AddNewMirror has no listed feature-only input selection member"
+  "scripted": true,
+  "why_not": ""
  },
  "P10a": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P10b": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P11a": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P11b": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P12a": {
   "scripted": false,
-  "why_not": "Parameters.CreateDimension and Relations.CreateFormula are not listed in the API facts"
+  "why_not": "Relation.Value formula text read-back and sketch dimensional constraint members are absent from the API facts"
  },
  "P12b": {
   "scripted": false,
-  "why_not": "Parameters.CreateDimension and Relations.CreateFormula are not listed in the API facts"
+  "why_not": "Relation.Value formula text read-back and sketch dimensional constraint members are absent from the API facts"
  },
  "P13a": {
   "scripted": true,
@@ -552,20 +552,20 @@
   "why_not": ""
  },
  "P14a": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P14b": {
-  "scripted": false,
-  "why_not": "No complete numeric volume and bounding box in the answer key; cannot validate before SaveAs"
+  "scripted": true,
+  "why_not": ""
  },
  "P15a": {
-  "scripted": false,
-  "why_not": "Selection.VisProperties.SetRealColor is not listed in the API facts"
+  "scripted": true,
+  "why_not": ""
  },
  "P15b": {
-  "scripted": false,
-  "why_not": "Selection.VisProperties.SetRealColor is not listed in the API facts"
+  "scripted": true,
+  "why_not": ""
  },
  "P16a": {
   "scripted": true,
@@ -616,8 +616,8 @@
   "why_not": ""
  },
  "P21b": {
-  "scripted": false,
-  "why_not": "VarRadEdgeFillet radius control-point setter is not listed in the API facts"
+  "scripted": true,
+  "why_not": ""
  },
  "P21c": {
   "scripted": false,
@@ -636,16 +636,16 @@
   "why_not": ""
  },
  "P23a": {
-  "scripted": false,
-  "why_not": "AddNewHelix is documented, but coil end conditions and section orientation are not confirmed"
+  "scripted": true,
+  "why_not": ""
  },
  "P23b": {
-  "scripted": false,
-  "why_not": "AddNewHelix is documented, but coil end conditions and section orientation are not confirmed"
+  "scripted": true,
+  "why_not": ""
  },
  "P23c": {
-  "scripted": false,
-  "why_not": "AddNewHelix is documented, but coil end conditions and section orientation are not confirmed"
+  "scripted": true,
+  "why_not": ""
  },
  "P24a": {
   "scripted": true,
@@ -672,8 +672,8 @@
   "why_not": ""
  },
  "P25c": {
-  "scripted": false,
-  "why_not": "ShapeFactory.AddNewRectPattern instance suppression member is not confirmed"
+  "scripted": true,
+  "why_not": ""
  },
  "P26a": {
   "scripted": true,
@@ -709,11 +709,11 @@
  },
  "P29a": {
   "scripted": false,
-  "why_not": "ShapeFactory.AddNewMirror feature/body scope and face-supported boss sketch are not confirmed; these recipes request mirror, not draft, thickness or split"
+  "why_not": "AddNewMirror mirrors the whole in-work body; this recipe tests mirrored feature selection itself"
  },
  "P29b": {
   "scripted": false,
-  "why_not": "ShapeFactory.AddNewMirror feature/body scope and face-supported boss sketch are not confirmed; these recipes request mirror, not draft, thickness or split"
+  "why_not": "AddNewMirror cannot retain a separate overlapping body copy; body-copy member absent from facts"
  },
  "P30a": {
   "scripted": false,
@@ -728,16 +728,16 @@
   "why_not": "app_specific build and read-back not implemented"
  },
  "P31a": {
-  "scripted": false,
-  "why_not": "AddNewRib is documented; curved Rib extrema read-back is not implemented"
+  "scripted": true,
+  "why_not": ""
  },
  "P31b": {
-  "scripted": false,
-  "why_not": "AddNewRib is documented; curved Rib extrema read-back is not implemented"
+  "scripted": true,
+  "why_not": ""
  },
  "P31c": {
   "scripted": false,
-  "why_not": "Sweep twist law member is not listed in the API facts"
+  "why_not": "Rib twist law setter is absent from the API facts"
  },
  "P32a": {
   "scripted": true,
@@ -1105,15 +1105,15 @@
  },
  "X14a": {
   "scripted": false,
-  "why_not": "fillet build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "AddNewMirror mirrors the whole in-work body; this recipe tests mirrored feature selection itself"
  },
  "X14b": {
   "scripted": false,
-  "why_not": "fillet build and read-back not implemented; app_specific build and read-back not implemented"
+  "why_not": "AddNewMirror mirrors the whole in-work body; this recipe tests mirrored feature selection itself"
  },
  "X15a": {
-  "scripted": false,
-  "why_not": "ShapeFactory.AddNewChamfer read-back requires volume and bounding-box expectations"
+  "scripted": true,
+  "why_not": ""
  },
  "X15b": {
   "scripted": true,
