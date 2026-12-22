@@ -403,6 +403,286 @@
   "scripted": true,
   "why_not": ""
  },
+ "O10a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O10b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O11a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O11b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O12a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O12b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O13a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O13b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O14a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O14b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O15a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O16a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O16b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O17a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O17b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O18b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O19b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O20b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O21a": {
+  "scripted": false,
+  "why_not": "configured_suppression: the cached type list names BTMSuppressionStateConfigured-2598 without its fields, and nothing cached states which field of a Part Studio BTMFeature-134 holds it; the field this builder writes, suppressed, is a plain true/false that no configuration input switches"
+ },
+ "O21b": {
+  "scripted": false,
+  "why_not": "configured_suppression: the cached type list names BTMSuppressionStateConfigured-2598 without its fields, and nothing cached states which field of a Part Studio BTMFeature-134 holds it; the field this builder writes, suppressed, is a plain true/false that no configuration input switches"
+ },
+ "O22a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O22b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O23a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O23b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O24a": {
+  "scripted": false,
+  "why_not": "derived: the cached feature specs (library 3132) hold no Derived feature, so its featureType, the parameter that holds the source Part Studio reference and the parameter that holds the derived parts, sketches or surfaces are not stated; the cached type list names BTMParameterDerived-864 and BTMParameterReferencePartStudio-3302 without their fields"
+ },
+ "O24b": {
+  "scripted": false,
+  "why_not": "derived: the cached feature specs (library 3132) hold no Derived feature, so its featureType, the parameter that holds the source Part Studio reference and the parameter that holds the derived parts, sketches or surfaces are not stated; the cached type list names BTMParameterDerived-864 and BTMParameterReferencePartStudio-3302 without their fields"
+ },
+ "O25a": {
+  "scripted": false,
+  "why_not": "derived: the cached feature specs (library 3132) hold no Derived feature, so its featureType, the parameter that holds the source Part Studio reference and the parameter that holds the derived parts, sketches or surfaces are not stated; the cached type list names BTMParameterDerived-864 and BTMParameterReferencePartStudio-3302 without their fields"
+ },
+ "O25b": {
+  "scripted": false,
+  "why_not": "derived: the cached feature specs (library 3132) hold no Derived feature, so its featureType, the parameter that holds the source Part Studio reference and the parameter that holds the derived parts, sketches or surfaces are not stated; the cached type list names BTMParameterDerived-864 and BTMParameterReferencePartStudio-3302 without their fields"
+ },
+ "O26a": {
+  "scripted": false,
+  "why_not": "derived: the cached feature specs (library 3132) hold no Derived feature, so its featureType, the parameter that holds the source Part Studio reference and the parameter that holds the derived parts, sketches or surfaces are not stated; the cached type list names BTMParameterDerived-864 and BTMParameterReferencePartStudio-3302 without their fields"
+ },
+ "O26b": {
+  "scripted": false,
+  "why_not": "derived: the cached feature specs (library 3132) hold no Derived feature, so its featureType, the parameter that holds the source Part Studio reference and the parameter that holds the derived parts, sketches or surfaces are not stated; the cached type list names BTMParameterDerived-864 and BTMParameterReferencePartStudio-3302 without their fields"
+ },
+ "O27a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O27b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O28a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O28b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O29a": {
+  "scripted": false,
+  "why_not": "curve_pattern: the cached feature specs (library 3132) hold linearPattern and circularPattern but no curve pattern, so its featureType, the parameter that holds the path and the parameter that holds the instance count are not stated"
+ },
+ "O29b": {
+  "scripted": false,
+  "why_not": "curve_pattern: the cached feature specs (library 3132) hold linearPattern and circularPattern but no curve pattern, so its featureType, the parameter that holds the path and the parameter that holds the instance count are not stated"
+ },
+ "O30a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O30b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O31a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O31b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O32a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O32b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O33a": {
+  "scripted": false,
+  "why_not": "sheetmetal tab: the cached feature specs (library 3132) hold no sheet metal tab, so its featureType, the parameter that holds the tab profile and the parameter that holds the wall it joins are not stated"
+ },
+ "O33b": {
+  "scripted": false,
+  "why_not": "sheetmetal tab: the cached feature specs (library 3132) hold no sheet metal tab, so its featureType, the parameter that holds the tab profile and the parameter that holds the wall it joins are not stated"
+ },
+ "O34a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O34b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O35a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O35b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O36a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O36b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O37a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O37b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O38a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O38b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O39a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O39b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O40a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O40b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O41a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O41b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O42a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O42b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O43a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O43b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O44a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "O44b": {
+  "scripted": true,
+  "why_not": ""
+ },
  "P01a": {
   "scripted": true,
   "why_not": ""
