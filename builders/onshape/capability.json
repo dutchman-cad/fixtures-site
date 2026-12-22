@@ -60,12 +60,12 @@
   "why_not": ""
  },
  "A07a": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assembly Pattern feature: Component pattern (BTMAssemblyPatternFeature-2241) REST returned 400 Not yet supported"
  },
  "A07b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assembly Pattern feature: Component pattern (BTMAssemblyPatternFeature-2241) REST returned 400 Not yet supported"
  },
  "A08a": {
   "scripted": false,
@@ -192,36 +192,36 @@
   "why_not": ""
  },
  "A20a": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assemblyMirror is named in the cached spec but REST rejects it: Feature has invalid type; supported REST write feature type is missing"
  },
  "A20b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assemblyMirror is named in the cached spec but REST rejects it: Feature has invalid type; supported REST write feature type is missing"
  },
  "A20c": {
   "scripted": true,
   "why_not": ""
  },
  "A21a": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assembly Pattern feature: Component pattern (BTMAssemblyPatternFeature-2241) REST returned 400 Not yet supported"
  },
  "A21b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assembly Pattern feature: Component pattern (BTMAssemblyPatternFeature-2241) REST returned 400 Not yet supported"
  },
  "A21c": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assembly Pattern feature: Component pattern (BTMAssemblyPatternFeature-2241) REST returned 400 Not yet supported"
  },
  "A22a": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assembly Pattern feature: Component pattern (BTMAssemblyPatternFeature-2241) REST returned 400 Not yet supported"
  },
  "A22b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "assembly Pattern feature: Component pattern (BTMAssemblyPatternFeature-2241) REST returned 400 Not yet supported"
  },
  "A23a": {
   "scripted": true,

@@ -646,5 +646,45 @@
  "S13d": {
   "scripted": false,
   "why_not": "no Creo.JS function for this design yet: write S13d in creo_recipes.creojs, or make s13d.prt by hand from its steps and run the builder again"
+ },
+ "V01a": {
+  "scripted": false,
+  "why_not": "needs p01a.prt from the trail run"
+ },
+ "V01b": {
+  "scripted": false,
+  "why_not": "needs p01a.prt from the trail run"
+ },
+ "V02a": {
+  "scripted": false,
+  "why_not": "needs p03a.prt from the trail run"
+ },
+ "V02b": {
+  "scripted": false,
+  "why_not": "needs p03a.prt from the trail run"
+ },
+ "V03a": {
+  "scripted": false,
+  "why_not": "needs p03a.prt from the trail run"
+ },
+ "V03b": {
+  "scripted": false,
+  "why_not": "needs p03a.prt from the trail run"
+ },
+ "V04a": {
+  "scripted": false,
+  "why_not": "needs p04a.prt from the trail run"
+ },
+ "V04b": {
+  "scripted": false,
+  "why_not": "needs p05a.prt from the trail run"
+ },
+ "V05a": {
+  "scripted": false,
+  "why_not": "needs p04a.prt from the trail run"
+ },
+ "V05b": {
+  "scripted": false,
+  "why_not": "needs p05a.prt from the trail run"
  }
 }

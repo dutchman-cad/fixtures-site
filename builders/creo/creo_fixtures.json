@@ -1,6 +1,6 @@
 {
  "app": "Creo",
- "builder": "2026.12.21.1",
+ "builder": "2026.12.22.1",
  "creo_tools": [
   [
    "Planes XY · XZ · YZ (coordinates as written)",
@@ -18479,6 +18479,713 @@
    "twin_change": "Start again from a and change ONLY DTM1's offset to 20 mm. Save R03e.",
    "twin_of": "R03a",
    "why_not": "extrude name, suppression and datum offset edits are made by hand in Creo; the builder records them as controlled saves"
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      14
+     ]
+    ],
+    "faces": [
+     6
+    ],
+    "volume": 8400
+   },
+   "file": "v01a.prt",
+   "id": "V01a",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "dimension",
+      "change": "extrude depth 10 to 14 mm",
+      "feature": "PROTRUSION",
+      "from": 10,
+      "source": "P01a",
+      "to": 14,
+      "volume_formula": "20*30*14"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v01a.step",
+   "steps": "The builder copies P01a and changes only the extrude depth: a 14 mm, b 17.5 mm. Answers cadmpeg open item DE-52.",
+   "template": "mmns_part_solid_abs",
+   "title": "Extrude depth, second and third value",
+   "twin_change": "extrude depth 10 to 14 mm",
+   "variant": {
+    "action": "dimension",
+    "change": "extrude depth 10 to 14 mm",
+    "feature": "PROTRUSION",
+    "from": 10,
+    "source": "P01a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 6000
+    },
+    "source_file": "p01a.prt",
+    "to": 14,
+    "volume_formula": "20*30*14"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      17.5
+     ]
+    ],
+    "faces": [
+     6
+    ],
+    "volume": 10500
+   },
+   "file": "v01b.prt",
+   "id": "V01b",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "dimension",
+      "change": "extrude depth 10 to 17.5 mm",
+      "feature": "PROTRUSION",
+      "from": 10,
+      "source": "P01a",
+      "to": 17.5,
+      "volume_formula": "20*30*17.5"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v01b.step",
+   "steps": "The builder copies P01a and changes only the extrude depth: a 14 mm, b 17.5 mm. Answers cadmpeg open item DE-52.",
+   "template": "mmns_part_solid_abs",
+   "title": "Extrude depth, second and third value",
+   "twin_change": "extrude depth 10 to 17.5 mm",
+   "variant": {
+    "action": "dimension",
+    "change": "extrude depth 10 to 17.5 mm",
+    "feature": "PROTRUSION",
+    "from": 10,
+    "source": "P01a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 6000
+    },
+    "source_file": "p01a.prt",
+    "to": 17.5,
+    "volume_formula": "20*30*17.5"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "center_shift": {
+     "axis": "x",
+     "distance": 0.10149622667563156
+    },
+    "faces": [
+     7,
+     8
+    ],
+    "volume": 5803.650459150638
+   },
+   "file": "v02a.prt",
+   "id": "V02a",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "move",
+      "center_formula": "hole volume*3/part volume, away from the hole",
+      "change": "hole moved 3 mm along X",
+      "feature": "HOLE",
+      "from": 0,
+      "same_volume": true,
+      "source": "P03a",
+      "to": 3,
+      "volume_formula": "20*30*10 - pi*2.5^2*10"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v02a.step",
+   "steps": "The builder copies P03a and changes only one hole placement dimension: a 3 mm along X, b 4 mm along Y. Answers cadmpeg open item DE-55.",
+   "template": "mmns_part_solid_abs",
+   "title": "Hole moved along each placement direction",
+   "twin_change": "hole moved 3 mm along X",
+   "variant": {
+    "action": "move",
+    "center_formula": "hole volume*3/part volume, away from the hole",
+    "change": "hole moved 3 mm along X",
+    "feature": "HOLE",
+    "from": 0,
+    "same_volume": true,
+    "source": "P03a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5803.65
+    },
+    "source_file": "p03a.prt",
+    "to": 3,
+    "volume_formula": "20*30*10 - pi*2.5^2*10"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "center_shift": {
+     "axis": "y",
+     "distance": 0.13532830223417538
+    },
+    "faces": [
+     7,
+     8
+    ],
+    "volume": 5803.650459150638
+   },
+   "file": "v02b.prt",
+   "id": "V02b",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "move",
+      "center_formula": "hole volume*4/part volume, away from the hole",
+      "change": "hole moved 4 mm along Y",
+      "feature": "HOLE",
+      "from": 0,
+      "same_volume": true,
+      "source": "P03a",
+      "to": 4,
+      "volume_formula": "20*30*10 - pi*2.5^2*10"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v02b.step",
+   "steps": "The builder copies P03a and changes only one hole placement dimension: a 3 mm along X, b 4 mm along Y. Answers cadmpeg open item DE-55.",
+   "template": "mmns_part_solid_abs",
+   "title": "Hole moved along each placement direction",
+   "twin_change": "hole moved 4 mm along Y",
+   "variant": {
+    "action": "move",
+    "center_formula": "hole volume*4/part volume, away from the hole",
+    "change": "hole moved 4 mm along Y",
+    "feature": "HOLE",
+    "from": 0,
+    "same_volume": true,
+    "source": "P03a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5803.65
+    },
+    "source_file": "p03a.prt",
+    "to": 4,
+    "volume_formula": "20*30*10 - pi*2.5^2*10"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "faces": [
+     6
+    ],
+    "volume": 6000
+   },
+   "file": "v03a.prt",
+   "id": "V03a",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "suppress",
+      "change": "hole suppressed",
+      "feature": "HOLE",
+      "source": "P03a",
+      "volume_formula": "20*30*10"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v03a.step",
+   "steps": "The builder copies P03a. a: it suppresses the hole and leaves it in the tree. b: it suppresses the hole, regenerates, then resumes it. Answers cadmpeg open item DE-56.",
+   "template": "mmns_part_solid_abs",
+   "title": "Hole suppressed, and suppressed then resumed",
+   "twin_change": "hole suppressed",
+   "variant": {
+    "action": "suppress",
+    "change": "hole suppressed",
+    "feature": "HOLE",
+    "source": "P03a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5803.65
+    },
+    "source_file": "p03a.prt",
+    "volume_formula": "20*30*10"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "faces": [
+     7,
+     8
+    ],
+    "volume": 5803.650459150638
+   },
+   "file": "v03b.prt",
+   "id": "V03b",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "suppress_resume",
+      "between_volume": 6000,
+      "change": "hole suppressed, then resumed",
+      "feature": "HOLE",
+      "same_volume": true,
+      "source": "P03a",
+      "volume_formula": "20*30*10 - pi*2.5^2*10"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v03b.step",
+   "steps": "The builder copies P03a. a: it suppresses the hole and leaves it in the tree. b: it suppresses the hole, regenerates, then resumes it. Answers cadmpeg open item DE-56.",
+   "template": "mmns_part_solid_abs",
+   "title": "Hole suppressed, and suppressed then resumed",
+   "twin_change": "hole suppressed, then resumed",
+   "variant": {
+    "action": "suppress_resume",
+    "between_volume": 6000,
+    "change": "hole suppressed, then resumed",
+    "feature": "HOLE",
+    "same_volume": true,
+    "source": "P03a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5803.65
+    },
+    "source_file": "p03a.prt",
+    "volume_formula": "20*30*10 - pi*2.5^2*10"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "faces": [
+     7
+    ],
+    "volume": 5965.663706143591
+   },
+   "file": "v04a.prt",
+   "id": "V04a",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "dimension",
+      "change": "round radius 2 to 4 mm",
+      "feature": "ROUND",
+      "from": 2,
+      "source": "P04a",
+      "to": 4,
+      "volume_formula": "20*30*10 - (4^2 - pi*4^2/4)*10"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v04a.step",
+   "steps": "a: the builder copies P04a and changes only the round radius to 4 mm. b: it copies P05a and changes only the chamfer distance to 2 mm. Answers cadmpeg open items DE-40 and DE-53.",
+   "template": "mmns_part_solid_abs",
+   "title": "Round radius and chamfer distance, another value",
+   "twin_change": "round radius 2 to 4 mm",
+   "variant": {
+    "action": "dimension",
+    "change": "round radius 2 to 4 mm",
+    "feature": "ROUND",
+    "from": 2,
+    "source": "P04a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5991.42
+    },
+    "source_file": "p04a.prt",
+    "to": 4,
+    "volume_formula": "20*30*10 - (4^2 - pi*4^2/4)*10"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "faces": [
+     7
+    ],
+    "volume": 5960
+   },
+   "file": "v04b.prt",
+   "id": "V04b",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "dimension",
+      "change": "chamfer distance 1 to 2 mm",
+      "feature": "CHAMFER",
+      "from": 1,
+      "source": "P05a",
+      "to": 2,
+      "volume_formula": "20*30*10 - 2^2/2*20"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v04b.step",
+   "steps": "a: the builder copies P04a and changes only the round radius to 4 mm. b: it copies P05a and changes only the chamfer distance to 2 mm. Answers cadmpeg open items DE-40 and DE-53.",
+   "template": "mmns_part_solid_abs",
+   "title": "Round radius and chamfer distance, another value",
+   "twin_change": "chamfer distance 1 to 2 mm",
+   "variant": {
+    "action": "dimension",
+    "change": "chamfer distance 1 to 2 mm",
+    "feature": "CHAMFER",
+    "from": 1,
+    "source": "P05a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5990
+    },
+    "source_file": "p05a.prt",
+    "to": 2,
+    "volume_formula": "20*30*10 - 2^2/2*20"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "faces": [
+     6
+    ],
+    "volume": 6000
+   },
+   "file": "v05a.prt",
+   "id": "V05a",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "suppress",
+      "change": "round suppressed",
+      "feature": "ROUND",
+      "source": "P04a",
+      "volume_formula": "20*30*10"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v05a.step",
+   "steps": "a: the builder copies P04a and suppresses the round. b: it copies P05a and suppresses the chamfer. Both stay in the tree, and the block shows the edge they replaced. Answers cadmpeg open items DE-41 and DE-53.",
+   "template": "mmns_part_solid_abs",
+   "title": "Round and chamfer suppressed",
+   "twin_change": "round suppressed",
+   "variant": {
+    "action": "suppress",
+    "change": "round suppressed",
+    "feature": "ROUND",
+    "source": "P04a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5991.42
+    },
+    "source_file": "p04a.prt",
+    "volume_formula": "20*30*10"
+   },
+   "why_not": ""
+  },
+  {
+   "expect": {
+    "bbox": [
+     [
+      -10,
+      -15,
+      0
+     ],
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    "faces": [
+     6
+    ],
+    "volume": 6000
+   },
+   "file": "v05b.prt",
+   "id": "V05b",
+   "kind": "part",
+   "ops": [
+    {
+     "app": "creo",
+     "op": "controlled_variant",
+     "params": {
+      "action": "suppress",
+      "change": "chamfer suppressed",
+      "feature": "CHAMFER",
+      "source": "P05a",
+      "volume_formula": "20*30*10"
+     },
+     "type": "app_specific"
+    }
+   ],
+   "step": "v05b.step",
+   "steps": "a: the builder copies P04a and suppresses the round. b: it copies P05a and suppresses the chamfer. Both stay in the tree, and the block shows the edge they replaced. Answers cadmpeg open items DE-41 and DE-53.",
+   "template": "mmns_part_solid_abs",
+   "title": "Round and chamfer suppressed",
+   "twin_change": "chamfer suppressed",
+   "variant": {
+    "action": "suppress",
+    "change": "chamfer suppressed",
+    "feature": "CHAMFER",
+    "source": "P05a",
+    "source_expect": {
+     "bbox": [
+      [
+       -10,
+       -15,
+       0
+      ],
+      [
+       10,
+       15,
+       10
+      ]
+     ],
+     "volume": 5990
+    },
+    "source_file": "p05a.prt",
+    "volume_formula": "20*30*10"
+   },
+   "why_not": ""
   }
  ],
  "how": "Make the Inventor part, sheet-metal, and assembly recipes above (P, S, and A IDs, except those marked Inventor only) with the Creo tools below, and save them as p01a.prt, s02b.prt, a02a.asm. Start from the millimeter templates (mmns_part_solid_abs, mmns_part_sheetmetal_abs, and mmns_asm_design_abs; untick Use default template to pick them). Creo keeps names in lower case and numbers each save (p01a.prt.3): that's fine, send the newest one. For a twin, open its a file, File → Save As → Save a Copy under the twin's name, then open the copy and make the one change. Each release is its own set, since a newer release's files don't open in an older one. Make each file fresh in this release: start a new part there, don't open and re-save a file from another release. Derive twins from this release's own base, as usual. Check the extrude/thickness arrow points to +Z (toward you from FRONT); flip it if not. Same rules: one change per twin, every twin from a, fully constrained sketches. If a step has no exact match, use the closest tool and write what you did on the card.",
@@ -18664,6 +19371,18 @@
    "R03c",
    "R03d",
    "R03e"
+  ],
+  [
+   "V01a",
+   "V01b",
+   "V02a",
+   "V02b",
+   "V03a",
+   "V03b",
+   "V04a",
+   "V04b",
+   "V05a",
+   "V05b"
   ]
  ],
  "source": "Recipe booklet (recipes.html), Creo section, and expect.json, the answer key",

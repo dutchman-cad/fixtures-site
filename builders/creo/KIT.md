@@ -10,7 +10,7 @@ Everything runs inside Creo: no PowerShell, no terminal, nothing to install.
 
 | File | What it is | Yours to edit? |
 |---|---|---|
-| `creo_fixtures.json` | <!-- builder-counts -->Every Creo design (162, in 10 parts)<!-- /builder-counts -->: file name, template, booklet steps, the Creo tools, the expected values, and for a twin the one number that changes | no (generated) |
+| `creo_fixtures.json` | <!-- builder-counts -->Every Creo design (172, in 11 parts)<!-- /builder-counts -->: file name, template, booklet steps, the Creo tools, the expected values, and for a twin the one number that changes | no (generated) |
 | `build_creo.html` | The builder: a Creo.JS page that checks your setup once, makes or opens each design, checks it against the answer key, blanks personal parameters, saves, exports STEP, writes `results.json` and `FixtureBuilder.log`, and makes the zip for us | no (generated) |
 | `creo_recipes.creojs` | One function per design. This is where your code goes | **yes** |
 | `pack_creo.ps1` | Optional: the same zip from Windows PowerShell, only if the page can't save files on your PC | no (generated) |
@@ -21,7 +21,7 @@ its expected values; `creo_fixtures.json` carries both, so you need nothing else
 
 ## Run it
 
-The kit is <!-- builder-counts -->split into 10 parts of about 20<!-- /builder-counts --> designs each. Run one part, send its zip, then run the next. A short
+The kit is <!-- builder-counts -->split into 11 parts of about 20<!-- /builder-counts --> designs each. Run one part, send its zip, then run the next. A short
 run loses little if Creo or the PC stops, and you never have to start over.
 
 1. Make a new, empty folder outside your user folder: `C:\Users\Public\FixtureOut\creo-1`. Creo writes the folder
@@ -31,11 +31,11 @@ run loses little if Creo or the PC stops, and you never have to start over.
    (we don't ship PTC's files).
 3. Start Creo. **File → Manage Session → Select Working Directory**, and pick that folder.
 4. Open `build_creo.html` in Creo's browser, the way you open your other Creo.JS pages.
-5. Type your Creo release (for example `10.0.3.0`). **Run** shows the next part to do (<!-- builder-counts -->`Part 1 of 10: P01a to …`<!-- /builder-counts -->).
+5. Type your Creo release (for example `10.0.3.0`). **Run** shows the next part to do (<!-- builder-counts -->`Part 1 of 11: P01a to …`<!-- /builder-counts -->).
    Click **Run** and leave Creo alone until the line under the buttons changes.
 6. Under **Make the zip**, click the file picker, choose the working folder (all of it), and click **Make the
    zip**. When Creo asks where to save it, pick your **Desktop**.
-7. The page says <!-- builder-counts -->`Attach this file in the DM to Dutchy: Creo-10.0.3.0-…-part-1-of-10.zip`<!-- /builder-counts -->. Attach that file in a
+7. The page says <!-- builder-counts -->`Attach this file in the DM to Dutchy: Creo-10.0.3.0-…-part-1-of-11.zip`<!-- /builder-counts -->. Attach that file in a
    Discord direct message to **Dutchy**, and say which Creo release you used. Then run the next part.
 
 The page remembers which parts are done (in Creo's browser, so a reset PC starts again at part 1). To run only some
@@ -70,7 +70,8 @@ In booklet order, for each design in `creo_fixtures.json`:
 3. **A twin with one number changed:** otherwise, if the design's `single_change` is set (P01b: the extrude depth
    10 → 12) and its base was built in this run or is in the folder, it copies the base and changes the one dimension whose value is
    `from` (it refuses when none or several match).
-4. Otherwise the design is `not_scripted`, with the reason, never skipped silently.
+4. **A small changed copy (V01 to V05):** it copies the source part from the folder and makes the one change (see the end of this page).
+5. Otherwise the design is `not_scripted`, with the reason, never skipped silently.
 
 Then it checks a part against the answer key: volume within 1e-4 (relative) and bounding box within 0.01 mm,
 where the key has them. An assembly from A11 on is checked against its entry in the answer key's `assemblies`
@@ -90,8 +91,9 @@ Creo cannot make (A19c, A23b) is `not_scripted` with that reason. Then it blanks
 
 `results.json` rows: <!-- builder-counts -->`{"id": "P01a", "status": "ok" | "failed" | "not_scripted", "error": "<Creo's exact error
 text>", "files": ["p01a.prt", "p01a.step"], "app": "Creo", "version": "10.0.3.0", "build": "", "builder":
-"<builder version>", "part": "1/10", "seconds": 1.2, "made": "scripted" | "opened" | "twin of P01a", "measured":
-{...}}`<!-- /builder-counts -->. File names only, never a path.
+"<builder version>", "part": "1/11", "seconds": 1.2, "made": "scripted" | "opened" | "twin of P01a", "measured":
+{...}}`<!-- /builder-counts -->. V designs add `"source": "p01a.prt"` and `"change": "extrude depth 10 to 14 mm"`.
+File names only, never a path.
 
 ## Writing a design function
 
@@ -222,3 +224,41 @@ The generic route places fixed components at the answer key's millimeter transla
 A11–A26 have placement keys. A12, A13, A15, A17 and A25 require p02a.prt, which the trail set cannot yet make; they stay listed with that reason and can run after that part is made by hand. A01–A10 lack instance answer keys and stay blocked. A19c and A23b retain their Creo capability blockers. Suppressed instances currently report not scripted. Other keyed designs build fixed geometry from existing parts, subject to these limitations and the existing checks.
 
 `AssembleComponent` is covered by the probe. `pfcMatrix3D.Set`, `pfcTransform3D.Create`, `pfcComponentConstraint.Create(ASM_CONSTRAINT_FIX)`, `pfcComponentConstraints.Append` and `SetConstraints` are unconfirmed on a real Creo installation. The probe's builder_api inventory includes the new method names, including Set and Append. The placement/fix route needs real Creo verification before relying on it. PTC's public pfc reference was unavailable from the build environment; no vendor code is included.
+
+## Small changed copies (V01 to V05)
+
+The builder can copy a part you already have, make one change, check it and save it under its own name. Your part is not changed.
+
+1. Put `p01a.prt`, `p03a.prt`, `p04a.prt` and `p05a.prt` from the trail run in one working folder with `build_creo.html` and your own `creojs.js`.
+2. In Creo, select that folder with **File → Manage Session → Select Working Directory**, then open `build_creo.html` in Creo's browser.
+3. In **Only these designs**, type `V01a V01b V02a V02b V03a V03b V04a V04b V05a V05b`, or only the ones you want. Click **Run**.
+4. Make the zip and send it. A missing part only skips its own copies: `needs p03a.prt from the trail run`.
+
+| Copy | Made from | The one change | Volume (mm³) | Faces | cadmpeg open item |
+|---|---|---|---|---|---|
+| V01a | P01a | extrude depth 10 to 14 mm | 20·30·14 = 8400 | 6 | DE-52 |
+| V01b | P01a | extrude depth 10 to 17.5 mm | 20·30·17.5 = 10500 | 6 | DE-52 |
+| V02a | P03a | hole moved 3 mm along X | 6000 − π·2.5²·10 = 5803.65, as P03a | 7 or 8 | DE-55 |
+| V02b | P03a | hole moved 4 mm along Y | 5803.65, as P03a | 7 or 8 | DE-55 |
+| V03a | P03a | hole suppressed | 6000 | 6 | DE-56 |
+| V03b | P03a | hole suppressed, then resumed | 5803.65, as P03a | 7 or 8 | DE-56 |
+| V04a | P04a | round radius 2 to 4 mm | 6000 − (4² − π·4²/4)·10 = 5965.66 | 7 | DE-40, DE-53 |
+| V04b | P05a | chamfer distance 1 to 2 mm | 6000 − 2²/2·20 = 5960 | 7 | DE-53 |
+| V05a | P04a | round suppressed | 6000 | 6 | DE-41, DE-53 |
+| V05b | P05a | chamfer suppressed | 6000 | 6 | DE-53 |
+
+A round hole counts as one face, or as two if Creo splits the cylinder in halves. Every copy except V03a, V05a and V05b must also have as many faces as its source.
+
+The builder finds a dimension by its feature and its present value. If none or several match, it stops that copy and lists the feature's dimensions. It never guesses. A copy with the same volume as its source fails with `the change did nothing`. V02 and V03b keep the volume on purpose: V02 is checked by its center of gravity, which moves 0.1015 mm (a) or 0.1353 mm (b) away from the hole, and V03b is measured once while the hole is suppressed.
+
+**V02 tries both hole offsets.** In P03a the hole is 0 mm from both reference planes, so the value alone cannot tell them apart. The builder changes one at a time in the copy, keeps the one that moves the center of gravity along the wanted axis, and sets the other back to 0. If neither fits, it stops with the list of dimensions. Send that list: it has the names we need.
+
+`results.json` and the log give each copy's source part and its change, also for a copy that was skipped or failed.
+
+Calls the probe has made on a real Creo: `CopyAndRetrieve`, `Save`, `GetMassProperty` (volume), `ExportIntf3D`, and `ListFeaturesByType` without a feature type. Still unproven on a real Creo for these copies:
+
+- finding things: `RetrieveModel`, `ListFeaturesByType` with a feature type, `Feature.ListSubItems`, `Dimension.Symbol`, `ListItems` for faces;
+- changing things: setting `Dimension.DimValue`, `Solid.Regenerate`, `Feature.CreateSuppressOp`, `Feature.CreateResumeOp`, `pfcFeatureOperations`, `Solid.ExecuteFeatureOps`;
+- checking things: `Feature.Status`, `MassProperty.GravityCenter`, `GeomOutline`.
+
+No copy needs a new feature or a new edge pick. The probe's `builder_api` check now looks up the new method names.

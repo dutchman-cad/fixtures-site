@@ -25,8 +25,8 @@
   },
   "onshape": {
     "designs": 228,
-    "scripted": 211,
-    "not_yet": 17,
+    "scripted": 202,
+    "not_yet": 26,
     "live": {}
   },
   "solidedge": {
@@ -3253,9 +3253,9 @@
     }
   },
   "creo": {
-    "designs": 162,
+    "designs": 172,
     "scripted": 0,
-    "not_yet": 162,
+    "not_yet": 172,
     "live": {}
   },
   "catia": {
