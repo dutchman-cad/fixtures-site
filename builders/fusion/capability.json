@@ -952,8 +952,8 @@
   "why_not": ""
  },
  "F34a": {
-  "scripted": false,
-  "why_not": "Two-sided or symmetric non-distance extrudes are not implemented"
+  "scripted": true,
+  "why_not": ""
  },
  "F35a": {
   "scripted": true,
@@ -1332,6 +1332,10 @@
   "why_not": ""
  },
  "F70b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "F71a": {
   "scripted": true,
   "why_not": ""
  },
