@@ -37,11 +37,11 @@
  },
  "A04a": {
   "scripted": false,
-  "why_not": "constraint angle: The authorized closed-limit REVOLUTE mate uses minimumRotation and maximumRotation, but A04 specifies only two face selectors and an angle: no shared axis origin or direction is supplied. expect.json also has no A04a/b assembly transform answer key for the required 1e-6 rad read-back. Supply that axis and key before scripting; an angle alone leaves five degrees of freedom"
+  "why_not": "constraint angle: The authorized closed-limit REVOLUTE mate uses limitAxialZMin and limitAxialZMax, but A04 specifies only two face selectors and an angle: no shared axis origin or direction is supplied. expect.json also has no A04a/b assembly transform answer key for the required 1e-6 rad read-back. Supply that axis and key before scripting; an angle alone leaves five degrees of freedom"
  },
  "A04b": {
   "scripted": false,
-  "why_not": "constraint angle: The authorized closed-limit REVOLUTE mate uses minimumRotation and maximumRotation, but A04 specifies only two face selectors and an angle: no shared axis origin or direction is supplied. expect.json also has no A04a/b assembly transform answer key for the required 1e-6 rad read-back. Supply that axis and key before scripting; an angle alone leaves five degrees of freedom"
+  "why_not": "constraint angle: The authorized closed-limit REVOLUTE mate uses limitAxialZMin and limitAxialZMax, but A04 specifies only two face selectors and an angle: no shared axis origin or direction is supplied. expect.json also has no A04a/b assembly transform answer key for the required 1e-6 rad read-back. Supply that axis and key before scripting; an angle alone leaves five degrees of freedom"
  },
  "A05a": {
   "scripted": true,

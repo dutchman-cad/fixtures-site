@@ -1,12 +1,13 @@
 Attribute VB_Name = "TempProbe"
 Option Explicit
-' TempProbe 2026.12.22.1. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\TempProbe.swp, File > Import File, pick
-' this .bas, click inside main and press Run.
+' TempProbe 2026.12.22.4. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\TempProbe.swp, File > Import File, pick
+' this .bas. SolidWorks also makes an empty module of its own: open the one with this long text, click inside main, press Run.
 ' It makes one new part (a 10 mm block), saves it as C:\cadmpeg-repro\probe\TempProbe.SLDPRT, closes it, reads the saved file
 ' back (compressed parts included) and says PASS or FAIL. It opens, changes and deletes nothing else.
 Private Const PROBE_FOLDER As String = "C:\cadmpeg-repro\probe"
 Private Const PROBE_FILE As String = "C:\cadmpeg-repro\probe\TempProbe.SLDPRT"
 Private Const PROBE_RESULT As String = "C:\cadmpeg-repro\probe\TempProbe-result.txt"
+Private Const NAME_NOTE As String = "Your Windows user name is NOT checked, and SolidWorks writes it into the file (last saved by). If it says who you are, do not publish the file."
 Private app As Object
 ' PDF decode and inflate (in VBA, 2026.12.02.1): the deflate stream, its reading position and bit buffer, the output, and the two Huffman codes.
 Private zlibIn() As Byte
@@ -24,23 +25,26 @@ Private zlibDistCount(0 To 15) As Long
 Private zlibDistSym(0 To 29) As Long
 
 Public Sub main()
-    Dim problem As String, reason As String, verdict As String, temp As String, revision As String, channel As Integer
+    Dim problem As String, templates As String, icon As Long, reason As String, verdict As String, temp As String, revision As String, channel As Integer
     On Error GoTo Failed
     Set app = Application.SldWorks
     revision = CStr(app.RevisionNumber())
     MakeFolder "C:\cadmpeg-repro"
     MakeFolder PROBE_FOLDER
+    templates = TemplateNotes()
     problem = SaveProbe()
     If Len(problem) > 0 Then
         verdict = "FAIL: the probe part was not made (" & problem & ")."
     Else
         reason = NativeFileReason(PROBE_FILE)
         If Len(reason) = 0 Then
-            verdict = "PASS: no personal path in the saved part"
+            verdict = "PASS: no personal path in the saved part" & vbCrLf & vbCrLf & NAME_NOTE
         Else
             verdict = "FAIL: the saved part holds " & reason & ". Do not upload files saved this way."
+            If Len(templates) = 0 Then verdict = verdict & " Your default templates hold none."
         End If
     End If
+    verdict = verdict & templates
     temp = LCase$(Replace(Environ$("TEMP"), "/", "\"))
     If Right$(temp, 1) = "\" Then temp = Left$(temp, Len(temp) - 1)
     If temp = "c:\cadmpeg-repro\tmp" Then
@@ -48,18 +52,37 @@ Public Sub main()
     Else
         verdict = verdict & vbCrLf & vbCrLf & "TEMP does NOT point at C:\cadmpeg-repro\tmp: close SolidWorks and start it with Start-SolidWorks-Clean.cmd."
     End If
-    verdict = verdict & vbCrLf & "TempProbe 2026.12.22.1, SolidWorks revision " & revision
+    verdict = verdict & vbCrLf & "TempProbe 2026.12.22.4, SolidWorks revision " & revision
     On Error Resume Next
     channel = FreeFile
     Open PROBE_RESULT For Output As #channel
     Print #channel, verdict
     Close #channel
     On Error GoTo 0
-    MsgBox verdict, vbInformation, "TempProbe"
+    icon = vbInformation
+    If Left$(verdict, 4) = "FAIL" Or InStr(verdict, "NOT point") > 0 Then icon = vbExclamation
+    MsgBox verdict, icon, "TempProbe"
     Exit Sub
 Failed:
-    MsgBox "FAIL: TempProbe stopped with error " & CStr(Err.Number) & ". Nothing was checked." & vbCrLf & "TempProbe 2026.12.22.1", vbExclamation, "TempProbe"
+    MsgBox "FAIL: TempProbe stopped with error " & CStr(Err.Number) & ". Nothing was checked." & vbCrLf & "TempProbe 2026.12.22.4", vbExclamation, "TempProbe"
 End Sub
+
+Private Function TemplateNotes() As String
+    ' One line for each default template that holds a personal path: every new file made from it inherits the path.
+    ' It names the kind of template, never the path. The templates are only read.
+    Dim i As Long, path As String, reason As String, notes As String
+    On Error Resume Next
+    For i = 8 To 10
+        path = "": reason = ""
+        path = CStr(app.GetUserPreferenceStringValue(i))
+        If Len(path) > 0 Then
+            If Len(Dir$(path)) > 0 Then reason = NativeFileReason(path)
+            If Len(reason) > 0 Then notes = notes & vbCrLf & vbCrLf & "Your default " & Choose(i - 7, "part", "assembly", "drawing") & " template holds " & reason & ". New files made from it inherit that."
+        End If
+    Next i
+    Err.Clear
+    TemplateNotes = notes
+End Function
 
 Private Sub MakeFolder(ByVal path As String)
     On Error Resume Next

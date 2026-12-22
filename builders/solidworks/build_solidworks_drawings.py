@@ -130,7 +130,7 @@ LAST_ZIP = []
 LAST_FINISH = []
 LAST_FOLDER = []
 LAST_SEND = []
-BUILDER_VERSION = '2026.12.22.1'
+BUILDER_VERSION = '2026.12.22.4'
 BUDGET_SECONDS = 120
 sw_major = 26
 api_inputs = ''
@@ -2428,7 +2428,7 @@ def native_gate(folder):
                 native_failed.append(path.name)
                 log_line(folder, 'personal path scan', 'FAIL: %s holds %s. Private only, not publishable.' % (path.name, reason))
     if not native_failed:
-        log_line(folder, 'personal path scan', 'PASS: no personal path in the saved SolidWorks files')
+        log_line(folder, 'personal path scan', 'PASS: no personal path in the saved SolidWorks files (the Windows user name is not checked, and SolidWorks writes it into them)')
         return True
     (pathlib.Path(folder) / NATIVE_FAIL_FILE).write_text('The saved SolidWorks files hold a personal path: private only, not publishable.\n', encoding='ascii')
     (pathlib.Path(folder) / 'manifest.json').write_text('{"private_only":true}', encoding='ascii')

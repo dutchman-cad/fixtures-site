@@ -1,8 +1,8 @@
 Attribute VB_Name = "FixtureBuilder"
 Option Explicit
 ' SolidWorks 2018+. Tools > Macro > New, import this .bas, run main.
-' Fixture Builder version 2026.12.22.1 (sheet metal, expect.json checks, round 5).
-Private Const BUILDER_VERSION As String = "2026.12.22.1"
+' Fixture Builder version 2026.12.22.4 (sheet metal, expect.json checks, round 5).
+Private Const BUILDER_VERSION As String = "2026.12.22.4"
 ' The neutral value written into the summary fields SolidWorks lets a macro set (author, saved-by) before each save.
 Private Const NEUTRAL_VALUE As String = "Fixture Builder"
 ' No PowerShell, no terminal: the zip is written by the macro itself.
@@ -5397,7 +5397,7 @@ Private Function NativeGate(ByVal folder As String) As Boolean
     BudgetCheck
 5398     NativeFolderScan fs, fs.GetFolder(folder), folder
 5399     If nativeFailed = 0 Then
-5400         AppendLog folder, "setup", "personal path scan", 0, 0, "PASS: no personal path in the saved SolidWorks files"
+5400         AppendLog folder, "setup", "personal path scan", 0, 0, "PASS: no personal path in the saved SolidWorks files (the Windows user name is not checked, and SolidWorks writes it into them)"
 5401         NativeGate = True
 5402         Exit Function
     End If
