@@ -13,7 +13,10 @@
  "matches": true,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "extrude, to a shape",
+  "index": 4
+ },
  "reason": {
   "code": "unclassified",
   "owner": "unclassified",
@@ -24,7 +27,7 @@
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F67b-fusion",
  "downloads": [],
- "generated": "2026-12-22T01:30:18+00:00",
+ "generated": "2026-12-22T01:44:49+00:00",
  "measured_at": "2026-12-22T00:22:44.784292Z",
  "dutchman": "0.6.2",
  "solidcraft": "0.52.0"
