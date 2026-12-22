@@ -766,8 +766,8 @@
   "why_not": "Solid Edge 2026: Threads.Add and AddEx return E_INVALIDARG on an outside cylinder for every face, edge and array form tried, with the thread size, diameter and depth loaded and read back. Unblock: find an argument form that makes a Thread feature."
  },
  "P17c": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: not run by this builder yet. The route makes an M6 tapped Hole (probe only); the recipe asks for a thread on the inner face. Unblock: a builder run, and a decision that a tapped Hole meets the recipe."
+  "scripted": true,
+  "why_not": ""
  },
  "P17d": {
   "scripted": false,
