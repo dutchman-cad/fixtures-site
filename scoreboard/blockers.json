@@ -600,9 +600,9 @@
   },
   "fusion": {
    "name": "Fusion",
-   "cells": 426,
-   "full": 246,
-   "stopped": 180,
+   "cells": 428,
+   "full": 247,
+   "stopped": 181,
    "blockers": [
     {
      "rank": 1,
@@ -961,6 +961,31 @@
     },
     {
      "rank": 12,
+     "code": "sc-replay-shape",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body shape differs",
+     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "P33a",
+       "cell": "cells/P33a/fusion.json",
+       "page": "#c-P33a-fusion"
+      },
+      {
+       "recipe": "E03d",
+       "cell": "cells/E03d/fusion.json",
+       "page": "#c-E03d-fusion"
+      },
+      {
+       "recipe": "F42a",
+       "cell": "cells/F42a/fusion.json",
+       "page": "#c-F42a-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 13,
      "code": "undecoded-pattern",
      "owner": "cadmpeg decode",
      "title": "Repeat not decoded",
@@ -985,7 +1010,7 @@
      ]
     },
     {
-     "rank": 13,
+     "rank": 14,
      "code": "extrude-cylinder-end",
      "owner": "Dutchman mapping",
      "title": "Extrude to cylinder not supported",
@@ -1005,7 +1030,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 15,
      "code": "revolve-to-plane",
      "owner": "Dutchman mapping",
      "title": "Revolve to plane not supported",
@@ -1025,7 +1050,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 16,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -1045,7 +1070,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 17,
      "code": "sc-refused-fillet",
      "owner": "SolidCraft",
      "title": "SolidCraft: fillet does not fit",
@@ -1065,7 +1090,7 @@
      ]
     },
     {
-     "rank": 17,
+     "rank": 18,
      "code": "sc-refused-thread",
      "owner": "SolidCraft",
      "title": "SolidCraft: thread start unclear",
@@ -1085,7 +1110,7 @@
      ]
     },
     {
-     "rank": 18,
+     "rank": 19,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -1101,26 +1126,6 @@
        "recipe": "F44b",
        "cell": "cells/F44b/fusion.json",
        "page": "#c-F44b-fusion"
-      }
-     ]
-    },
-    {
-     "rank": 19,
-     "code": "sc-replay-shape",
-     "owner": "SolidCraft",
-     "title": "Rebuilt body shape differs",
-     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "E03d",
-       "cell": "cells/E03d/fusion.json",
-       "page": "#c-E03d-fusion"
-      },
-      {
-       "recipe": "F42a",
-       "cell": "cells/F42a/fusion.json",
-       "page": "#c-F42a-fusion"
       }
      ]
     },
@@ -2589,7 +2594,7 @@
   {
    "code": "sc-replay-shape",
    "owner": "SolidCraft",
-   "cells": 10
+   "cells": 11
   },
   {
    "code": "base-feature-empty",
@@ -2742,7 +2747,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-22T20:44:51+00:00",
- "measured_at": "2026-12-22T00:22:44.784292Z",
+ "generated": "2026-12-22T22:01:38+00:00",
+ "measured_at": "2026-12-22T21:26:23.961339Z",
  "dutchman": "0.6.2"
 }

@@ -26,13 +26,13 @@
  },
  "others": [
   {
-   "app": "solidworks-2026",
+   "app": "solidworks-2021",
    "status": "Partial history",
-   "rebuilt": 6,
+   "rebuilt": 5,
    "total": 7
   },
   {
-   "app": "solidworks-2021",
+   "app": "solidworks-2026",
    "status": "Partial history",
    "rebuilt": 5,
    "total": 7
@@ -46,8 +46,8 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-A13b-solidworks",
  "downloads": [],
- "generated": "2026-12-22T20:44:51+00:00",
- "measured_at": "2026-12-22T00:22:44.784292Z",
+ "generated": "2026-12-22T22:01:38+00:00",
+ "measured_at": "2026-12-22T21:26:23.961339Z",
  "dutchman": "0.6.2",
  "solidcraft": "0.52.0"
 }

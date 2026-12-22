@@ -26,6 +26,12 @@
  },
  "others": [
   {
+   "app": "solidworks-2026",
+   "status": "Partial history",
+   "rebuilt": 3,
+   "total": 6
+  },
+  {
    "app": "solidworks-2027",
    "status": "Geometry only",
    "rebuilt": 0,
@@ -34,8 +40,8 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P20b-solidworks",
  "downloads": [],
- "generated": "2026-12-22T20:44:51+00:00",
- "measured_at": "2026-12-22T00:22:44.784292Z",
+ "generated": "2026-12-22T22:01:38+00:00",
+ "measured_at": "2026-12-22T21:26:23.961339Z",
  "dutchman": "0.6.2",
  "solidcraft": "0.52.0"
 }

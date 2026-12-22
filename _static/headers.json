@@ -3575,6 +3575,9 @@
   "/scoreboard/cells/F70b/fusion.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/F71a/fusion.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/M01a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
@@ -4971,6 +4974,9 @@
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/P32c/inventor.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P33a/fusion.json": {
    "cache-control": "public, max-age=300"
   },
   "/scoreboard/cells/P33a/inventor.json": {
