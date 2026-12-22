@@ -68,20 +68,20 @@
   "why_not": ""
  },
  "A08a": {
-  "scripted": false,
-  "why_not": "Fusion's configurations are the nearest to model states, but creating one is refused on this account (Design.createConfiguredDesign: 'Cannot create configuration top table as the user is restricted')"
+  "scripted": true,
+  "why_not": ""
  },
  "A08b": {
-  "scripted": false,
-  "why_not": "Fusion's configurations are the nearest to model states, but creating one is refused on this account (Design.createConfiguredDesign: 'Cannot create configuration top table as the user is restricted')"
+  "scripted": true,
+  "why_not": ""
  },
  "A09a": {
-  "scripted": false,
-  "why_not": "Fusion has no view representations; its configurations could hide the part, but creating one is refused on this account (Design.createConfiguredDesign: 'Cannot create configuration top table as the user is restricted')"
+  "scripted": true,
+  "why_not": ""
  },
  "A09b": {
-  "scripted": false,
-  "why_not": "Fusion has no view representations; its configurations could hide the part, but creating one is refused on this account (Design.createConfiguredDesign: 'Cannot create configuration top table as the user is restricted')"
+  "scripted": true,
+  "why_not": ""
  },
  "A10a": {
   "scripted": true,
@@ -225,15 +225,15 @@
  },
  "A23a": {
   "scripted": false,
-  "why_not": "A linked part needs Insert into Current Design from a cloud DataFile, and this builder account is a Personal-use license at its editable-file limit (10 of 10), so a cloud upload is refused or unprovable; not tested"
+  "why_not": "The build half is possible with a cloud DataFile (Document.saveAs, then Occurrences.addByInsert), but the linked result cannot be written out: ExportManager.createFusionArchiveExportOptions is documented as not supporting external references, and the recipe needs the .f3d and .f3z with the links kept"
  },
  "A23b": {
   "scripted": false,
-  "why_not": "A linked part needs Insert into Current Design from a cloud DataFile, and this builder account is a Personal-use license at its editable-file limit (10 of 10), so a cloud upload is refused or unprovable; not tested"
+  "why_not": "The build half is possible with a cloud DataFile (Document.saveAs, then Occurrences.addByInsert), but the linked result cannot be written out: ExportManager.createFusionArchiveExportOptions is documented as not supporting external references, and the recipe needs the .f3d and .f3z with the links kept"
  },
  "A23c": {
   "scripted": false,
-  "why_not": "A linked part needs Insert into Current Design from a cloud DataFile, and this builder account is a Personal-use license at its editable-file limit (10 of 10), so a cloud upload is refused or unprovable; not tested"
+  "why_not": "The build half is possible with a cloud DataFile (Document.saveAs, then Occurrences.addByInsert), but the linked result cannot be written out: ExportManager.createFusionArchiveExportOptions is documented as not supporting external references, and the recipe needs the .f3d and .f3z with the links kept"
  },
  "A24a": {
   "scripted": false,
@@ -261,11 +261,11 @@
  },
  "A26a": {
   "scripted": false,
-  "why_not": "Fusion's configurations are refused on this account (Design.createConfiguredDesign: 'Cannot create configuration top table as the user is restricted')"
+  "why_not": "A configured part placed in an assembly is always an external reference to a configured cloud design (Design.createConfiguredDesign makes the table on a paid license), and ExportManager.createFusionArchiveExportOptions is documented as not supporting external references"
  },
  "A26b": {
   "scripted": false,
-  "why_not": "Fusion's configurations are refused on this account (Design.createConfiguredDesign: 'Cannot create configuration top table as the user is restricted')"
+  "why_not": "A configured part placed in an assembly is always an external reference to a configured cloud design (Design.createConfiguredDesign makes the table on a paid license), and ExportManager.createFusionArchiveExportOptions is documented as not supporting external references"
  },
  "A27a": {
   "scripted": false,
@@ -804,8 +804,8 @@
   "why_not": ""
  },
  "F18f": {
-  "scripted": false,
-  "why_not": "Joint-origin Between Two Faces needs a check on a real Fusion: the JointOrigins.createInput geometry for two planar faces (adsk.fusion.JointOriginBetweenTwoPlanesGeometry.create, with its midpoint/offset members) is not confirmed by any reference here; JointGeometry has no between-two-planes create method"
+  "scripted": true,
+  "why_not": ""
  },
  "F19a": {
   "scripted": false,
@@ -925,11 +925,11 @@
  },
  "F30a": {
   "scripted": false,
-  "why_not": "Occurrences.addByInsert requires a cloud DataFile; this local builder does not upload or save the separate source design"
+  "why_not": "Occurrences.addByInsert can link a cloud DataFile, but ExportManager.createFusionArchiveExportOptions is documented as not supporting external references, so the required .f3z cannot be written"
  },
  "F30b": {
   "scripted": false,
-  "why_not": "Occurrences.addByInsert requires a cloud DataFile; this local builder does not upload or save the separate source design"
+  "why_not": "Occurrences.addByInsert can link a cloud DataFile, but ExportManager.createFusionArchiveExportOptions is documented as not supporting external references, so the required .f3z cannot be written"
  },
  "F32a": {
   "scripted": true,
@@ -988,8 +988,8 @@
   "why_not": ""
  },
  "F37d": {
-  "scripted": false,
-  "why_not": "Occurrence patterns and non-root activation are not implemented"
+  "scripted": true,
+  "why_not": ""
  },
  "F37e": {
   "scripted": true,
@@ -1000,8 +1000,8 @@
   "why_not": ""
  },
  "F37g": {
-  "scripted": false,
-  "why_not": "CombineFeatures.createInput is available, but this builder does not resolve the named target and tool bodies across component contexts"
+  "scripted": true,
+  "why_not": ""
  },
  "F38a": {
   "scripted": true,
@@ -1936,16 +1936,16 @@
   "why_not": "We have no verified public Features member for joining two existing sheet faces by a bend selected by two edges; an edge flange does not implement this recipe"
  },
  "S11a": {
-  "scripted": false,
-  "why_not": "We have no verified public Features member for a selective Unfold and Refold of the flange bend about a stationary face; Component.createFlatPattern creates a separate flat pattern instead"
+  "scripted": true,
+  "why_not": ""
  },
  "S11b": {
-  "scripted": false,
-  "why_not": "We have no verified public Features member for a selective Unfold and Refold of the flange bend about a stationary face; Component.createFlatPattern creates a separate flat pattern instead"
+  "scripted": true,
+  "why_not": ""
  },
  "S12a": {
-  "scripted": false,
-  "why_not": "We have no verified public Features member for Unfold and Refold around a cut through the flattened bend; Component.createFlatPattern cannot refold an edited flat pattern into the source body"
+  "scripted": true,
+  "why_not": ""
  },
  "S13a": {
   "scripted": true,
