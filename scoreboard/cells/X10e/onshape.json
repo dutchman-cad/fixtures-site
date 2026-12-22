@@ -1,0 +1,31 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "X10e",
+ "program": "onshape",
+ "program_name": "Onshape",
+ "app": "onshape",
+ "status": "Partial history",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 1,
+  "total": 1
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": null,
+ "reason": {
+  "code": "parts-placed-only",
+  "owner": "Dutchman mapping",
+  "title": "Parts placed as shapes only",
+  "explain": "No part's history was written; the parts were placed as geometry without an editable timeline.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X10e-onshape",
+ "downloads": [],
+ "generated": "2026-12-22T00:30:09+00:00",
+ "measured_at": "2026-12-22T00:22:44.784292Z",
+ "dutchman": "0.6.2",
+ "solidcraft": "0.52.0"
+}

@@ -2376,9 +2376,9 @@
   },
   "onshape": {
    "name": "Onshape",
-   "cells": 50,
-   "full": 27,
-   "stopped": 23,
+   "cells": 88,
+   "full": 35,
+   "stopped": 53,
    "blockers": [
     {
      "rank": 1,
@@ -2386,8 +2386,18 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 19,
+     "cells": 29,
      "examples": [
+      {
+       "recipe": "P04d",
+       "cell": "cells/P04d/onshape.json",
+       "page": "#c-P04d-onshape"
+      },
+      {
+       "recipe": "P04e",
+       "cell": "cells/P04e/onshape.json",
+       "page": "#c-P04e-onshape"
+      },
       {
        "recipe": "P05e",
        "cell": "cells/P05e/onshape.json",
@@ -2402,46 +2412,16 @@
        "recipe": "P06a",
        "cell": "cells/P06a/onshape.json",
        "page": "#c-P06a-onshape"
-      },
-      {
-       "recipe": "P06b",
-       "cell": "cells/P06b/onshape.json",
-       "page": "#c-P06b-onshape"
-      },
-      {
-       "recipe": "P09a",
-       "cell": "cells/P09a/onshape.json",
-       "page": "#c-P09a-onshape"
       }
      ]
     },
     {
      "rank": 2,
-     "code": "parts-placed-only",
-     "owner": "Dutchman mapping",
-     "title": "Parts placed as shapes only",
-     "explain": "No part's history was written; the parts were placed as geometry without an editable timeline.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "X01a",
-       "cell": "cells/X01a/onshape.json",
-       "page": "#c-X01a-onshape"
-      },
-      {
-       "recipe": "X01b",
-       "cell": "cells/X01b/onshape.json",
-       "page": "#c-X01b-onshape"
-      }
-     ]
-    },
-    {
-     "rank": 3,
      "code": "unclassified",
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 2,
+     "cells": 12,
      "examples": [
       {
        "recipe": "P07a",
@@ -2452,6 +2432,96 @@
        "recipe": "P07b",
        "cell": "cells/P07b/onshape.json",
        "page": "#c-P07b-onshape"
+      },
+      {
+       "recipe": "P08a",
+       "cell": "cells/P08a/onshape.json",
+       "page": "#c-P08a-onshape"
+      },
+      {
+       "recipe": "P08b",
+       "cell": "cells/P08b/onshape.json",
+       "page": "#c-P08b-onshape"
+      },
+      {
+       "recipe": "P18a",
+       "cell": "cells/P18a/onshape.json",
+       "page": "#c-P18a-onshape"
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "code": "parts-placed-only",
+     "owner": "Dutchman mapping",
+     "title": "Parts placed as shapes only",
+     "explain": "No part's history was written; the parts were placed as geometry without an editable timeline.",
+     "cells": 8,
+     "examples": [
+      {
+       "recipe": "X01a",
+       "cell": "cells/X01a/onshape.json",
+       "page": "#c-X01a-onshape"
+      },
+      {
+       "recipe": "X01b",
+       "cell": "cells/X01b/onshape.json",
+       "page": "#c-X01b-onshape"
+      },
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/onshape.json",
+       "page": "#c-X10a-onshape"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/onshape.json",
+       "page": "#c-X10b-onshape"
+      },
+      {
+       "recipe": "X10c",
+       "cell": "cells/X10c/onshape.json",
+       "page": "#c-X10c-onshape"
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "code": "source-feature-suppressed",
+     "owner": "builder",
+     "title": "Requested feature is suppressed",
+     "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "P04f",
+       "cell": "cells/P04f/onshape.json",
+       "page": "#c-P04f-onshape"
+      },
+      {
+       "recipe": "P04g",
+       "cell": "cells/P04g/onshape.json",
+       "page": "#c-P04g-onshape"
+      },
+      {
+       "recipe": "P04h",
+       "cell": "cells/P04h/onshape.json",
+       "page": "#c-P04h-onshape"
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "code": "no-solids",
+     "owner": "cadmpeg decode",
+     "title": "No solids or surfaces read",
+     "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import.",
+     "cells": 1,
+     "examples": [
+      {
+       "recipe": "O01a",
+       "cell": "cells/O01a/onshape.json",
+       "page": "#c-O01a-onshape"
       }
      ]
     }
@@ -2469,12 +2539,12 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 371
+   "cells": 381
   },
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 132
+   "cells": 142
   },
   {
    "code": "face-edge-ref",
@@ -2509,16 +2579,16 @@
   {
    "code": "no-solids",
    "owner": "cadmpeg decode",
-   "cells": 14
-  },
-  {
-   "code": "sc-replay-shape",
-   "owner": "SolidCraft",
-   "cells": 10
+   "cells": 15
   },
   {
    "code": "source-feature-suppressed",
    "owner": "builder",
+   "cells": 13
+  },
+  {
+   "code": "sc-replay-shape",
+   "owner": "SolidCraft",
    "cells": 10
   },
   {
@@ -2533,6 +2603,11 @@
   },
   {
    "code": "fillet-unsupported",
+   "owner": "Dutchman mapping",
+   "cells": 8
+  },
+  {
+   "code": "parts-placed-only",
    "owner": "Dutchman mapping",
    "cells": 8
   },
@@ -2617,11 +2692,6 @@
    "cells": 2
   },
   {
-   "code": "parts-placed-only",
-   "owner": "Dutchman mapping",
-   "cells": 2
-  },
-  {
    "code": "revolve-to-plane",
    "owner": "Dutchman mapping",
    "cells": 2
@@ -2672,7 +2742,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-21T23:25:33+00:00",
- "measured_at": "2026-12-21T19:36:54.657780Z",
+ "generated": "2026-12-22T00:30:09+00:00",
+ "measured_at": "2026-12-22T00:22:44.784292Z",
  "dutchman": "0.6.2"
 }
