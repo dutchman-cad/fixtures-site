@@ -350,6 +350,12 @@
    "content-type": "text/plain; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
+  "/builders/solidworks/SendCheck.bas": {
+   "cache-control": "no-cache",
+   "content-disposition": "attachment; filename=\"SendCheck.bas\"",
+   "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
   "/builders/solidworks/Start-SolidWorks-Clean.cmd": {
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"Start-SolidWorks-Clean.cmd\"",

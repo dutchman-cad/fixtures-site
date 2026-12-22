@@ -246,7 +246,7 @@ def wanted_clean(folder, design, row):
         for path in sorted(folder.glob(design['id'] + '-*')):
             if path.name not in row['files']:
                 path.unlink()
-BUILDER_VERSION = '2026.12.22.4'
+BUILDER_VERSION = '2026.12.22.5'
 PART_SIZE = 20
 BUDGET_SECONDS = 120
 BUDGET_FILE = 'overbudget.txt'
@@ -1279,7 +1279,7 @@ def finish_message(rows, zip_path, zip_made=True, folder=None, part=None):
         return sum((1 for row in rows if row['status'] == status))
     earlier = count('skipped_built')
     counts = '%d recipe%s: %d built, %d failed, %d not scripted%s (details in FixtureBuilder.log).' % (len(rows), '' if len(rows) == 1 else 's', count('ok'), count('failed'), count('not_scripted'), ', %d already built in an earlier run' % earlier if earlier else '')
-    counts += emptied_line()
+    counts += emptied_line() + native_name_line()
     if private_stuck:
         return counts + '\nKept in place, not zipped: could not move to the -private folder (see the row error); nothing was sent. There is no file to attach: tell Dutchy what this box says.'
     if sweep_failed:
@@ -9333,6 +9333,7 @@ def run(app, output=None, run_mode='left', previous=None, part=None, only_design
         raise PersonalPathError(TEMP_REFUSAL)
     native_seen.clear()
     native_failed.clear()
+    native_names.clear()
     template_cache.clear()
     template_pending.clear()
     template_root[:] = [str(output)]
@@ -9905,6 +9906,17 @@ if __name__ == '__main__':
         if not unattended():
             reveal_file(LAST_SEND[0] if LAST_SEND else LAST_FOLDER[0])
 NATIVE_REASONS = (('read', 'the file could not be read'), ('old', 'an old file container this check cannot read'), ('users', 'a personal folder path (a Users\\<name> folder)'), ('onedrive', 'a OneDrive folder path'), ('unreadable', 'a compressed part this check could not read'), ('nostream', 'no compressed part this check can read (an unknown file format)'))
+NATIVE_NEUTRAL = ('user', 'admin', 'administrator', 'owner', 'public', 'default', 'fixture builder', 'builder', 'test', 'cad', 'solidworks')
+NATIVE_STATED = ('lastmodifiedby', 'sw-last saved by', 'sw-last_saved_by', 'sw-lastsavedby')
+NATIVE_NAME_TEXTS = (('held', "The file holds {who} ({saved}{places}). That's fine for yourself. If the name says who you are, don't publish the file."), ('unread', 'The user name could not be checked in every part of the file. Treat the file as if it holds your name.'), ('none', 'No user name found: neither your Windows user name nor the name in "last saved by" is in the file as a field.'), ('nothing', 'No user name to look for: your Windows user name is a neutral one, such as user or admin, and the file states no other.'))
+NATIVE_OWN = 'your Windows user name'
+NATIVE_OTHER = 'the user name of the person who saved it'
+NATIVE_NAME_MAX = 128
+NATIVE_FORMS_MAX = 32
+NATIVE_FIELD_SCORE = 36
+NATIVE_SHOWN = 5
+NATIVE_WHOLE = 'the file itself'
+NATIVE_UNNAMED = 'an unnamed compressed part'
 NATIVE_MARK = bytes((20, 0, 6, 0, 8, 0))
 NATIVE_WRAP = bytes.fromhex('231dd571da8148a2a85898b21b89ef99')
 NATIVE_OLD = bytes.fromhex('d0cf11e0a1b11ae1')
@@ -9915,7 +9927,7 @@ NATIVE_NAME_END = (0, 9, 10, 13, 34, 42, 47, 58, 60, 62, 63, 92, 124)
 
 def native_unit(data, at, step):
     """The character at a byte offset (step 1: a byte, step 2: a UTF-16LE unit), ASCII letters lower-cased; -1 past the end."""
-    if at + step > len(data):
+    if at < 0 or at + step > len(data):
         return -1
     code = data[at] if step == 1 else data[at] + 256 * data[at + 1]
     return code + 32 if 65 <= code <= 90 else code
@@ -9939,29 +9951,63 @@ def native_personal_name(data, at, step):
     name = name.rstrip(' .')
     return bool(name) and name not in NATIVE_EXEMPT
 
-def native_rules(data, found):
-    """Adds 'users' and 'onedrive' to found for what these bytes hold."""
-    lower = data.lower()
+def native_masked(data, at, step):
+    """The path around a Users folder with every name in it masked. at: the separator before "Users"."""
+    drive = native_unit(data, at - 2 * step, step)
+    text = '...\\Users'
+    if native_unit(data, at - step, step) == 58 and 97 <= drive <= 122:
+        text = chr(drive - 32) + ':\\Users'
+    at += 6 * step
+    inside = False
+    for _ in range(260):
+        code = native_unit(data, at, step)
+        if code in (47, 92):
+            inside = False
+        elif code < 32 or code in NATIVE_NAME_END:
+            break
+        elif not inside:
+            inside = True
+            text += '\\*****'
+        at += step
+    return text
+
+def native_rules(data, found, places=None, label=''):
+    """Adds 'users' and 'onedrive' to found for what these bytes hold, and "<part>: <masked path>" to places."""
+    lower, hits = (data.lower(), [])
     for step, codec in ((1, 'ascii'), (2, 'utf-16-le')):
-        if 'onedrive'.encode(codec) in lower:
+        at = lower.find('onedrive'.encode(codec))
+        if at >= 0:
             found.add('onedrive')
+            hits.append((at, step, '...OneDrive...'))
         needle = 'users'.encode(codec)
         at = lower.find(needle)
-        while at >= 0 and 'users' not in found:
-            if at >= step and native_unit(data, at - step, step) in (47, 92) and native_personal_name(data, at + 5 * step, step):
+        while at >= 0:
+            if native_unit(data, at - step, step) in (47, 92) and native_personal_name(data, at + 5 * step, step):
                 found.add('users')
+                hits.append((at - step, step, native_masked(data, at - step, step)))
             at = lower.find(needle, at + 1)
+    for _, _, text in sorted(hits) if places is not None else ():
+        native_once(places, label + ': ' + text)
+
+def native_once(items, item):
+    if item not in items:
+        items.append(item)
+
+def native_listed(items, separator='; '):
+    """The first NATIVE_SHOWN items, and how many more there are."""
+    more = len(items) - NATIVE_SHOWN
+    return separator.join(items[:NATIVE_SHOWN]) + (' (and %d more)' % more if more > 0 else '')
 
 def native_u32(data, at):
     return int.from_bytes(data[at:at + 4], 'little')
 
 def native_inflate(data, wbits, limit):
-    """The inflated bytes of a complete stream at the start of data, or None."""
+    """(the inflated bytes, the compressed size) of a complete stream at the start of data, or None."""
     import zlib
     try:
         inflater = zlib.decompressobj(wbits)
         out = inflater.decompress(data, limit + 1)
-        return out if inflater.eof and len(out) <= limit else None
+        return (out, len(data) - len(inflater.unused_data)) if inflater.eof and len(out) <= limit else None
     except zlib.error:
         return None
 
@@ -9969,8 +10015,17 @@ def native_frame_name(name):
     """A block's stored name with its nibbles swapped back is printable ASCII: the frame is a real one."""
     return bool(name) and all((32 <= (b << 4 | b >> 4) & 255 < 127 for b in name))
 
-def native_streams(data, found, out):
-    """Appends every inflated stream of data to out; adds 'unreadable' to found for a block that does not inflate."""
+def native_label(parent, name):
+    """What a compressed part is called in a message: the outermost named block it is in, in plain characters."""
+    if parent not in (NATIVE_WHOLE, NATIVE_UNNAMED) or not native_frame_name(name):
+        return NATIVE_UNNAMED if parent == NATIVE_WHOLE else parent
+    plain = ''.join((chr((b << 4 | b >> 4) & 255) for b in name[:60]))
+    return ''.join((ch if ch.isalnum() or ch in ' _-./+' else '?' for ch in plain))
+
+def native_streams(data, found, out, label=NATIVE_WHOLE):
+    """Appends (label, bytes) of every inflated stream of data to out, in file order; adds 'unreadable' to found for a block that does not inflate.
+    Returns the (start, end) of the compressed bytes that inflated."""
+    view, holes, got_all = (memoryview(data), [], [])
     at = data.find(NATIVE_MARK)
     while at >= 0:
         step = 1
@@ -9978,9 +10033,10 @@ def native_streams(data, found, out):
             packed, plain, named = (native_u32(data, at + 14), native_u32(data, at + 18), native_u32(data, at + 22))
             start = at + 26 + named
             if packed > 0 and named < 1000 and (plain <= NATIVE_STREAM_CAP) and (start + packed <= len(data)):
-                got = native_inflate(data[start:start + packed], -15, plain)
-                if got is not None and len(got) == plain:
-                    out.append(got)
+                got = native_inflate(view[start:start + packed], -15, plain)
+                if got is not None and len(got[0]) == plain:
+                    got_all.append((at, native_label(label, data[at + 26:start]), got[0]))
+                    holes.append((start, start + packed))
                     step = start + packed - at
                 else:
                     cell = plain and native_u32(data, at + 10) == 2 * plain and (packed == plain // 2)
@@ -9993,45 +10049,287 @@ def native_streams(data, found, out):
         if at + 24 <= len(data):
             plain, packed = (native_u32(data, at + 16), native_u32(data, at + 20))
             if 0 < packed <= len(data) - at - 24 and 0 < plain <= NATIVE_STREAM_CAP:
-                got = native_inflate(data[at + 24:at + 24 + packed], 15, plain)
-                if got is not None and len(got) == plain:
-                    out.append(got)
+                got = native_inflate(view[at + 24:at + 24 + packed], 15, plain)
+                if got is not None and len(got[0]) == plain:
+                    got_all.append((at, native_label(label, b''), got[0]))
+                    holes.append((at + 24, at + 24 + packed))
         at = data.find(NATIVE_WRAP, at + 1)
     at = data.find(b'x')
     while 0 <= at < len(data) - 6:
         if data[at + 1] in (1, 94, 156, 218):
-            got = native_inflate(data[at:], 15, NATIVE_STREAM_CAP)
-            if got:
-                out.append(got)
+            got = native_inflate(view[at:], 15, NATIVE_STREAM_CAP)
+            if got and got[0]:
+                got_all.append((at, native_label(label, b''), got[0]))
+                holes.append((at, at + got[1]))
         at = data.find(b'x', at + 1)
+    out += [part[1:] for part in sorted(got_all, key=lambda part: part[0])]
+    return holes
 
-def native_scan_bytes(data):
-    """The rule keys a saved SolidWorks file fails, in NATIVE_REASONS order; [] is a PASS."""
-    found, streams, level = (set(), 0, [data])
+def native_walk(data, found, places):
+    """Every buffer of a saved file as [label, bytes, holes], the file itself first; the path rules go into found and places."""
+    parts, streams, level = ([], 0, [(NATIVE_WHOLE, data)])
     if data.startswith(NATIVE_OLD):
         found.add('old')
     for depth in range(NATIVE_MAX_DEPTH + 1):
         inner = []
-        for buffer in level:
-            native_rules(buffer, found)
-            if depth < NATIVE_MAX_DEPTH:
-                native_streams(buffer, found, inner)
+        for label, buffer in level:
+            native_rules(buffer, found, places, label)
+            parts.append((label, buffer, native_streams(buffer, found, inner, label) if depth < NATIVE_MAX_DEPTH else []))
         streams += len(inner)
         level = inner
     if not streams and 'old' not in found:
         found.add('nostream')
+    return parts
+
+def native_scan_bytes(data):
+    """The rule keys a saved SolidWorks file fails, in NATIVE_REASONS order; [] is a PASS."""
+    found = set()
+    native_walk(data, found, [])
     return [key for key, _ in NATIVE_REASONS if key in found]
+
+def native_fold(code):
+    """A character in lower case, when that is one character."""
+    if code < 128 or code > 65535:
+        return code + 32 if 65 <= code <= 90 else code
+    lower = chr(code).lower()
+    return ord(lower) if len(lower) == 1 else code
+
+def native_slice(data, at, end, step, limit):
+    """Up to limit characters from at, before end, stopped by a control character. A byte that is not UTF-8 becomes U+FFFD."""
+    size = min(max(0, min(end, len(data)) - at), limit * 4)
+    text = bytes(data[at:at + size - size % step]).decode('utf-8' if step == 1 else 'utf-16-le', 'replace')[:limit]
+    for k, ch in enumerate(text):
+        if ord(ch) < 9:
+            return text[:k]
+    return text
+
+def native_attribute(tag, word):
+    """The quoted value behind word= in the text of an XML tag, or ''."""
+    at = tag.lower().find(word)
+    while at >= 0:
+        rest = tag[at + len(word):].lstrip(' \t\r\n')
+        if rest.startswith('='):
+            rest = rest[1:].lstrip(' \t\r\n')
+            if rest[:1] in ('"', "'") and rest.find(rest[0], 1) > 0:
+                return rest[1:rest.find(rest[0], 1)]
+        at = tag.lower().find(word, at + 1)
+    return ''
+
+def native_stated_name(data, start, end, step, word):
+    """The value that belongs to a "last saved by" word at start .. end in XML: an attribute, the element's text, or the next element's."""
+    at, in_text = (start - step, False)
+    while native_unit(data, at, step) != 60:
+        code = native_unit(data, at, step)
+        if code < 9 or start - at > 400 * step:
+            return ''
+        in_text = in_text or code == 62
+        at -= step
+    rest, closings = (native_slice(data, end, len(data), step, 1024), 0)
+    if in_text:
+        if not rest.startswith('</'):
+            return ''
+        closings = 1
+    else:
+        tag = native_slice(data, at + step, start, step, 400)
+        close = rest.find('>')
+        if tag.startswith('/') or close < 0:
+            return ''
+        tag += word + rest[:close]
+        value = native_attribute(tag, word) or native_attribute(tag, 'value')
+        if value or tag.endswith('/'):
+            return value
+        rest = rest[close + 1:]
+    while '<' in rest:
+        text = rest[:rest.find('<')].strip(' \t\r\n')
+        if text:
+            return text
+        rest = rest[rest.find('<') + 1:]
+        if rest.startswith('/'):
+            closings -= 1
+            if closings < 0:
+                return ''
+        if '>' not in rest:
+            return ''
+        rest = rest[rest.find('>') + 1:]
+    return ''
+
+def native_add_name(names, text, own):
+    """Adds a name to look for, as [characters, own, stated], in each way XML can spell it. A neutral or impossible name is left out, and
+    so is a stated one that starts with "sw-": that is the next property's name, not a person's."""
+    text = text.strip(' \t\r\n')
+    plain = text
+    for mark, entity in (('<', '&lt;'), ('>', '&gt;'), ('"', '&quot;'), ("'", '&apos;'), ('&', '&amp;')):
+        plain = plain.replace(entity, mark)
+    folded = ''.join((chr(native_fold(ord(ch))) for ch in plain))
+    if not plain or len(plain) > NATIVE_NAME_MAX or folded in NATIVE_NEUTRAL or (folded.startswith('sw-') and (not own)) or ('�' in plain) or (min(plain) < ' '):
+        return
+    escaped = plain.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    for form in (plain, text, escaped, escaped.replace("'", '&apos;')):
+        codes = tuple((native_fold(ord(ch)) for ch in form))
+        old = [name for name in names if name[0] == codes]
+        if old:
+            old[0][1 if own else 2] = True
+        elif len(names) < NATIVE_FORMS_MAX:
+            names.append([codes, own, not own])
+
+def native_stated(data, names):
+    """Adds the names these bytes state in lastModifiedBy and SW-Last Saved By."""
+    lower = data.lower()
+    for step, codec in ((1, 'ascii'), (2, 'utf-16-le')):
+        for word in NATIVE_STATED:
+            needle = word.encode(codec)
+            at = lower.find(needle)
+            while at >= 0:
+                native_add_name(names, native_stated_name(data, at, at + len(needle), step, word), False)
+                at = lower.find(needle, at + 1)
+
+def native_space(data, at, step, direction):
+    """The first offset from at, in a direction, that is not XML white space."""
+    while native_unit(data, at, step) in (9, 10, 13, 32):
+        at += direction * step
+    return at
+
+def native_letter(code):
+    """A character an XML name can end with."""
+    return 97 <= code <= 122 or 48 <= code <= 57 or code in (45, 46, 95) or (code > 127)
+
+def native_tag_before(data, at, step):
+    """at: a '>'. True when it ends an opening XML tag."""
+    for back in range(1, 400):
+        code = native_unit(data, at - back * step, step)
+        if code == 60:
+            return back > 1 and native_letter(native_unit(data, at - (back - 1) * step, step))
+        if code < 9 or code == 62:
+            return False
+    return False
+
+def native_plain_left(data, at):
+    """What ends at this offset is no chance: the start of the data, a zero byte or a length-prefixed ASCII string."""
+    if at <= 0 or data[at - 1] == 0:
+        return True
+    for size in range(1, 65):
+        if at - size - 1 < 0 or not 32 <= data[at - size] < 127:
+            return False
+        if size > 2 and data[at - size - 1] == size:
+            return True
+    return False
+
+def native_plain_right(data, at):
+    """What begins at this offset is no chance: the end of the data, a zero byte or a length-prefixed string."""
+    if at >= len(data) or data[at] == 0:
+        return True
+    if data[at:at + 3] == b'\xff\xfe\xff':
+        return True
+    size = data[at]
+    return 2 < size < 65 and at + 1 + size <= len(data) and all((32 <= b < 127 for b in data[at + 1:at + 1 + size]))
+
+def native_field(data, at, end, step):
+    """The text at .. end, which equals a name, is a whole field: see the module's text."""
+    left, right = (native_space(data, at - step, step, -1), native_space(data, end, step, 1))
+    if native_unit(data, left, step) == 62 and native_unit(data, right, step) == 60 and (native_unit(data, right + step, step) == 47):
+        if native_tag_before(data, left, step):
+            return True
+    quote = native_unit(data, at - step, step)
+    if quote in (34, 39) and native_unit(data, end, step) == quote:
+        left = native_space(data, at - 2 * step, step, -1)
+        if native_unit(data, left, step) == 61 and native_letter(native_unit(data, native_space(data, left - step, step, -1), step)):
+            return True
+    size = (end - at) // step
+    if step == 2 and at >= 4 and (data[at - 4:at - 1] == b'\xff\xfe\xff') and (data[at - 1] == size):
+        return True
+    if size < 2:
+        return False
+    for wide in (4, 2, 1):
+        if at < wide:
+            continue
+        stated, stop = (int.from_bytes(data[at - wide:at], 'little'), end)
+        score = 4 + 4 * wide + (6 + step) * size
+        if stated == size + 1 and native_unit(data, end, step) == 0:
+            stop, score = (end + step, score + 8)
+        elif stated != size:
+            continue
+        near = int(native_plain_left(data, at - wide)) + int(native_plain_right(data, stop))
+        if score + 8 * near >= NATIVE_FIELD_SCORE and (near == 2 or wide > 1 or (not (stated > 31 or stated in (9, 10, 13)))):
+            return True
+    return False
+
+def native_name_pattern(codes, step):
+    """A pattern for a name's characters in either letter case, in one encoding; a match takes no bytes, so none hides another."""
+    codec, result = (('utf-8', 'utf-16-le')[step - 1], b'')
+    for code in codes:
+        upper = chr(code).upper() if code < 65536 else ''
+        spelled = [chr(code)] + ([upper] if len(upper) == 1 and upper != chr(code) else [])
+        result += b'(?:' + b'|'.join((re.escape(ch.encode(codec, 'surrogatepass')) for ch in spelled)) + b')'
+    return re.compile(b'(?=(' + result + b'))', re.S)
+
+def native_name_hits(parts, names):
+    """(the labels of the parts that hold one of the names as a whole field, any of them own, any of them stated by the file)."""
+    labels, own, stated = ([], False, False)
+    patterns = [(name, step, native_name_pattern(name[0], step)) for name in names for step in (1, 2)]
+    for label, data, holes in parts:
+        for name, step, pattern in patterns:
+            for match in pattern.finditer(data):
+                at, end = match.span(1)
+                if native_field(data, at, end, step) and (not any((first <= at < last for first, last in holes))):
+                    native_once(labels, label)
+                    own, stated = (own or name[1], stated or name[2])
+                    break
+    return (labels, own, stated)
+
+def native_hide_names(text, names):
+    """text with every name in it, as a word of its own, masked."""
+    for codes, _, _ in names:
+        name = ''.join(map(chr, codes))
+        at = 0
+        while True:
+            at = ''.join((chr(native_fold(ord(ch))) for ch in text)).find(name, at)
+            if at < 0:
+                break
+            around = text[at - 1:at] + text[at + len(name):at + len(name) + 1]
+            if any((ch.isalnum() if ch < '\x80' else True for ch in around)):
+                at += 1
+            else:
+                text = text[:at] + '*****' + text[at + len(name):]
+                at += 5
+    return text
+
+def native_name_text(name):
+    """The user-name result in plain words: which parts hold it, never the name."""
+    places = '%d place%s' % (len(name['labels']), '' if len(name['labels']) == 1 else 's')
+    text = dict(NATIVE_NAME_TEXTS)[name['kind']].format(who=NATIVE_OWN if name['own'] else NATIVE_OTHER, saved='last saved by, in ' if name['stated'] else 'in ', places=places)
+    return text + (' Found in: ' + native_listed(name['labels'], ', ') + '.' if name['labels'] else '')
+
+def native_check(path, user=''):
+    """Both checks of one saved file: reason ('' for a PASS) and places (masked) for paths, name (see native_name_text) for the user name."""
+    found, places, names = (set(), [], [])
+    result = dict(reason='', places=places, name=dict(kind='unread', own=False, stated=False, labels=[]))
+    try:
+        data = pathlib.Path(path).read_bytes()
+    except OSError:
+        data = b''
+    if not data:
+        return dict(result, reason=native_text(['read']))
+    parts = native_walk(data, found, places)
+    native_add_name(names, user, True)
+    for part in parts:
+        native_stated(part[1], names)
+    labels, own, stated = native_name_hits(parts, names)
+    places[:] = list(dict.fromkeys((native_hide_names(place, names) for place in places)))
+    labels = list(dict.fromkeys((native_hide_names(label, names) for label in labels)))
+    unread = found & {'old', 'unreadable', 'nostream'}
+    kind = 'held' if labels else 'unread' if unread else 'none' if names else 'nothing'
+    result['name'] = dict(kind=kind, own=own, stated=stated, labels=labels)
+    return dict(result, reason=native_text(found))
 
 def native_text(keys):
     return '; '.join((text for key, text in NATIVE_REASONS if key in keys))
 
+def native_reason_text(check):
+    """'' for a PASS, else what the file holds and where, every name in a path masked."""
+    return check['reason'] + ('. Found in ' + native_listed(check['places']) if check['places'] else '')
+
 def native_file_reason(path):
-    """'' for a PASS, else what the file holds (never the path or the name it holds)."""
-    try:
-        data = pathlib.Path(path).read_bytes()
-    except OSError:
-        return native_text(['read'])
-    return native_text(native_scan_bytes(data))
+    return native_reason_text(native_check(path))
 
 def native_temp_personal(temp):
     """TEMP is under a person's folder or OneDrive: every file this SolidWorks saves would fail the scan."""
@@ -10042,44 +10340,81 @@ NATIVE_FAIL_FILE = 'personal-path-FAIL.txt'
 TEMP_REFUSAL = 'This SolidWorks was started with a Windows TEMP folder that carries a personal path, and SolidWorks writes that folder into every file it saves. Close SolidWorks and start it with Start-SolidWorks-Clean.cmd, then run the macro again. Nothing was built.'
 native_seen = {}
 native_failed = []
+native_names = []
 
 def native_saved(path):
     return str(path).lower().endswith(('.sldprt', '.sldasm', '.slddrw'))
 
-def native_checked_reason(path):
-    """A PASS is remembered per saved state of a file (path, size, time). Anything else is scanned again."""
+def native_checked(path):
+    """native_check, with a PASS of the path check remembered per saved state of a file (path, size, time). Anything else is scanned again."""
     try:
         status = pathlib.Path(path).stat()
         key = (str(path).lower(), status.st_size, status.st_mtime_ns)
     except OSError:
-        return native_file_reason(path)
-    if key in native_seen:
-        return ''
-    reason = native_file_reason(path)
-    if not reason:
-        native_seen[key] = True
-    return reason
+        return native_check(path, environment_value('USERNAME'))
+    if key not in native_seen:
+        check = native_check(path, environment_value('USERNAME'))
+        if check['reason']:
+            return check
+        native_seen[key] = check
+    return native_seen[key]
 
 def native_after_save(path):
     if not native_saved(path) or not pathlib.Path(path).is_file():
         return
-    reason = native_checked_reason(path)
+    reason = native_reason_text(native_checked(path))
     if reason:
         log_line(pathlib.Path(path).parent, 'personal path scan', 'FAIL: %s holds %s' % (pathlib.Path(path).name, reason))
+
+def native_run_holds():
+    """'hold your Windows user name (last saved by)' for the files of this run that do; '' when none does."""
+    held = [name for name in native_names if name['kind'] == 'held']
+    if not held:
+        return ''
+    return ('holds ' if len(held) == 1 else 'hold ') + (NATIVE_OWN if any((name['own'] for name in held)) else NATIVE_OTHER) + (' (last saved by)' if any((name['stated'] for name in held)) else '')
+
+def native_name_log():
+    """The user-name check of the whole run, for the log. It never changes what the run does."""
+    held = [name for name in native_names if name['kind'] == 'held']
+    unread = sum((1 for name in native_names if name['kind'] == 'unread'))
+    if not native_names:
+        return 'NOT CHECKED: no saved SolidWorks file'
+    result = ''
+    if held:
+        places = []
+        for name in held:
+            for label in name['labels']:
+                native_once(places, label)
+        result = "FOUND: %d of %d saved SolidWorks file(s) %s. That's fine for yourself. If the name says who you are, don't publish the files. Found in: %s" % (len(held), len(native_names), native_run_holds(), native_listed(places, ', '))
+    elif unread < len(native_names):
+        result = 'PASS: no user name found in %d saved SolidWorks file(s) (looked for: your Windows user name, unless it is a neutral one, and the names in last saved by)' % (len(native_names) - unread)
+    if unread:
+        result += ('. ' if result else '') + 'NOT CHECKED: %d file(s) could not be read in full' % unread
+    return result
+
+def native_name_line():
+    """For the closing text of an explicitly public run whose files hold the name. A private run gets the log line only."""
+    if not native_run_holds() or environment_value('CADMPEG_PUBLIC_CC0') != '1':
+        return ''
+    return "\nWARNING: %d saved SolidWorks file(s) %s. If the name says who you are, don't publish the files." % (sum((1 for name in native_names if name['kind'] == 'held')), native_run_holds())
 
 def native_gate(folder):
     """Mark a failed scan private only; refuse the zip only for an explicitly public run."""
     native_failed.clear()
+    native_names.clear()
     if native_temp_personal(environment_value('TEMP')):
         native_failed.append('TEMP')
     for path in sorted(pathlib.Path(folder).rglob('*')):
         if native_saved(path.name) and (not path.name.startswith('~$')) and path.is_file():
-            reason = native_checked_reason(path)
+            check = native_checked(path)
+            native_names.append(check['name'])
+            reason = native_reason_text(check)
             if reason:
                 native_failed.append(path.name)
                 log_line(folder, 'personal path scan', 'FAIL: %s holds %s. Private only, not publishable.' % (path.name, reason))
+    log_line(folder, 'user name check', native_name_log())
     if not native_failed:
-        log_line(folder, 'personal path scan', 'PASS: no personal path in the saved SolidWorks files (the Windows user name is not checked, and SolidWorks writes it into them)')
+        log_line(folder, 'personal path scan', 'PASS: no personal path in the saved SolidWorks files')
         return True
     (pathlib.Path(folder) / NATIVE_FAIL_FILE).write_text('The saved SolidWorks files hold a personal path: private only, not publishable.\n', encoding='ascii')
     (pathlib.Path(folder) / 'manifest.json').write_text('{"private_only":true}', encoding='ascii')
