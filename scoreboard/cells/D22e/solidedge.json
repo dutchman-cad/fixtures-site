@@ -1,0 +1,34 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "D22e",
+ "program": "solidedge",
+ "program_name": "Solid Edge",
+ "app": "solidedge-2026",
+ "status": "Failing",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 0,
+  "total": 0
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": {
+  "kind": "conversion",
+  "index": null
+ },
+ "reason": {
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-D22e-solidedge",
+ "downloads": [],
+ "generated": "2026-12-23T08:06:05+00:00",
+ "measured_at": "2026-12-23T08:00:09.227401Z",
+ "dutchman": "0.6.3 (700 of 2213 files; the rest carried from an earlier release)",
+ "solidcraft": "0.52.0"
+}
