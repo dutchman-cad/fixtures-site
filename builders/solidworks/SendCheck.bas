@@ -1,6 +1,6 @@
 Attribute VB_Name = "SendCheck"
 Option Explicit
-' SendCheck 2026.12.22.5. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\SendCheck.swp, File > Import File, pick this .bas.
+' SendCheck 2026.12.23.1. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\SendCheck.swp, File > Import File, pick this .bas.
 ' SolidWorks also makes an empty module of its own: open the one with this long text, click inside main, press Run.
 ' It asks for a folder, reads every .sldprt, .sldasm and .slddrw in it and in its subfolders (compressed parts included), and says for
 ' each file whether it holds a personal path and whether it holds your user name. It opens nothing in SolidWorks and changes no file.
@@ -76,7 +76,7 @@ Report:
     If Not fs.FolderExists(SEND_FOLDER) Then MkDir SEND_FOLDER
     channel = FreeFile
     Open SEND_RESULT For Output As #channel
-    Print #channel, "SendCheck 2026.12.22.5"
+    Print #channel, "SendCheck 2026.12.23.1"
     Print #channel, counts
     Print #channel, ""
     Print #channel, sendLines;

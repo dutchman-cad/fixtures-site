@@ -163,7 +163,7 @@ def wanted_compare(measured, answer):
 
 def type_library_constant(app, name):
     """An enum number this builder has no proof of, by its name: from the loaded type library constants, else from the constants type library in the
-    SolidWorks folder. Never a guess: without it the part fails, naming the constant."""
+    SolidWorks folder. None when neither has it."""
     import pythoncom
     try:
         from win32com.client import constants
@@ -190,7 +190,7 @@ def type_library_constant(app, name):
                 set_step('GetNames', 'type_library_constant')
                 if info.GetNames(description.memid)[0] == name:
                     return int(description.value)
-    raise RuntimeError('the number of ' + name + ' was not found in the SolidWorks constants type library')
+    return None
 
 def joined_places(op):
     """The points (mm) of a sketch where a drawn curve ends on a converted one, in the order they are drawn."""
@@ -246,7 +246,7 @@ def wanted_clean(folder, design, row):
         for path in sorted(folder.glob(design['id'] + '-*')):
             if path.name not in row['files']:
                 path.unlink()
-BUILDER_VERSION = '2026.12.22.5'
+BUILDER_VERSION = '2026.12.23.1'
 PART_SIZE = 20
 BUDGET_SECONDS = 120
 BUDGET_FILE = 'overbudget.txt'
@@ -1273,7 +1273,7 @@ ATTACH_LINE = 'Attach this file in the DM:'
 
 def finish_message(rows, zip_path, zip_made=True, folder=None, part=None):
     """The outcome and the next step, in plain words. zip_path is the file to attach (the Desktop copy of the zip when there is one, else the zip itself).
-    If the zip could not be made, the person is told to zip the folder by hand. part is [k, N] on a part run."""
+    If the zip could not be made, the person is told to zip the folder by hand. part is [k, N] on a batch run."""
 
     def count(status):
         return sum((1 for row in rows if row['status'] == status))
@@ -1288,7 +1288,7 @@ def finish_message(rows, zip_path, zip_made=True, folder=None, part=None):
         return counts + '\n' + native_fail_line() + ('\n' + ATTACH_LINE + '\n' + str(zip_path) if zip_made else '')
     if zip_made and part:
         k, n = part
-        return counts + '\nPart %d of %d done. %s\n%s\n%s' % (k, n, ATTACH_LINE, zip_path, 'Then run the macro again for part %d.' % (k + 1) if k < n else 'That was the last part.')
+        return 'Batch %d is done: %d of %d built.\n' % (k, count('ok') + earlier, len(rows)) + counts + '\n%s\n%s\n%s' % (ATTACH_LINE, zip_path, 'For the next one run the macro again and enter %d.' % (k + 1) if k < n else 'That was the last batch.')
     if zip_made:
         return counts + '\n' + ATTACH_LINE + '\n' + str(zip_path)
     return counts + '\nThe zip could not be made (the reason is in FixtureBuilder.log and %s-zip-error.txt).\nNext: right-click this folder, choose Send to > Compressed (zipped) folder, and send that zip to Dutchy in a Discord direct message:\n%s' % (folder, folder)
@@ -3750,7 +3750,15 @@ class Builder:
         global call_inputs
         set_step('FeatureManager', 'chamfer_equal')
         doc, fm, distance = (self.doc, self.doc.FeatureManager, params['d'] * MM)
-        kind = type_library_constant(self.app, 'swChamferEqualDistance')
+        try:
+            kind = type_library_constant(self.app, 'swChamferEqualDistance')
+        except Exception:
+            kind = None
+        if kind is None:
+            kind = 16
+            wanted_note('Chamfer type number 16: the documented value of the Equal Distance member of swChamferType_e; this computer could not read the type library')
+        else:
+            wanted_note('Chamfer type number %d: read from the installed type library' % kind)
         for width in (0.0, distance):
             set_step('ClearSelection2', 'chamfer_equal')
             doc.ClearSelection2(True)
@@ -3776,6 +3784,15 @@ class Builder:
         wanted_note('The chamfer feature has: ' + text)
         if count != 1:
             wanted_state['problems'].append('the chamfer has %s, expected 1' % text)
+        try:
+            set_step('Type', 'chamfer_equal')
+            found = feature.GetDefinition().Type
+            text = 'Type %s' % found
+        except Exception as exc:
+            found, text = (None, 'a Type that could not be read (%s)' % safe_error(exc))
+        wanted_note('The chamfer definition has: ' + text)
+        if found != kind:
+            wanted_state['problems'].append('the chamfer definition has %s, expected Type %d (Equal Distance)' % (text, kind))
         return feature
 
     def fillet_items(self, feature, name):
@@ -9294,6 +9311,22 @@ def part_plan(designs=None):
         at = end
     return (count, chunks)
 
+def batch_intro(part, parts_count, items):
+    """The size of a batch, said before it starts."""
+    return "Batch %d of %d: %d small test part%s, about 5 minutes. Many look alike, that's normal." % (part, parts_count, items, '' if items == 1 else 's')
+
+def show_progress(app, text):
+    """Where the run is, in SolidWorks' status bar. A failure to show it never stops the run."""
+    try:
+        set_step('Frame', 'show_progress')
+        frame = app.Frame
+        if not hasattr(frame, 'SetStatusBarText'):
+            frame = frame()
+        set_step('SetStatusBarText', 'show_progress')
+        frame.SetStatusBarText(text)
+    except Exception:
+        pass
+
 def part_designs(part, designs=None):
     """(the recipes part `part` (1-based) builds, the ids of its own chunk's first and last recipe, the ids it adds). The part's own chunk, plus every
     recipe a chunk member opens from the output folder (a part, an assembly's component, a drawing's model) that another chunk holds: a part opens its
@@ -9301,7 +9334,7 @@ def part_designs(part, designs=None):
     designs = list(DESIGNS if designs is None else designs)
     count, chunks = part_plan(designs)
     if not 1 <= part <= count:
-        raise ValueError('part %d is not between 1 and %d' % (part, count))
+        raise ValueError('batch %d is not between 1 and %d' % (part, count))
     chunk = chunks[part - 1]
     by_id = {d['id']: d for d in designs}
     own = {d['id'] for d in chunk}
@@ -9317,7 +9350,7 @@ def part_designs(part, designs=None):
 
 def run(app, output=None, run_mode='left', previous=None, part=None, only_designs=''):
     if part is not None and part != WANTED_PART and (not 1 <= part <= part_plan()[0]):
-        raise ValueError('part %s is not between 1 and %d' % (part, part_plan()[0]))
+        raise ValueError('batch %s is not between 1 and %d' % (part, part_plan()[0]))
     run_folder.clear()
     wanted_heights.clear()
     swept.clear()
@@ -9574,7 +9607,8 @@ def run_quiet(app, output, run_mode='left', previous=None, part=None, only_desig
     if wanted_run:
         log_line(folder, 'setup', 'wanted test parts, %s..%s' % (todo[0]['id'], todo[-1]['id']))
     if part:
-        log_line(folder, 'setup', 'part %d of %d, recipes %s..%s%s' % (part, parts_count, own_range[0], own_range[1], '; plus %d needed from other parts: %s' % (len(added), ' '.join(added)) if added else ''))
+        log_line(folder, 'setup', 'batch %d of %d, recipes %s..%s%s' % (part, parts_count, own_range[0], own_range[1], '; plus %d needed from other batches: %s' % (len(added), ' '.join(added)) if added else ''))
+        log_line(folder, 'setup', batch_intro(part, parts_count, len(todo)))
     for note in template_pending:
         log_line(folder, 'template', note)
     template_pending.clear()
@@ -9610,7 +9644,8 @@ def run_quiet(app, output, run_mode='left', previous=None, part=None, only_desig
     try:
         configure_step(app, folder)
         preflight_run(app, folder, templates_needed(todo))
-        for design in todo:
+        for position, design in enumerate(todo, 1):
+            show_progress(app, '%s, %d of %d' % (design['id'], position, len(todo)))
             if design['id'] in skip:
                 current_identity = design['id']
                 results.append(add_part(dict(id=design['id'], status='skipped_built', error='', built_in=skip[design['id']], files=[], app='SolidWorks', version=version, build=build, seconds=0, mitigations={}), part, parts_count))
@@ -9849,6 +9884,7 @@ def run_quiet(app, output, run_mode='left', previous=None, part=None, only_desig
                     write_results(folder, results)
                     log_mitigations(folder)
         current_identity = 'setup'
+        show_progress(app, '')
         finish_name_choice(app, folder, results)
         counts = {}
         for r in results:
@@ -9856,7 +9892,7 @@ def run_quiet(app, output, run_mode='left', previous=None, part=None, only_desig
         current_identity = 'setup'
         log_line(folder, 'summary', 'summary: ' + ' '.join(('%s=%d' % (k, counts.get(k, 0)) for k in ('ok', 'failed', 'not_scripted', 'skipped_built'))))
         if part:
-            log_line(folder, 'summary', 'part %d of %d, recipes %s..%s' % (part, parts_count, own_range[0], own_range[1]))
+            log_line(folder, 'summary', 'batch %d of %d, recipes %s..%s' % (part, parts_count, own_range[0], own_range[1]))
         degraded = [r['id'] for r in results if r.get('degraded')]
         if degraded:
             log_line(folder, 'summary', 'degraded (limits not stored, the motion is free): %d recipe%s: %s' % (len(degraded), '' if len(degraded) == 1 else 's', ' '.join(degraded)))

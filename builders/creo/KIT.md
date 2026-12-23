@@ -10,7 +10,7 @@ Everything runs inside Creo: no PowerShell, no terminal, nothing to install.
 
 | File | What it is | Yours to edit? |
 |---|---|---|
-| `creo_fixtures.json` | <!-- builder-counts -->Every Creo design (172, in 11 parts)<!-- /builder-counts -->: file name, template, booklet steps, the Creo tools, the expected values, and for a twin the one number that changes | no (generated) |
+| `creo_fixtures.json` | <!-- builder-counts -->Every Creo design (172, in 11 batches)<!-- /builder-counts -->: file name, template, booklet steps, the Creo tools, the expected values, and for a twin the one number that changes | no (generated) |
 | `build_creo.html` | The builder: a Creo.JS page that checks your setup once, makes or opens each design, checks it against the answer key, blanks personal parameters, saves, exports STEP, writes `results.json` and `FixtureBuilder.log`, and makes the zip for us | no (generated) |
 | `creo_recipes.creojs` | One function per design. This is where your code goes | **yes** |
 | `pack_creo.ps1` | Optional: the same zip from Windows PowerShell, only if the page can't save files on your PC | no (generated) |
@@ -21,24 +21,24 @@ its expected values; `creo_fixtures.json` carries both, so you need nothing else
 
 ## Run it
 
-The kit is <!-- builder-counts -->split into 11 parts of about 20<!-- /builder-counts --> designs each. Run one part, send its zip, then run the next. A short
+The kit is <!-- builder-counts -->split into 11 batches of about 20<!-- /builder-counts --> designs each. Run one batch, send its zip, then run the next. A short
 run loses little if Creo or the PC stops, and you never have to start over.
 
 1. Make a new, empty folder outside your user folder: `C:\Users\Public\FixtureOut\creo-1`. Creo writes the folder
    it saves in into every file, so the builder refuses a folder inside your user folder, OneDrive or a network
-   share. Use the same folder for every part: a twin finds its base there.
+   share. Use the same folder for every batch: a twin finds its base there.
 2. Put `build_creo.html` and `creo_recipes.creojs` in it, and copy `creojs.js` from your Creo.JS setup next to them
    (we don't ship PTC's files).
 3. Start Creo. **File → Manage Session → Select Working Directory**, and pick that folder.
 4. Open `build_creo.html` in Creo's browser, the way you open your other Creo.JS pages.
-5. Type your Creo release (for example `10.0.3.0`). **Run** shows the next part to do (<!-- builder-counts -->`Part 1 of 11: P01a to …`<!-- /builder-counts -->).
+5. Type your Creo release (for example `10.0.3.0`). **Run** shows the next batch to do (<!-- builder-counts -->`Batch 1 of 11: P01a to …`<!-- /builder-counts -->).
    Click **Run** and leave Creo alone until the line under the buttons changes.
 6. Under **Make the zip**, click the file picker, choose the working folder (all of it), and click **Make the
    zip**. When Creo asks where to save it, pick your **Desktop**.
 7. The page says <!-- builder-counts -->`Attach this file in the DM to Dutchy: Creo-10.0.3.0-…-part-1-of-11.zip`<!-- /builder-counts -->. Attach that file in a
-   Discord direct message to **Dutchy**, and say which Creo release you used. Then run the next part.
+   Discord direct message to **Dutchy**, and say which Creo release you used. Then run the next batch.
 
-The page remembers which parts are done (in Creo's browser, so a reset PC starts again at part 1). To run only some
+The page remembers which batches are done (in Creo's browser, so a reset PC starts again at batch 1). To run only some
 designs, list them in **Only these designs** (`P01a P01b`) instead of a part.
 
 **Before the first design**, the builder checks once that Creo can make a part in millimeters, save it in your
@@ -55,7 +55,7 @@ installer → Modify).
 
 **Time budget:** each design gets 120 seconds, checked between its steps. A design over it is stopped, marked
 `failed` with the step it reached, and skipped in later runs (tick **Retry slow designs** to try it again). A
-call that hangs inside Creo itself can't be cut short from a page; running in parts is what limits that.
+call that hangs inside Creo itself can't be cut short from a page; running in batches is what limits that.
 
 If **Make the zip** saves nothing on your PC, tell Dutchy. Meanwhile, if your PC allows PowerShell: click **Save
 results** and **Save log**, put both in the folder, and run `pack_creo.ps1` there, which makes the same zip.
@@ -162,7 +162,7 @@ stay private unless you tell us they may join the public test collection (CC0).
 
 Native CAD files (.prt, .asm…) carry your Windows user and computer name inside them; we keep native files private and publish only STEP and files we've checked clean.
 
-- **Fixtures:** each part's zip from **Make the zip**, attached in a Discord direct message to **Dutchy**.
+- **Fixtures:** each batch's zip from **Make the zip**, attached in a Discord direct message to **Dutchy**.
 - **Code:** your `creo_recipes.creojs`, zipped, to Dutchy in a Discord direct message or in your Creo thread.
   Contributions are CC0 (public domain). Original code only: no PTC sample code, no `creojs.js`, no other PTC
   files. We fold your functions into the published kit, so the next person with another Creo release runs the
@@ -204,7 +204,7 @@ then A), give me numbered click-by-click steps for my Creo release from its "ste
 a twin, which one value to change from its base. Keep each design to one short list. After every few designs I
 run build_creo.html with "Use files already in the folder" ticked and give you results.json; for a failed row,
 tell me what to fix from the measured numbers. Twins with a "single_change" are made by the builder itself, so
-skip those once their base passes. After each part I click Make the zip on the page and send the zip to Dutchy in
+skip those once their base passes. After each batch I click Make the zip on the page and send the zip to Dutchy in
 a Discord direct message.
 ```
 

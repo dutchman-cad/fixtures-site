@@ -5,7 +5,7 @@
 # Sheet metal (S): needs the free SheetMetal add-on, pinned to commit c505f5ea60f5e627bc3930ad846f7ba5a1edbb27 (version 0.8.27),
 #                 in FreeCAD's user Mod folder or at $FIXTURE_SHEETMETAL. Without it the S recipes say so, not_scripted.
 # Subset:         $FIXTURE_FILTER=P01a,P02a  builds only those recipe ids.
-# In parts:       about 20 recipes per part, each part its own folder and zip with "part k of N" in results.json: set RUN_PART below
+# In batches:     about 20 recipes per batch, each batch its own folder and zip with "part k of N" in results.json: set RUN_PART below
 #                 (or $FIXTURE_PART). Each recipe has a 120 s time budget, checked between steps.
 # Hand-off:       the finished zip is also copied to the Desktop (as the system resolves it) and shown; the message ends with
 #                 "Attach this file in the DM:" and its full path.
@@ -20,10 +20,10 @@ import time
 import zipfile
 from pathlib import Path
 
-BUILDER_VERSION = '2026.12.18.1'
+BUILDER_VERSION = '2026.12.22.1'
 SCRIPT_NAME = 'build_freecad'
 NEUTRAL = 'Fixture Builder'
-# Run in parts: 'all' runs every recipe in one go. Put a part number here (1, 2, ...) to run only that part.
+# Run in batches: 'all' runs every recipe in one go. Put a batch number here (1, 2, ...) to run only that batch.
 RUN_PART = 'all'
 # Discord's limit for a message with a file on a free account, and what the contributor page takes for one builder zip.
 DISCORD_LIMIT_BYTES = 10 * 1024 * 1024
@@ -1306,7 +1306,7 @@ def budget_row(row, exc, seconds=HO_BUDGET_SECONDS):
     return row
 
 
-# ---------------------------------------------------------------- run in parts
+# ---------------------------------------------------------------- run in batches (a person reads "batch"; settings and file names say "part")
 def ho_part_request(script_file=None, env=None, injected=None, constant=''):
     """Which part to run: None (the whole run) or a part number. Order: the value a queue job injects, the FIXTURE_PART
     environment variable, a part.txt beside the script, the RUN_PART line at the top of the script."""
@@ -1325,7 +1325,7 @@ def ho_part_request(script_file=None, env=None, injected=None, constant=''):
     if raw in ('', 'all', '0'):
         return None
     if not re.fullmatch(r'[0-9]{1,3}', raw):
-        raise PreflightStop('The part to run must be a number such as 1 (or the word all), not "%s". Fix the part setting '
+        raise PreflightStop('The batch to run must be a number such as 1 (or the word all), not "%s". Fix the batch setting '
                             '(part.txt, FIXTURE_PART or the RUN_PART line) and run again.' % re.sub(r'[^\w .-]', '?', raw)[:20])
     return int(raw)
 
@@ -1336,7 +1336,7 @@ def ho_part_size(env=None, injected=None):
     if not raw:
         return HO_PART_SIZE
     if not re.fullmatch(r'[0-9]{1,3}', raw) or int(raw) < 1:
-        raise PreflightStop('FIXTURE_PART_SIZE must be a whole number of recipes per part, such as 20.')
+        raise PreflightStop('FIXTURE_PART_SIZE must be a whole number of recipes per batch, such as 20.')
     return int(raw)
 
 
@@ -1361,13 +1361,27 @@ def ho_select_part(items, request, size=HO_PART_SIZE, is_work=None):
         return list(items), 0, 1
     parts = ho_split(items, size, is_work)
     if request > len(parts):
-        raise PreflightStop('This run has %d part%s, so part %d does not exist. Use a number from 1 to %d, or all.'
-                            % (len(parts), '' if len(parts) == 1 else 's', request, len(parts)))
+        raise PreflightStop('This run has %d batch%s, so batch %d does not exist. Use a number from 1 to %d, or all.'
+                            % (len(parts), '' if len(parts) == 1 else 'es', request, len(parts)))
     return parts[request - 1], request, len(parts)
 
 
 def ho_part_label(number, count):
     return 'part %d of %d' % (number, count)
+
+
+def ho_batch_label(number, count):
+    return 'batch %d of %d' % (number, count)
+
+
+def ho_batch_intro(number, count, items, minutes=0):
+    """The size of a batch, said before it starts. minutes is given only where the builder has a figure for it."""
+    return 'Batch %d of %d: %d small test part%s%s. Many look alike, that\'s normal.' % (
+        number, count, items, '' if items == 1 else 's', ', about %d minutes' % minutes if minutes else '')
+
+
+def ho_progress(recipe_id, index, total):
+    return '%s, %d of %d' % (recipe_id, index, total)
 
 
 def ho_part_suffix(number, count):
@@ -1514,7 +1528,7 @@ def ho_finish_message(results, attach, number=0, count=1, note='', log_name='Fix
     lines = ['%d recipe%s: %d built, %d failed, %d not scripted (details in %s).'
              % (len(results), '' if len(results) == 1 else 's', tally('ok'), tally('failed'), tally('not_scripted'), log_name)]
     if number:
-        lines[0] = ho_part_label(number, count).capitalize() + ': ' + lines[0]
+        lines.insert(0, 'Batch %d is done: %d of %d built.' % (number, tally('ok'), len(results)))
     if skipped:
         lines.append('Skipped, over the %d s budget: %s.' % (HO_BUDGET_SECONDS, ', '.join(skipped[:12]) + (' ...' if len(skipped) > 12 else '')))
     if note:
@@ -1522,9 +1536,10 @@ def ho_finish_message(results, attach, number=0, count=1, note='', log_name='Fix
     lines.append('Attach this file in the DM:')
     lines.append(str(attach))
     if number and number < count:
-        lines.append('Then run %s: set the part to %d and run the builder again.' % (ho_part_label(number + 1, count), number + 1))
+        lines.append('For %s, put %d in part.txt (or FIXTURE_PART, or the RUN_PART line) and run the builder again.'
+                     % (ho_batch_label(number + 1, count), number + 1))
     elif number:
-        lines.append('That was the last part.')
+        lines.append('That was the last batch.')
     return '\n'.join(lines)
 
 
@@ -6362,13 +6377,15 @@ def run_main():
         with log_path.open('a', encoding='utf-8') as log:
             log.write('NOTE ' + note + '\n')
     if part_no:
+        intro = ho_batch_intro(part_no, part_count, len(recipes))
+        print(intro, flush=True)
         with log_path.open('a', encoding='utf-8') as log:
-            log.write(ho_part_label(part_no, part_count) + '\n')
-    for recipe in recipes:
+            log.write(ho_batch_label(part_no, part_count) + '\n' + intro + '\n')
+    for index, recipe in enumerate(recipes, 1):
         started = time.monotonic()
         budget_start()
         with log_path.open('a', encoding='utf-8') as log:
-            log.write('START ' + recipe['id'] + '\n')
+            log.write(ho_progress(recipe['id'], index, len(recipes)) + '\nSTART ' + recipe['id'] + '\n')
         row = dict(id=recipe['id'], status='failed', error='', files=[], app='FreeCAD',
                    version=version, builder_version=BUILDER_VERSION, build=build, seconds=0, output_folder=out.name)
         try:

@@ -1,6 +1,6 @@
 Attribute VB_Name = "TempProbe"
 Option Explicit
-' TempProbe 2026.12.22.5. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\TempProbe.swp, File > Import File, pick
+' TempProbe 2026.12.23.1. SolidWorks: Tools > Macro > New, save as C:\cadmpeg-repro\TempProbe.swp, File > Import File, pick
 ' this .bas. SolidWorks also makes an empty module of its own: open the one with this long text, click inside main, press Run.
 ' It makes one new part (a 10 mm block), saves it as C:\cadmpeg-repro\probe\TempProbe.SLDPRT, closes it, reads the saved file
 ' back (compressed parts included) and says PASS or FAIL for paths, and below that whether your user name is in the file. It opens,
@@ -73,7 +73,7 @@ Public Sub main()
     Else
         verdict = verdict & vbCrLf & vbCrLf & "TEMP does NOT point at C:\cadmpeg-repro\tmp: close SolidWorks and start it with Start-SolidWorks-Clean.cmd."
     End If
-    verdict = verdict & nameResult & templates & vbCrLf & vbCrLf & "TempProbe 2026.12.22.5, SolidWorks revision " & revision
+    verdict = verdict & nameResult & templates & vbCrLf & vbCrLf & "TempProbe 2026.12.23.1, SolidWorks revision " & revision
     On Error Resume Next
     channel = FreeFile
     Open PROBE_RESULT For Output As #channel
@@ -88,7 +88,7 @@ Public Sub main()
     MsgBox shown, icon, "TempProbe"
     Exit Sub
 Failed:
-    MsgBox "FAIL: TempProbe stopped with error " & CStr(Err.Number) & ". Nothing was checked." & vbCrLf & "TempProbe 2026.12.22.5", vbExclamation, "TempProbe"
+    MsgBox "FAIL: TempProbe stopped with error " & CStr(Err.Number) & ". Nothing was checked." & vbCrLf & "TempProbe 2026.12.23.1", vbExclamation, "TempProbe"
 End Sub
 
 Private Function TemplateNotes() As String

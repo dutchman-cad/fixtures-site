@@ -3,7 +3,7 @@ Option Explicit
 ' Dutchman Fixtures launcher for SolidWorks. Import this module once; it rarely changes.
 ' Run main to build and send a batch. Run settings to change your answers or to opt in to automatic upload (off unless you turn it on). Run upload to resend the last zip. A zip too big for a Discord message (over 10 MB) is offered for upload to your contributor page when a run ends.
 ' Late binding only: no references are needed.
-Private Const LAUNCHER_VERSION As String = "2"
+Private Const LAUNCHER_VERSION As String = "3"
 Private Const MANIFEST_URL As String = "https://fixtures.dutchmancad.xyz/builders/solidworks/latest.json"
 Private Const BAS_URL As String = "https://fixtures.dutchmancad.xyz/builders/solidworks/FixtureBuilder.bas"
 ' Discord's limit for a message with a file on a free account, and what the contributor page takes for one builder zip.
@@ -73,12 +73,12 @@ Public Sub settings()
         GetSetting(SETTINGS_APP, SETTINGS_SECTION, "RunMode", "left"))
     answer = LCase$(Trim$(answer))
     If answer = "left" Or answer = "full" Then SaveSetting SETTINGS_APP, SETTINGS_SECTION, "RunMode", answer
-    ' Running in parts: the builder asks "Run in parts?" at the start of each run unless this answer decides it (the builder reads PartPlan).
+    ' Batches: the builder asks which batch at the start of each run unless this answer decides it (the builder reads PartPlan).
     If Len(Environ$("FIXTURE_UNATTENDED")) = 0 Then
         answer = InputBox("Only these designs (ids separated by spaces; empty = all)", "Dutchman Fixtures", GetSetting(SETTINGS_APP, SETTINGS_SECTION, "OnlyDesigns", ""))
         SaveSetting SETTINGS_APP, SETTINGS_SECTION, "OnlyDesigns", answer
     End If
-    answer = InputBox("Run in parts. Leave empty to be asked each run (the usual choice), or type all (never ask, everything at once) or parts (never ask Yes or No, go straight to which part).", "Dutchman Fixtures", _
+    answer = InputBox("Batches. Leave empty to be asked which batch at each run (the usual choice). Type all to never ask and build everything in one go: SolidWorks can freeze on a long run.", "Dutchman Fixtures", _
         GetSetting(SETTINGS_APP, SETTINGS_SECTION, "PartPlan", ""))
     answer = LCase$(Trim$(answer))
     If answer = "all" Or answer = "parts" Or Len(answer) = 0 Then SaveSetting SETTINGS_APP, SETTINGS_SECTION, "PartPlan", answer

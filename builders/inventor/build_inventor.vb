@@ -103,7 +103,7 @@ Private outputRoot As String
 ' Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 ' output folder. An existing folder is never reused, cleared or overwritten.
 Private Const ScriptName As String = "build_inventor"
-Private Const BuilderVersion As String = "2026.12.19.1"
+Private Const BuilderVersion As String = "2026.12.22.1"
 Private planes As Dictionary(Of String, Object)
 ' Sketch points created so far in the current sketch, and projected lines (2016-2021 connect new geometry to them).
 Private joints As New List(Of Object)()
@@ -301,11 +301,11 @@ Sub RunRecipes(major As Integer, output As String)
     designs = SelectDesigns(designs, only)
     Dim sharedFolder As Boolean = (If(System.Environment.GetEnvironmentVariable("FIXTURE_SHARED_FOLDER"), "").Trim() = "1")
     Dim unattended As Boolean = sharedFolder OrElse (If(System.Environment.GetEnvironmentVariable("FIXTURE_UNATTENDED"), "").Trim() = "1")
-    ' Run in parts: FIXTURE_PART_SIZE (recipes per part), else a question for a person; every part is its own folder and zip, "part k of N" in results.json.
+    ' Run in batches: FIXTURE_PART_SIZE (recipes per batch), else a question for a person; every batch is its own folder and zip, "part k of N" in results.json.
     Dim partSize As Integer = 0
     Dim sizeText As String = If(System.Environment.GetEnvironmentVariable("FIXTURE_PART_SIZE"), "").Trim()
     If sizeText = "" AndAlso Not unattended Then
-        sizeText = InputBox("Recipes per part? About 20 takes about 5 minutes, and every part gives its own zip to send. Leave empty to run everything in one go.", "Inventor fixtures", "")
+        sizeText = InputBox("Run in batches? Type how many test parts go in one batch. 20 takes about 5 minutes. Every batch gives its own zip to send. Leave empty to build everything in one go.", "Inventor fixtures", "")
     End If
     Integer.TryParse(sizeText.Trim(), partSize)
     If partSize = 1 AndAlso sizeText.Trim() = "1" Then
@@ -317,7 +317,7 @@ Sub RunRecipes(major As Integer, output As String)
     Dim partKey As String = ""
     If partSize > 0 Then
         If sharedFolder Then
-            Throw New InvalidOperationException(StopPrefix & "Run in parts and FIXTURE_SHARED_FOLDER cannot be used together: use one of them.")
+            Throw New InvalidOperationException(StopPrefix & "Run in batches and FIXTURE_SHARED_FOLDER cannot be used together: use one of them.")
         End If
         Dim allIds As New List(Of String)()
         For Each entry As Object In designs
@@ -333,7 +333,7 @@ Sub RunRecipes(major As Integer, output As String)
         End If
         Integer.TryParse(If(System.Environment.GetEnvironmentVariable("FIXTURE_PART"), "").Trim(), partK)
         If partK > partN Then
-            Throw New InvalidOperationException(StopPrefix & "There are only " & CStr(partN) & " parts: FIXTURE_PART must be 1 to " & CStr(partN) & ".")
+            Throw New InvalidOperationException(StopPrefix & "There are only " & CStr(partN) & " batches: FIXTURE_PART must be 1 to " & CStr(partN) & ".")
         End If
         If partK <= 0 Then
             For candidate As Integer = 1 To partN
@@ -344,7 +344,7 @@ Sub RunRecipes(major As Integer, output As String)
             Next
         End If
         If partK <= 0 Then
-            Throw New InvalidOperationException(StopPrefix & "All " & CStr(partN) & " parts are done and sent. To run again from part 1, delete " & PartsFile & " in the output folder.")
+            Throw New InvalidOperationException(StopPrefix & "All " & CStr(partN) & " batches are done and sent. To run again from batch 1, delete " & PartsFile & " in the output folder.")
         End If
         Dim partIds As List(Of String) = allIds.GetRange((partK - 1) * partSize, Math.Min(partSize, allIds.Count - (partK - 1) * partSize))
         designs = SelectDesigns(designs, partIds)
@@ -377,10 +377,23 @@ Sub RunRecipes(major As Integer, output As String)
     Dim results As New List(Of Object)()
     Dim archiveFiles As New List(Of String)()
     Dim stoppedText As String = ""
+    Dim batchCount As Integer = 0
+    For Each counted As Object In designs
+        batchCount += 1
+    Next
     If partK > 0 Then
-        System.IO.File.AppendAllText(logPath, Stamp() & " part " & CStr(partK) & " of " & CStr(partN) & vbCrLf)
+        System.IO.File.AppendAllText(logPath, Stamp() & " batch " & CStr(partK) & " of " & CStr(partN) & vbCrLf)
+        Dim intro As String = "Batch " & CStr(partK) & " of " & CStr(partN) & ": " & CStr(batchCount) & " small test part" & If(batchCount = 1, "", "s") & If(partSize = PartSizeDefault, ", about 5 minutes", "") & ". Many look alike, that's normal."
+        System.IO.File.AppendAllText(logPath, Stamp() & " " & intro & vbCrLf)
+        ShowProgress(intro)
+        If Not unattended Then
+            MsgBox(intro)
+        End If
     End If
+    Dim position As Integer = 0
     For Each design As Object In designs
+        position += 1
+        ShowProgress(CStr(design("id")) & ", " & CStr(position) & " of " & CStr(batchCount))
         If built.ContainsKey(CStr(design("id"))) Then
             results.Add(New Dictionary(Of String, Object) From {{"id", design("id")}, {"status", "skipped_built"}, {"error", ""}, {"built_in", System.IO.Path.GetFileName(root)}, {"files", New String() {}}, {"app", "Inventor"}, {"version", version}, {"build", build}, {"seconds", 0}, {"output_folder", System.IO.Path.GetFileName(root)}})
             System.IO.File.AppendAllText(logPath, Stamp() & " " & CStr(design("id")) & " skipped_built: built in " & System.IO.Path.GetFileName(root) & vbCrLf)
@@ -623,7 +636,12 @@ Sub RunRecipes(major As Integer, output As String)
             System.IO.File.WriteAllText(System.IO.Path.Combine(output, PartsFile), serializer.Serialize(progressData), New System.Text.UTF8Encoding(False))
         Catch ex As Exception
         End Try
-        extraText &= If(extraText <> "", vbLf, "") & "Part " & CStr(partK) & " of " & CStr(partN) & " is done." & If(nextPart > 0, " Attach the file below, then run this rule again for part " & CStr(nextPart) & ".", " That was the last part.")
+        If stoppedText <> "" Then
+            ' The batch is already recorded as done, so only FIXTURE_PART brings it back.
+            extraText &= vbLf & "Batch " & CStr(partK) & " isn't finished: " & CStr(okCount) & " of " & CStr(batchCount) & " are built. To build this batch again, set FIXTURE_PART=" & CStr(partK) & " and run this rule again. It builds the whole batch again."
+        Else
+            extraText &= If(extraText <> "", vbLf, "") & "Batch " & CStr(partK) & " is done: " & CStr(okCount) & " of " & CStr(batchCount) & " built." & If(nextPart > 0, " Attach the file below, then run this rule again for batch " & CStr(nextPart) & ".", " That was the last batch.")
+        End If
     End If
     ' The log keeps the neutral path; only the person's own box shows the Desktop path.
     System.IO.File.AppendAllText(logPath, FinishMessage(finalRows.Count, okCount, failCount, skipCount, zipPath, extraText).Replace(vbLf, vbCrLf) & vbCrLf)
@@ -1654,6 +1672,14 @@ Sub CheckZip(zipPath As String)
             End If
         Next
     End Using
+End Sub
+
+Sub ShowProgress(text As String)
+    ' Inventor's status bar. A failure to show where the run is never stops it.
+    Try
+        app.StatusBarText = text
+    Catch ex As Exception
+    End Try
 End Sub
 
 Function HandOff(zipPath As String) As String

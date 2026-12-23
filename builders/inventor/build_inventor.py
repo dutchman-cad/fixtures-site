@@ -16,7 +16,7 @@ import zlib
 # Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 # output folder. An existing folder is never reused, cleared or overwritten.
 SCRIPT_NAME = "build_inventor"
-BUILDER_VERSION = "2026.12.19.1"
+BUILDER_VERSION = "2026.12.22.1"
 RECIPE_SECONDS = 120
 # Discord's limit for a message with a file on a free account, and what the contributor page takes for one builder zip.
 DISCORD_LIMIT_BYTES = 10 * 1024 * 1024
@@ -2754,7 +2754,7 @@ def preflight(app, output, designs, ctx=None):
 
 
 def part_size_from_env(env=None):
-    """FIXTURE_PART_SIZE: recipes per part (1 or more); "1" is not a size but a switch for the usual 20; empty or 0: one run."""
+    """FIXTURE_PART_SIZE: recipes per batch (1 or more); "1" is not a size but a switch for the usual 20; empty or 0: one run."""
     value = str((os.environ if env is None else env).get("FIXTURE_PART_SIZE", "")).strip()
     if not value.isdigit() or int(value) <= 0:
         return 0
@@ -2788,12 +2788,12 @@ def plan_part(output, designs, size, number=0):
     done = [k for k in progress.get("done", []) if isinstance(k, int)] if all(progress.get(key) == value for key, value in plan.items()) else []
     if number:
         if number > len(chunks):
-            raise PreflightStop("There are only %d parts: FIXTURE_PART must be 1 to %d." % (len(chunks), len(chunks)))
+            raise PreflightStop("There are only %d batches: FIXTURE_PART must be 1 to %d." % (len(chunks), len(chunks)))
         k = number
     else:
         todo = [k for k in range(1, len(chunks) + 1) if k not in done]
         if not todo:
-            raise PreflightStop("All %d parts are done and sent. To run again from part 1, delete %s in the output folder." % (len(chunks), PARTS_FILE))
+            raise PreflightStop("All %d batches are done and sent. To run again from batch 1, delete %s in the output folder." % (len(chunks), PARTS_FILE))
         k = todo[0]
     return {"k": k, "n": len(chunks), "ids": chunks[k - 1], "done": done, "plan": plan}
 
@@ -4256,7 +4256,14 @@ def finish_message(rows, zip_path, part=None, stopped=""):
     if stopped:
         lines.append(stopped)
     if part:
-        lines.append("Part %d of %d is done." % (part["k"], part["n"]) + (" Attach the file below, then run this builder again for part %d." % part["next"] if part["next"] else " That was the last part."))
+        built = count("ok") + count("skipped_built")
+        if stopped:
+            # The batch is already recorded as done, so only FIXTURE_PART brings it back.
+            lines.append("Batch %d isn't finished: %d of %d are built. To build this batch again, set FIXTURE_PART=%d and run this builder again. It builds the whole batch again."
+                         % (part["k"], built, part.get("count", len(rows)), part["k"]))
+        else:
+            lines.append("Batch %d is done: %d of %d built." % (part["k"], built, part.get("count", len(rows)))
+                         + (" Attach the file below, then run this builder again for batch %d." % part["next"] if part["next"] else " That was the last batch."))
     lines.append("Attach this file in the DM:")
     lines.append(str(zip_path))
     return "\n".join(lines)
@@ -4357,11 +4364,12 @@ def run_recipes_inner(app, output, designs, only, shared, state):
     part = None
     size = part_size_from_env()
     if size and shared:
-        raise PreflightStop("FIXTURE_PART_SIZE (run in parts) and FIXTURE_SHARED_FOLDER cannot be used together: use one of them.")
+        raise PreflightStop("FIXTURE_PART_SIZE (run in batches) and FIXTURE_SHARED_FOLDER cannot be used together: use one of them.")
     if size:
         part = plan_part(output, selected, size, part_number_from_env())
         selected = select_designs(selected, part["ids"])   # a drawing's model comes along into the same part
         folder_name += "-part-%d-of-%d" % (part["k"], part["n"])
+        part["count"] = len(selected)
     live = [design for design in selected if will_run(design, major)]
     if live:
         preflight(app, output, live)   # once, before recipe 1: output folder, add-ins, templates
@@ -4379,13 +4387,26 @@ def run_recipes_inner(app, output, designs, only, shared, state):
     if only is not None or shared:
         with log_path.open("a", encoding="utf-8") as log:
             log.write(stamp() + " run mode: %d recipes selected%s\n" % (len(selected), ", shared folder" if shared else ""))
+    def say(text, show=False):
+        try:
+            app.StatusBarText = text
+        except Exception:
+            pass  # showing where the run is never stops it
+        with log_path.open("a", encoding="utf-8") as log:
+            log.write(stamp() + " " + text + "\n")
+        if show:
+            print(text)
+
     if part:
         with log_path.open("a", encoding="utf-8") as log:
-            log.write(stamp() + " part %d of %d: %d recipes\n" % (part["k"], part["n"], len(selected)))
+            log.write(stamp() + " batch %d of %d: %d recipes\n" % (part["k"], part["n"], len(selected)))
+        say("Batch %d of %d: %d small test part%s%s. Many look alike, that's normal." % (
+            part["k"], part["n"], len(selected), "" if len(selected) == 1 else "s", ", about 5 minutes" if size == PART_SIZE_DEFAULT else ""), show=True)
     results = []
     stopped = ""
     state["rows"] = results
-    for design in selected:
+    for index, design in enumerate(selected, 1):
+        say("%s, %d of %d" % (design["id"], index, len(selected)))
         if design["id"] in built:
             results.append(dict(id=design["id"], status="skipped_built", error="", built_in=root.name, files=[], app="Inventor",
                                 version=version, build=build, seconds=0, output_folder=root.name))
