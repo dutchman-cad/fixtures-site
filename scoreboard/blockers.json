@@ -261,7 +261,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 74,
+     "cells": 70,
      "examples": [
       {
        "recipe": "P04f",
@@ -296,7 +296,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 30,
+     "cells": 33,
      "examples": [
       {
        "recipe": "P04d",
@@ -352,6 +352,31 @@
     },
     {
      "rank": 4,
+     "code": "sc-step-import-empty",
+     "owner": "SolidCraft",
+     "title": "SolidCraft imported no body",
+     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
+      },
+      {
+       "recipe": "X10d",
+       "cell": "cells/X10d/inventor.json",
+       "page": "#c-X10d-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 5,
      "code": "chamfer-unresolved",
      "owner": "Dutchman mapping",
      "title": "Chamfer not resolved",
@@ -367,26 +392,6 @@
        "recipe": "P05f",
        "cell": "cells/P05f/inventor.json",
        "page": "#c-P05f-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 5,
-     "code": "sc-step-import-empty",
-     "owner": "SolidCraft",
-     "title": "SolidCraft imported no body",
-     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
-     "cells": 2,
-     "examples": [
-      {
-       "recipe": "X10a",
-       "cell": "cells/X10a/inventor.json",
-       "page": "#c-X10a-inventor"
-      },
-      {
-       "recipe": "X10b",
-       "cell": "cells/X10b/inventor.json",
-       "page": "#c-X10b-inventor"
       }
      ]
     },
@@ -1853,12 +1858,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 426
+   "cells": 422
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 248
+   "cells": 251
   },
   {
    "code": "no-reader",
@@ -1941,6 +1946,11 @@
    "cells": 3
   },
   {
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
+   "cells": 3
+  },
+  {
    "code": "extrude-cylinder-end",
    "owner": "Dutchman mapping",
    "cells": 2
@@ -1972,11 +1982,6 @@
   },
   {
    "code": "sc-replay-shape",
-   "owner": "SolidCraft",
-   "cells": 2
-  },
-  {
-   "code": "sc-step-import-empty",
    "owner": "SolidCraft",
    "cells": 2
   },
@@ -2026,7 +2031,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-23T03:03:19+00:00",
+ "generated": "2026-12-23T03:33:52+00:00",
  "measured_at": "2026-12-23T00:03:26.264911Z",
  "dutchman": "0.6.2"
 }
