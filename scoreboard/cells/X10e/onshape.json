@@ -15,16 +15,16 @@
  "stopped": true,
  "first_stop": null,
  "reason": {
-  "code": "parts-placed-only",
-  "owner": "Dutchman mapping",
-  "title": "Parts placed as shapes only",
-  "explain": "No part's history was written; the parts were placed as geometry without an editable timeline.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-X10e-onshape",
  "downloads": [],
- "generated": "2026-12-23T01:28:02+00:00",
+ "generated": "2026-12-23T01:57:06+00:00",
  "measured_at": "2026-12-23T00:03:26.264911Z",
  "dutchman": "0.6.2",
  "solidcraft": "0.52.0"
