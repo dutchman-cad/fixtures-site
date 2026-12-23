@@ -857,6 +857,38 @@
   "scripted": true,
   "why_not": ""
  },
+ "P39a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P40a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P40b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P40c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P40d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P41a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P42a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P42b": {
+  "scripted": true,
+  "why_not": ""
+ },
  "S01a": {
   "scripted": true,
   "why_not": ""
@@ -1046,6 +1078,22 @@
   "why_not": ""
  },
  "S18a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S19a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S19b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S20a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S20b": {
   "scripted": true,
   "why_not": ""
  },
