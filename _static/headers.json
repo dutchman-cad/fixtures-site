@@ -3863,6 +3863,15 @@
   "/scoreboard/cells/O09a/onshape.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/O45a/onshape.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/O45b/onshape.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/O46a/onshape.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/P01a/alibre.json": {
    "cache-control": "public, max-age=300"
   },

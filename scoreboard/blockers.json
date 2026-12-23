@@ -2381,9 +2381,9 @@
   },
   "onshape": {
    "name": "Onshape",
-   "cells": 88,
-   "full": 35,
-   "stopped": 53,
+   "cells": 91,
+   "full": 36,
+   "stopped": 55,
    "blockers": [
     {
      "rank": 1,
@@ -2391,7 +2391,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 29,
+     "cells": 31,
      "examples": [
       {
        "recipe": "P04d",
@@ -2544,7 +2544,7 @@
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 381
+   "cells": 383
   },
   {
    "code": "unclassified",
@@ -2747,7 +2747,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-22T22:34:21+00:00",
- "measured_at": "2026-12-22T21:26:23.961339Z",
+ "generated": "2026-12-23T00:26:23+00:00",
+ "measured_at": "2026-12-23T00:03:26.264911Z",
  "dutchman": "0.6.2"
 }
