@@ -1805,9 +1805,9 @@
   },
   "onshape": {
    "name": "Onshape",
-   "cells": 91,
-   "full": 36,
-   "stopped": 55,
+   "cells": 167,
+   "full": 40,
+   "stopped": 127,
    "blockers": [
     {
      "rank": 1,
@@ -1815,7 +1815,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 55,
+     "cells": 127,
      "examples": [
       {
        "recipe": "P04d",
@@ -1858,7 +1858,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 447
+   "cells": 519
   },
   {
    "code": "native-not-mapped",
@@ -2031,7 +2031,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-23T08:34:37+00:00",
+ "generated": "2026-12-23T10:02:15+00:00",
  "measured_at": "2026-12-23T08:00:09.227401Z",
  "dutchman": "0.6.3 (700 of 2213 files; the rest carried from an earlier release)"
 }
