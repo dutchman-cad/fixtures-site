@@ -199,12 +199,6 @@
    "title": "Rebuilt body shape differs",
    "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original."
   },
-  "sc-step-import-empty": {
-   "code": "sc-step-import-empty",
-   "owner": "SolidCraft",
-   "title": "SolidCraft imported no body",
-   "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies."
-  },
   "shape-differs": {
    "code": "shape-differs",
    "owner": "unclassified",
@@ -261,7 +255,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 70,
+     "cells": 83,
      "examples": [
       {
        "recipe": "P04f",
@@ -296,7 +290,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 33,
+     "cells": 23,
      "examples": [
       {
        "recipe": "P04d",
@@ -319,9 +313,9 @@
        "page": "#c-P11b-inventor"
       },
       {
-       "recipe": "P14a",
-       "cell": "cells/P14a/inventor.json",
-       "page": "#c-P14a-inventor"
+       "recipe": "P21b",
+       "cell": "cells/P21b/inventor.json",
+       "page": "#c-P21b-inventor"
       }
      ]
     },
@@ -352,31 +346,6 @@
     },
     {
      "rank": 4,
-     "code": "sc-step-import-empty",
-     "owner": "SolidCraft",
-     "title": "SolidCraft imported no body",
-     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
-     "cells": 3,
-     "examples": [
-      {
-       "recipe": "X10a",
-       "cell": "cells/X10a/inventor.json",
-       "page": "#c-X10a-inventor"
-      },
-      {
-       "recipe": "X10b",
-       "cell": "cells/X10b/inventor.json",
-       "page": "#c-X10b-inventor"
-      },
-      {
-       "recipe": "X10d",
-       "cell": "cells/X10d/inventor.json",
-       "page": "#c-X10d-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 5,
      "code": "chamfer-unresolved",
      "owner": "Dutchman mapping",
      "title": "Chamfer not resolved",
@@ -396,7 +365,7 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 5,
      "code": "plate-not-square",
      "owner": "Dutchman mapping",
      "title": "Angled plate not supported",
@@ -872,8 +841,8 @@
   },
   "solidworks": {
    "name": "SolidWorks",
-   "cells": 181,
-   "full": 40,
+   "cells": 183,
+   "full": 42,
    "stopped": 141,
    "blockers": [
     {
@@ -1519,9 +1488,9 @@
   },
   "solidedge": {
    "name": "Solid Edge",
-   "cells": 276,
+   "cells": 278,
    "full": 0,
-   "stopped": 276,
+   "stopped": 278,
    "blockers": [
     {
      "rank": 1,
@@ -1564,7 +1533,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 122,
+     "cells": 124,
      "examples": [
       {
        "recipe": "P04f",
@@ -1805,9 +1774,9 @@
   },
   "onshape": {
    "name": "Onshape",
-   "cells": 167,
-   "full": 40,
-   "stopped": 127,
+   "cells": 169,
+   "full": 41,
+   "stopped": 128,
    "blockers": [
     {
      "rank": 1,
@@ -1815,7 +1784,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 127,
+     "cells": 128,
      "examples": [
       {
        "recipe": "P04d",
@@ -1858,12 +1827,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 519
+   "cells": 535
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 251
+   "cells": 241
   },
   {
    "code": "no-reader",
@@ -1943,11 +1912,6 @@
   {
    "code": "body-reference-missing",
    "owner": "Dutchman mapping",
-   "cells": 3
-  },
-  {
-   "code": "sc-step-import-empty",
-   "owner": "SolidCraft",
    "cells": 3
   },
   {
@@ -2031,7 +1995,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-23T10:02:15+00:00",
- "measured_at": "2026-12-23T08:00:09.227401Z",
- "dutchman": "0.6.3 (700 of 2213 files; the rest carried from an earlier release)"
+ "generated": "2026-12-23T12:03:00+00:00",
+ "measured_at": "2026-12-23T11:19:03.070326Z",
+ "dutchman": "0.6.4 (0 of 2348 files; the rest carried from an earlier release)"
 }

@@ -24,7 +24,7 @@ import time
 import zipfile
 from pathlib import Path
 
-BUILDER_VERSION = '2026.12.23.1'
+BUILDER_VERSION = '2026.12.23.2'
 # Run in batches: 'all' runs every recipe in one go. Put a batch number here (or in part.txt beside this script, or
 # FIXTURE_PART) to run only that batch: about 20 recipes, its own folder and zip, "part k of N" in results.json.
 RUN_PART = 'all'
@@ -2111,7 +2111,7 @@ def build(design, recipe, adsk, component=None):
         # The design type is checked first: hasattr() itself reads the property, and only AttributeError is swallowed.
         if (design.designType != fusion.DesignTypes.DirectDesignType and hasattr(obj, 'healthState')
                 and obj.healthState != fusion.FeatureHealthStates.HealthyFeatureHealthState):
-            raise RuntimeError('Feature is not healthy')
+            raise RuntimeError('Feature is not healthy: %s: %s' % (obj.name, getattr(obj, 'errorOrWarningMessage', 'message unavailable')))
         if spec.get('suppressed_in_tree'):
             obj.timelineObject.isSuppressed = True
             if not obj.timelineObject.isSuppressed:
@@ -3917,20 +3917,20 @@ def run_main(app, adsk):
             if recipe.get('readback'):
                 expected = recipe['readback']
                 if expected.get('volume') is not None and abs(geometry['volume'] - expected['volume']) > 0.01:
-                    raise RuntimeError('Expected volume read-back failed')
+                    raise RuntimeError('Expected volume read-back failed: measured %r mm3; expected %r mm3' % (geometry['volume'], expected['volume']))
                 if any(abs(a-b) > 0.01 for actual, wanted in zip(geometry['bbox'], expected['bbox'])
                        for a, b in zip(actual, wanted) if b is not None):
-                    raise RuntimeError('Expected bounding box read-back failed')
+                    raise RuntimeError('Expected bounding box read-back failed: measured %r mm; expected %r mm' % (geometry['bbox'], expected['bbox']))
                 if design.rootComponent.bRepBodies.count != expected.get('solids', 1):
-                    raise RuntimeError('Expected body count read-back failed')
+                    raise RuntimeError('Expected body count read-back failed: measured %r; expected %r' % (design.rootComponent.bRepBodies.count, expected.get('solids', 1)))
                 for body, wanted in zip(design.rootComponent.bRepBodies, expected.get('bodies', [])):
                     if abs(body.volume*1000-wanted['volume']) > 0.01:
-                        raise RuntimeError('Body volume read-back failed')
+                        raise RuntimeError('Body volume read-back failed: measured %r mm3; expected %r mm3' % (body.volume*1000, wanted['volume']))
                     box = body.boundingBox
                     if any(abs(getattr(point,k)*10-value) > 0.01
                            for point, corner in zip((box.minPoint,box.maxPoint), wanted['bbox'])
                            for k,value in zip('xyz',corner)):
-                        raise RuntimeError('Body bounding box read-back failed')
+                        raise RuntimeError('Body bounding box read-back failed: measured %r mm; expected %r mm' % ([[getattr(p,k)*10 for k in 'xyz'] for p in (box.minPoint,box.maxPoint)], wanted['bbox']))
             budget_step('after the features')
             row['observations'] = list(recipe.get('notes', [])) + [f['observations'] for f in geometry['features'] if f['observations']]
             if recipe.get('live'):

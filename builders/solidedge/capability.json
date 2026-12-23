@@ -230,8 +230,8 @@
   "why_not": ""
  },
  "A23b": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Occurrences.AddByFilename keeps an external link. InternalComponents.CreateInternalComponent was refused in all 8 forms tried and made no component. Unblock: a call that embeds the pin while the block stays linked."
+  "scripted": true,
+  "why_not": ""
  },
  "A23c": {
   "scripted": true,
@@ -758,28 +758,28 @@
   "why_not": ""
  },
  "P17a": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Threads.Add and AddEx return E_INVALIDARG on an outside cylinder in every form tried (768 in the last run), also with the thread data of a shipped sample bolt. Unblock: find an argument form that makes a Thread feature."
+  "scripted": true,
+  "why_not": ""
  },
  "P17b": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Threads.Add and AddEx return E_INVALIDARG on an outside cylinder in every form tried (768 in the last run), also with the thread data of a shipped sample bolt. Unblock: find an argument form that makes a Thread feature."
+  "scripted": true,
+  "why_not": ""
  },
  "P17c": {
   "scripted": true,
   "why_not": ""
  },
  "P17d": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Threads.Add and AddEx return E_INVALIDARG on an outside cylinder in every form tried (768 in the last run), also with the thread data of a shipped sample bolt. Unblock: find an argument form that makes a Thread feature."
+  "scripted": true,
+  "why_not": ""
  },
  "P17e": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Threads.Add and AddEx return E_INVALIDARG on an outside cylinder in every form tried (768 in the last run), also with the thread data of a shipped sample bolt. Unblock: find an argument form that makes a Thread feature."
+  "scripted": true,
+  "why_not": ""
  },
  "P17f": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: Threads.Add and AddEx return E_INVALIDARG on an outside cylinder in every form tried (768 in the last run), also with the thread data of a shipped sample bolt. Unblock: find an argument form that makes a Thread feature."
+  "scripted": true,
+  "why_not": ""
  },
  "P18a": {
   "scripted": true,
@@ -922,8 +922,8 @@
   "why_not": ""
  },
  "S03f": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: round relief works on a partial flange, but these full-length flanges need no relief cut: 9 forms, also with UseGlobalBendReliefWidth, gave exactly the S03a body (17291.316 mm3, 22 faces). Unblock: a relief that changes this corner."
+  "scripted": true,
+  "why_not": ""
  },
  "S04a": {
   "scripted": true,
@@ -1002,8 +1002,8 @@
   "why_not": ""
  },
  "S10a": {
-  "scripted": false,
-  "why_not": "Solid Edge 2026: no call makes a bend between two separate faces; Bends.Add folds one sheet. A contour flange along the edge gives the same body (18,428.319 mm3), but it isn't a Bend step. Unblock: a call that joins two faces with a Bend."
+  "scripted": true,
+  "why_not": ""
  },
  "S11a": {
   "scripted": true,
@@ -1042,6 +1042,10 @@
   "why_not": ""
  },
  "S15b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "S18a": {
   "scripted": true,
   "why_not": ""
  },

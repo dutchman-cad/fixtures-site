@@ -1,4 +1,4 @@
-"""Find out which NX Open calls work in this NX. Run once with File > Execute > NX Open; it takes about five minutes.
+"""Find out which NX Open calls work in this NX. Run once with Alt+F8 (Journal > Play); it takes about five minutes.
 
 It makes scratch parts, never opens or changes yours, and writes one file beside itself: nx_diagnostic.json.
 The scratch parts are closed without saving. The STEP export reads a saved part, so one small block is saved in a new
@@ -946,7 +946,8 @@ def main():
                 pass
     except Exception:
         nx = None
-    output = Path(__file__).resolve().with_suffix('.json')
+    # Not resolve(): it fails on some network and virtual drives (WinError 1005).
+    output = Path(os.path.abspath(__file__)).with_suffix('.json')
     try:
         output.write_text('{}', encoding='utf-8')
     except OSError:

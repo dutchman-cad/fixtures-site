@@ -2555,6 +2555,24 @@
   "/scoreboard/cells/A26b/solidworks.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/A27a/onshape.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/A27a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/A27a/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/A27b/onshape.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/A27b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/A27b/solidworks.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/D01a/freecad.json": {
    "cache-control": "public, max-age=300"
   },
