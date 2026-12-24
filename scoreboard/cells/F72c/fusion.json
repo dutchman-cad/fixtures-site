@@ -1,0 +1,34 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "F72c",
+ "program": "fusion",
+ "program_name": "Fusion",
+ "app": "fusion-current",
+ "status": "Partial history",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 5,
+  "total": 6
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": {
+  "kind": "extrude, to a face",
+  "index": 6
+ },
+ "reason": {
+  "code": "sc-replay-position",
+  "owner": "SolidCraft",
+  "title": "Rebuilt body sits elsewhere",
+  "explain": "SolidCraft's replay put a body in a different place than the original.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F72c-fusion",
+ "downloads": [],
+ "generated": "2026-12-24T21:29:26+00:00",
+ "measured_at": "2026-12-24T21:26:28.914624Z",
+ "dutchman": "0.6.4",
+ "solidcraft": "0.52.0"
+}

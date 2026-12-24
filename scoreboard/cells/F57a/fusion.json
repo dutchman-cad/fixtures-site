@@ -1,0 +1,34 @@
+{
+ "schema": "dutchman-scoreboard-cell/1",
+ "recipe": "F57a",
+ "program": "fusion",
+ "program_name": "Fusion",
+ "app": "fusion-current",
+ "status": "Partial history",
+ "numbers_only": true,
+ "features": {
+  "rebuilt": 3,
+  "total": 4
+ },
+ "matches": null,
+ "wrong_bodies": null,
+ "stopped": true,
+ "first_stop": {
+  "kind": "sheet metal bend lines",
+  "index": 4
+ },
+ "reason": {
+  "code": "sheet-metal-unsupported",
+  "owner": "Dutchman mapping",
+  "title": "Sheet-metal profile not supported",
+  "explain": "A sheet-metal flange whose profile is native, not sketch lines and arcs, is not mapped yet.",
+  "text": null
+ },
+ "others": [],
+ "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F57a-fusion",
+ "downloads": [],
+ "generated": "2026-12-24T21:29:26+00:00",
+ "measured_at": "2026-12-24T21:26:28.914624Z",
+ "dutchman": "0.6.4",
+ "solidcraft": "0.52.0"
+}

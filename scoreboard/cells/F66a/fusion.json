@@ -13,19 +13,22 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "extrude, to a face",
+  "index": 4
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "face-edge-ref",
+  "owner": "cadmpeg decode",
+  "title": "Face or edge reference not resolved",
+  "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F66a-fusion",
  "downloads": [],
- "generated": "2026-12-24T12:56:36+00:00",
- "measured_at": "2026-12-24T12:43:45.001714Z",
+ "generated": "2026-12-24T21:29:26+00:00",
+ "measured_at": "2026-12-24T21:26:28.914624Z",
  "dutchman": "0.6.4",
  "solidcraft": "0.52.0"
 }
