@@ -5354,6 +5354,75 @@
   "/scoreboard/cells/P47c/solidedge.json": {
    "cache-control": "public, max-age=300"
   },
+  "/scoreboard/cells/P47d/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P48a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P48b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P48c/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P48d/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P49a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P49b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P49c/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P49d/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P50a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P50b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P50c/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P51a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P51b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P51c/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P52a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P52b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P53a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P53b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P53c/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P54a/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P54b/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
+  "/scoreboard/cells/P54c/solidedge.json": {
+   "cache-control": "public, max-age=300"
+  },
   "/scoreboard/cells/S01a/creo.json": {
    "cache-control": "public, max-age=300"
   },
