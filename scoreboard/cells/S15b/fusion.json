@@ -18,16 +18,16 @@
   "index": null
  },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "no-solids",
+  "owner": "cadmpeg decode",
+  "title": "No solids or surfaces read",
+  "explain": "cadmpeg found no solid bodies or surfaces in this file that SolidCraft can import.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-S15b-fusion",
  "downloads": [],
- "generated": "2026-12-24T12:56:36+00:00",
+ "generated": "2026-12-24T15:26:56+00:00",
  "measured_at": "2026-12-24T12:43:45.001714Z",
  "dutchman": "0.6.4",
  "solidcraft": "0.52.0"
