@@ -1524,9 +1524,9 @@
   },
   "solidedge": {
    "name": "Solid Edge",
-   "cells": 278,
+   "cells": 296,
    "full": 0,
-   "stopped": 278,
+   "stopped": 296,
    "blockers": [
     {
      "rank": 1,
@@ -1569,7 +1569,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 124,
+     "cells": 142,
      "examples": [
       {
        "recipe": "P04f",
@@ -1587,14 +1587,14 @@
        "page": "#c-P04h-solidedge"
       },
       {
-       "recipe": "P17c",
-       "cell": "cells/P17c/solidedge.json",
-       "page": "#c-P17c-solidedge"
+       "recipe": "P17a",
+       "cell": "cells/P17a/solidedge.json",
+       "page": "#c-P17a-solidedge"
       },
       {
-       "recipe": "P18a",
-       "cell": "cells/P18a/solidedge.json",
-       "page": "#c-P18a-solidedge"
+       "recipe": "P17b",
+       "cell": "cells/P17b/solidedge.json",
+       "page": "#c-P17b-solidedge"
       }
      ]
     },
@@ -1863,7 +1863,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 518
+   "cells": 536
   },
   {
    "code": "native-not-mapped",
@@ -2036,7 +2036,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-24T12:26:49+00:00",
- "measured_at": "2026-12-24T07:43:18.007815Z",
+ "generated": "2026-12-24T12:56:36+00:00",
+ "measured_at": "2026-12-24T12:43:45.001714Z",
  "dutchman": "0.6.4"
 }
