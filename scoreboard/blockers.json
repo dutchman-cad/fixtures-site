@@ -275,8 +275,8 @@
  "programs": {
   "inventor": {
    "name": "Inventor",
-   "cells": 268,
-   "full": 156,
+   "cells": 270,
+   "full": 158,
    "stopped": 112,
    "blockers": [
     {
@@ -285,7 +285,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 45,
+     "cells": 51,
      "examples": [
       {
        "recipe": "P04d",
@@ -320,7 +320,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 39,
+     "cells": 33,
      "examples": [
       {
        "recipe": "P08b",
@@ -328,24 +328,24 @@
        "page": "#c-P08b-inventor"
       },
       {
-       "recipe": "P25c",
-       "cell": "cells/P25c/inventor.json",
-       "page": "#c-P25c-inventor"
+       "recipe": "X02c",
+       "cell": "cells/X02c/inventor.json",
+       "page": "#c-X02c-inventor"
       },
       {
-       "recipe": "P31c",
-       "cell": "cells/P31c/inventor.json",
-       "page": "#c-P31c-inventor"
+       "recipe": "X11a",
+       "cell": "cells/X11a/inventor.json",
+       "page": "#c-X11a-inventor"
       },
       {
-       "recipe": "P32c",
-       "cell": "cells/P32c/inventor.json",
-       "page": "#c-P32c-inventor"
+       "recipe": "X12a",
+       "cell": "cells/X12a/inventor.json",
+       "page": "#c-X12a-inventor"
       },
       {
-       "recipe": "P33a",
-       "cell": "cells/P33a/inventor.json",
-       "page": "#c-P33a-inventor"
+       "recipe": "X12b",
+       "cell": "cells/X12b/inventor.json",
+       "page": "#c-X12b-inventor"
       }
      ]
     },
@@ -1978,12 +1978,47 @@
   },
   "solidedge": {
    "name": "Solid Edge",
-   "cells": 296,
+   "cells": 307,
    "full": 0,
-   "stopped": 296,
+   "stopped": 307,
    "blockers": [
     {
      "rank": 1,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 153,
+     "examples": [
+      {
+       "recipe": "P04f",
+       "cell": "cells/P04f/solidedge.json",
+       "page": "#c-P04f-solidedge"
+      },
+      {
+       "recipe": "P04g",
+       "cell": "cells/P04g/solidedge.json",
+       "page": "#c-P04g-solidedge"
+      },
+      {
+       "recipe": "P04h",
+       "cell": "cells/P04h/solidedge.json",
+       "page": "#c-P04h-solidedge"
+      },
+      {
+       "recipe": "P17a",
+       "cell": "cells/P17a/solidedge.json",
+       "page": "#c-P17a-solidedge"
+      },
+      {
+       "recipe": "P17b",
+       "cell": "cells/P17b/solidedge.json",
+       "page": "#c-P17b-solidedge"
+      }
+     ]
+    },
+    {
+     "rank": 2,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
@@ -2014,41 +2049,6 @@
        "recipe": "P03a",
        "cell": "cells/P03a/solidedge.json",
        "page": "#c-P03a-solidedge"
-      }
-     ]
-    },
-    {
-     "rank": 2,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 142,
-     "examples": [
-      {
-       "recipe": "P04f",
-       "cell": "cells/P04f/solidedge.json",
-       "page": "#c-P04f-solidedge"
-      },
-      {
-       "recipe": "P04g",
-       "cell": "cells/P04g/solidedge.json",
-       "page": "#c-P04g-solidedge"
-      },
-      {
-       "recipe": "P04h",
-       "cell": "cells/P04h/solidedge.json",
-       "page": "#c-P04h-solidedge"
-      },
-      {
-       "recipe": "P17a",
-       "cell": "cells/P17a/solidedge.json",
-       "page": "#c-P17a-solidedge"
-      },
-      {
-       "recipe": "P17b",
-       "cell": "cells/P17b/solidedge.json",
-       "page": "#c-P17b-solidedge"
       }
      ]
     },
@@ -2317,12 +2317,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 390
+   "cells": 395
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 311
+   "cells": 317
   },
   {
    "code": "face-edge-ref",
@@ -2510,7 +2510,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-24T16:55:37+00:00",
- "measured_at": "2026-12-24T12:43:45.001714Z",
+ "generated": "2026-12-24T17:25:24+00:00",
+ "measured_at": "2026-12-24T17:12:04.677481Z",
  "dutchman": "0.6.4"
 }
