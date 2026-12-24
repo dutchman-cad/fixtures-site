@@ -61,6 +61,12 @@
    "title": "Chamfer not resolved",
    "explain": "The chamfer's dimensions cannot be resolved against the model yet."
   },
+  "cosmetic-thread-unresolved": {
+   "code": "cosmetic-thread-unresolved",
+   "owner": "Dutchman mapping",
+   "title": "Cosmetic thread dimensions unresolved",
+   "explain": "Dutchman needs a resolved diameter and pitch before it can map a cosmetic thread."
+  },
   "edge-identity": {
    "code": "edge-identity",
    "owner": "Dutchman mapping",
@@ -279,7 +285,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 66,
+     "cells": 57,
      "examples": [
       {
        "recipe": "P04f",
@@ -314,7 +320,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 36,
+     "cells": 37,
      "examples": [
       {
        "recipe": "P04d",
@@ -345,6 +351,71 @@
     },
     {
      "rank": 3,
+     "code": "sc-step-import-empty",
+     "owner": "SolidCraft",
+     "title": "SolidCraft imported no body",
+     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
+     "cells": 6,
+     "examples": [
+      {
+       "recipe": "P23a",
+       "cell": "cells/P23a/inventor.json",
+       "page": "#c-P23a-inventor"
+      },
+      {
+       "recipe": "P23b",
+       "cell": "cells/P23b/inventor.json",
+       "page": "#c-P23b-inventor"
+      },
+      {
+       "recipe": "P23c",
+       "cell": "cells/P23c/inventor.json",
+       "page": "#c-P23c-inventor"
+      },
+      {
+       "recipe": "X10a",
+       "cell": "cells/X10a/inventor.json",
+       "page": "#c-X10a-inventor"
+      },
+      {
+       "recipe": "X10b",
+       "cell": "cells/X10b/inventor.json",
+       "page": "#c-X10b-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "code": "cosmetic-thread-unresolved",
+     "owner": "Dutchman mapping",
+     "title": "Cosmetic thread dimensions unresolved",
+     "explain": "Dutchman needs a resolved diameter and pitch before it can map a cosmetic thread.",
+     "cells": 4,
+     "examples": [
+      {
+       "recipe": "P17a",
+       "cell": "cells/P17a/inventor.json",
+       "page": "#c-P17a-inventor"
+      },
+      {
+       "recipe": "P17c",
+       "cell": "cells/P17c/inventor.json",
+       "page": "#c-P17c-inventor"
+      },
+      {
+       "recipe": "P17e",
+       "cell": "cells/P17e/inventor.json",
+       "page": "#c-P17e-inventor"
+      },
+      {
+       "recipe": "P17f",
+       "cell": "cells/P17f/inventor.json",
+       "page": "#c-P17f-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 5,
      "code": "body-reference-missing",
      "owner": "Dutchman mapping",
      "title": "Body or topology reference missing",
@@ -369,37 +440,12 @@
      ]
     },
     {
-     "rank": 4,
-     "code": "sc-step-import-empty",
-     "owner": "SolidCraft",
-     "title": "SolidCraft imported no body",
-     "explain": "SolidCraft could not rebuild a feature because its STEP import produced no bodies.",
-     "cells": 3,
-     "examples": [
-      {
-       "recipe": "X10a",
-       "cell": "cells/X10a/inventor.json",
-       "page": "#c-X10a-inventor"
-      },
-      {
-       "recipe": "X10b",
-       "cell": "cells/X10b/inventor.json",
-       "page": "#c-X10b-inventor"
-      },
-      {
-       "recipe": "X10d",
-       "cell": "cells/X10d/inventor.json",
-       "page": "#c-X10d-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 5,
+     "rank": 6,
      "code": "chamfer-unresolved",
      "owner": "Dutchman mapping",
      "title": "Chamfer not resolved",
      "explain": "The chamfer's dimensions cannot be resolved against the model yet.",
-     "cells": 2,
+     "cells": 3,
      "examples": [
       {
        "recipe": "P05e",
@@ -410,11 +456,16 @@
        "recipe": "P05f",
        "cell": "cells/P05f/inventor.json",
        "page": "#c-P05f-inventor"
+      },
+      {
+       "recipe": "P22c",
+       "cell": "cells/P22c/inventor.json",
+       "page": "#c-P22c-inventor"
       }
      ]
     },
     {
-     "rank": 6,
+     "rank": 7,
      "code": "plate-not-square",
      "owner": "Dutchman mapping",
      "title": "Angled plate not supported",
@@ -429,7 +480,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 8,
      "code": "sketch-no-curve",
      "owner": "Dutchman mapping",
      "title": "Sketch curve not resolved",
@@ -2206,12 +2257,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 417
+   "cells": 408
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 302
+   "cells": 303
   },
   {
    "code": "face-edge-ref",
@@ -2269,8 +2320,18 @@
    "cells": 7
   },
   {
+   "code": "chamfer-unresolved",
+   "owner": "Dutchman mapping",
+   "cells": 6
+  },
+  {
    "code": "model-check-fails",
    "owner": "cadmpeg decode",
+   "cells": 6
+  },
+  {
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
    "cells": 6
   },
   {
@@ -2279,17 +2340,17 @@
    "cells": 6
   },
   {
-   "code": "chamfer-unresolved",
-   "owner": "Dutchman mapping",
-   "cells": 5
-  },
-  {
    "code": "pattern-unsupported",
    "owner": "Dutchman mapping",
    "cells": 5
   },
   {
    "code": "body-reference-missing",
+   "owner": "Dutchman mapping",
+   "cells": 4
+  },
+  {
+   "code": "cosmetic-thread-unresolved",
    "owner": "Dutchman mapping",
    "cells": 4
   },
@@ -2311,11 +2372,6 @@
   {
    "code": "no-reference-shape",
    "owner": "Dutchman mapping",
-   "cells": 3
-  },
-  {
-   "code": "sc-step-import-empty",
-   "owner": "SolidCraft",
    "cells": 3
   },
   {
@@ -2394,7 +2450,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-24T15:26:56+00:00",
+ "generated": "2026-12-24T15:55:04+00:00",
  "measured_at": "2026-12-24T12:43:45.001714Z",
  "dutchman": "0.6.4"
 }

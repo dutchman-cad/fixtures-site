@@ -68,20 +68,20 @@
   "why_not": ""
  },
  "A08a": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "Fusion's local export holds only the active row: the .f3d has no configuration table, so it doesn't show the second state"
  },
  "A08b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "Fusion's local export holds only the active row: the .f3d has no configuration table, so it doesn't show the second state"
  },
  "A09a": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "Fusion's local export holds only the active row: the .f3d has no configuration table, so it doesn't show the second state"
  },
  "A09b": {
-  "scripted": true,
-  "why_not": ""
+  "scripted": false,
+  "why_not": "Fusion's local export holds only the active row: the .f3d has no configuration table, so it doesn't show the second state"
  },
  "A10a": {
   "scripted": true,
