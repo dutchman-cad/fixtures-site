@@ -263,18 +263,6 @@
    "content-type": "application/json",
    "x-content-type-options": "nosniff"
   },
-  "/builders/solidedge/diagnose_flange.ps1": {
-   "cache-control": "no-cache",
-   "content-disposition": "attachment; filename=\"diagnose_flange.ps1\"",
-   "content-type": "text/plain; charset=utf-8",
-   "x-content-type-options": "nosniff"
-  },
-  "/builders/solidedge/diagnose_loft.ps1": {
-   "cache-control": "no-cache",
-   "content-disposition": "attachment; filename=\"diagnose_loft.ps1\"",
-   "content-type": "text/plain; charset=utf-8",
-   "x-content-type-options": "nosniff"
-  },
   "/builders/solidedge/repro/": {
    "cache-control": "no-cache",
    "content-type": "text/html; charset=utf-8",
