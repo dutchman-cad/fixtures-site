@@ -281,46 +281,11 @@
    "blockers": [
     {
      "rank": 1,
-     "code": "unclassified",
-     "owner": "unclassified",
-     "title": "Not classified yet",
-     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 57,
-     "examples": [
-      {
-       "recipe": "P04f",
-       "cell": "cells/P04f/inventor.json",
-       "page": "#c-P04f-inventor"
-      },
-      {
-       "recipe": "P04g",
-       "cell": "cells/P04g/inventor.json",
-       "page": "#c-P04g-inventor"
-      },
-      {
-       "recipe": "P04h",
-       "cell": "cells/P04h/inventor.json",
-       "page": "#c-P04h-inventor"
-      },
-      {
-       "recipe": "P08a",
-       "cell": "cells/P08a/inventor.json",
-       "page": "#c-P08a-inventor"
-      },
-      {
-       "recipe": "P08b",
-       "cell": "cells/P08b/inventor.json",
-       "page": "#c-P08b-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 2,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 37,
+     "cells": 45,
      "examples": [
       {
        "recipe": "P04d",
@@ -350,7 +315,77 @@
      ]
     },
     {
+     "rank": 2,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 40,
+     "examples": [
+      {
+       "recipe": "P08a",
+       "cell": "cells/P08a/inventor.json",
+       "page": "#c-P08a-inventor"
+      },
+      {
+       "recipe": "P08b",
+       "cell": "cells/P08b/inventor.json",
+       "page": "#c-P08b-inventor"
+      },
+      {
+       "recipe": "P25c",
+       "cell": "cells/P25c/inventor.json",
+       "page": "#c-P25c-inventor"
+      },
+      {
+       "recipe": "P31c",
+       "cell": "cells/P31c/inventor.json",
+       "page": "#c-P31c-inventor"
+      },
+      {
+       "recipe": "P32c",
+       "cell": "cells/P32c/inventor.json",
+       "page": "#c-P32c-inventor"
+      }
+     ]
+    },
+    {
      "rank": 3,
+     "code": "body-reference-missing",
+     "owner": "Dutchman mapping",
+     "title": "Body or topology reference missing",
+     "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
+     "cells": 7,
+     "examples": [
+      {
+       "recipe": "P06a",
+       "cell": "cells/P06a/inventor.json",
+       "page": "#c-P06a-inventor"
+      },
+      {
+       "recipe": "P06b",
+       "cell": "cells/P06b/inventor.json",
+       "page": "#c-P06b-inventor"
+      },
+      {
+       "recipe": "P27a",
+       "cell": "cells/P27a/inventor.json",
+       "page": "#c-P27a-inventor"
+      },
+      {
+       "recipe": "P27b",
+       "cell": "cells/P27b/inventor.json",
+       "page": "#c-P27b-inventor"
+      },
+      {
+       "recipe": "P27c",
+       "cell": "cells/P27c/inventor.json",
+       "page": "#c-P27c-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 4,
      "code": "sc-step-import-empty",
      "owner": "SolidCraft",
      "title": "SolidCraft imported no body",
@@ -385,7 +420,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 5,
      "code": "cosmetic-thread-unresolved",
      "owner": "Dutchman mapping",
      "title": "Cosmetic thread dimensions unresolved",
@@ -411,31 +446,6 @@
        "recipe": "P17f",
        "cell": "cells/P17f/inventor.json",
        "page": "#c-P17f-inventor"
-      }
-     ]
-    },
-    {
-     "rank": 5,
-     "code": "body-reference-missing",
-     "owner": "Dutchman mapping",
-     "title": "Body or topology reference missing",
-     "explain": "The feature depends on an earlier body, edge or face that Dutchman cannot name yet.",
-     "cells": 3,
-     "examples": [
-      {
-       "recipe": "P06a",
-       "cell": "cells/P06a/inventor.json",
-       "page": "#c-P06a-inventor"
-      },
-      {
-       "recipe": "P06b",
-       "cell": "cells/P06b/inventor.json",
-       "page": "#c-P06b-inventor"
-      },
-      {
-       "recipe": "E03a",
-       "cell": "cells/E03a/inventor.json",
-       "page": "#c-E03a-inventor"
       }
      ]
     },
@@ -466,6 +476,51 @@
     },
     {
      "rank": 7,
+     "code": "source-feature-suppressed",
+     "owner": "builder",
+     "title": "Requested feature is suppressed",
+     "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault.",
+     "cells": 3,
+     "examples": [
+      {
+       "recipe": "P04f",
+       "cell": "cells/P04f/inventor.json",
+       "page": "#c-P04f-inventor"
+      },
+      {
+       "recipe": "P04g",
+       "cell": "cells/P04g/inventor.json",
+       "page": "#c-P04g-inventor"
+      },
+      {
+       "recipe": "P04h",
+       "cell": "cells/P04h/inventor.json",
+       "page": "#c-P04h-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 8,
+     "code": "sc-replay-shape",
+     "owner": "SolidCraft",
+     "title": "Rebuilt body shape differs",
+     "explain": "SolidCraft's replay made a body whose size, volume or area differs from the original.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "P28a",
+       "cell": "cells/P28a/inventor.json",
+       "page": "#c-P28a-inventor"
+      },
+      {
+       "recipe": "P28b",
+       "cell": "cells/P28b/inventor.json",
+       "page": "#c-P28b-inventor"
+      }
+     ]
+    },
+    {
+     "rank": 9,
      "code": "plate-not-square",
      "owner": "Dutchman mapping",
      "title": "Angled plate not supported",
@@ -480,7 +535,7 @@
      ]
     },
     {
-     "rank": 8,
+     "rank": 10,
      "code": "sketch-no-curve",
      "owner": "Dutchman mapping",
      "title": "Sketch curve not resolved",
@@ -2257,12 +2312,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 408
+   "cells": 391
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 303
+   "cells": 311
   },
   {
    "code": "face-edge-ref",
@@ -2300,7 +2355,17 @@
    "cells": 14
   },
   {
+   "code": "source-feature-suppressed",
+   "owner": "builder",
+   "cells": 9
+  },
+  {
    "code": "base-feature-empty",
+   "owner": "Dutchman mapping",
+   "cells": 8
+  },
+  {
+   "code": "body-reference-missing",
    "owner": "Dutchman mapping",
    "cells": 8
   },
@@ -2330,24 +2395,19 @@
    "cells": 6
   },
   {
-   "code": "sc-step-import-empty",
+   "code": "sc-replay-shape",
    "owner": "SolidCraft",
    "cells": 6
   },
   {
-   "code": "source-feature-suppressed",
-   "owner": "builder",
+   "code": "sc-step-import-empty",
+   "owner": "SolidCraft",
    "cells": 6
   },
   {
    "code": "pattern-unsupported",
    "owner": "Dutchman mapping",
    "cells": 5
-  },
-  {
-   "code": "body-reference-missing",
-   "owner": "Dutchman mapping",
-   "cells": 4
   },
   {
    "code": "cosmetic-thread-unresolved",
@@ -2357,11 +2417,6 @@
   {
    "code": "no-history-in-file",
    "owner": "builder",
-   "cells": 4
-  },
-  {
-   "code": "sc-replay-shape",
-   "owner": "SolidCraft",
    "cells": 4
   },
   {
@@ -2450,7 +2505,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-24T15:55:04+00:00",
+ "generated": "2026-12-24T16:25:37+00:00",
  "measured_at": "2026-12-24T12:43:45.001714Z",
  "dutchman": "0.6.4"
 }

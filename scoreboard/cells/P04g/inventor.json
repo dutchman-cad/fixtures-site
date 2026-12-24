@@ -13,12 +13,15 @@
  "matches": true,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "fillet, radius group",
+  "index": 3
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "source-feature-suppressed",
+  "owner": "builder",
+  "title": "Requested feature is suppressed",
+  "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault.",
   "text": null
  },
  "others": [
@@ -31,7 +34,7 @@
  ],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P04g-inventor",
  "downloads": [],
- "generated": "2026-12-24T12:56:36+00:00",
+ "generated": "2026-12-24T16:25:37+00:00",
  "measured_at": "2026-12-24T12:43:45.001714Z",
  "dutchman": "0.6.4",
  "solidcraft": "0.52.0"
