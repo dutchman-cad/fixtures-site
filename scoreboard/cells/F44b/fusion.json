@@ -13,22 +13,19 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "sheet metal base flange",
-  "index": 2
- },
+ "first_stop": null,
  "reason": {
-  "code": "sc-replay-position",
-  "owner": "SolidCraft",
-  "title": "Rebuilt body sits elsewhere",
-  "explain": "SolidCraft's replay put a body in a different place than the original.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F44b-fusion",
  "downloads": [],
- "generated": "2026-12-24T12:56:36+00:00",
- "measured_at": "2026-12-24T12:43:45.001714Z",
- "dutchman": "0.6.4",
+ "generated": "2026-12-25T13:30:01+00:00",
+ "measured_at": "2026-12-25T13:11:48.699491Z",
+ "dutchman": "0.6.5 (0 of 2348 files; the rest carried from an earlier release)",
  "solidcraft": "0.52.0"
 }

@@ -13,10 +13,7 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": {
-  "kind": "extrude, blind",
-  "index": 2
- },
+ "first_stop": null,
  "reason": {
   "code": "unclassified",
   "owner": "unclassified",
@@ -27,8 +24,8 @@
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F63e-fusion",
  "downloads": [],
- "generated": "2026-12-24T21:29:26+00:00",
- "measured_at": "2026-12-24T21:26:28.914624Z",
- "dutchman": "0.6.4",
+ "generated": "2026-12-25T13:30:01+00:00",
+ "measured_at": "2026-12-25T13:11:48.699491Z",
+ "dutchman": "0.6.5 (0 of 2348 files; the rest carried from an earlier release)",
  "solidcraft": "0.52.0"
 }
