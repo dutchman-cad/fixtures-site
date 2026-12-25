@@ -255,7 +255,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 83,
+     "cells": 77,
      "examples": [
       {
        "recipe": "P04f",
@@ -290,7 +290,7 @@
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
      "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
-     "cells": 23,
+     "cells": 29,
      "examples": [
       {
        "recipe": "P04d",
@@ -313,9 +313,9 @@
        "page": "#c-P11b-inventor"
       },
       {
-       "recipe": "P21b",
-       "cell": "cells/P21b/inventor.json",
-       "page": "#c-P21b-inventor"
+       "recipe": "P14a",
+       "cell": "cells/P14a/inventor.json",
+       "page": "#c-P14a-inventor"
       }
      ]
     },
@@ -1827,12 +1827,12 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 664
+   "cells": 658
   },
   {
    "code": "native-not-mapped",
    "owner": "cadmpeg decode",
-   "cells": 241
+   "cells": 247
   },
   {
    "code": "no-reader",
@@ -1995,7 +1995,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-25T13:59:09+00:00",
+ "generated": "2026-12-25T14:29:57+00:00",
  "measured_at": "2026-12-25T13:11:48.699491Z",
  "dutchman": "0.6.5 (0 of 2348 files; the rest carried from an earlier release)"
 }
