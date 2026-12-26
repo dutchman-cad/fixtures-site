@@ -4,22 +4,28 @@
  "program": "freecad",
  "program_name": "FreeCAD",
  "app": "freecad-1.1.4",
- "status": "Full history",
+ "status": "Failing",
  "numbers_only": true,
  "features": {
-  "rebuilt": 2,
+  "rebuilt": 0,
   "total": 2
  },
- "matches": true,
+ "matches": null,
  "wrong_bodies": null,
- "stopped": false,
+ "stopped": true,
  "first_stop": null,
- "reason": null,
+ "reason": {
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "text": null
+ },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-N38a-freecad",
  "downloads": [],
- "generated": "2026-12-26T02:31:21+00:00",
- "measured_at": "2026-12-26T02:27:43.203630Z",
+ "generated": "2026-12-26T10:30:40+00:00",
+ "measured_at": "2026-12-26T10:12:43.917268Z",
  "dutchman": "0.6.5",
  "solidcraft": "0.52.0"
 }

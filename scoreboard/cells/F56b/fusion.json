@@ -13,19 +13,22 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "sheet metal edge flange",
+  "index": 3
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "face-edge-ref",
+  "owner": "cadmpeg decode",
+  "title": "Face or edge reference not resolved",
+  "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-F56b-fusion",
  "downloads": [],
- "generated": "2026-12-26T02:31:21+00:00",
- "measured_at": "2026-12-26T02:27:43.203630Z",
+ "generated": "2026-12-26T10:30:40+00:00",
+ "measured_at": "2026-12-26T10:12:43.917268Z",
  "dutchman": "0.6.5",
  "solidcraft": "0.52.0"
 }

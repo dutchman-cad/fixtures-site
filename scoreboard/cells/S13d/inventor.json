@@ -13,19 +13,22 @@
  "matches": null,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "native feature",
+  "index": 5
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "native-not-mapped",
+  "owner": "cadmpeg decode",
+  "title": "Native feature not read",
+  "explain": "This program's own feature type has no neutral form in cadmpeg yet.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-S13d-inventor",
  "downloads": [],
- "generated": "2026-12-26T02:31:21+00:00",
- "measured_at": "2026-12-26T02:27:43.203630Z",
+ "generated": "2026-12-26T10:30:40+00:00",
+ "measured_at": "2026-12-26T10:12:43.917268Z",
  "dutchman": "0.6.5",
  "solidcraft": "0.52.0"
 }
