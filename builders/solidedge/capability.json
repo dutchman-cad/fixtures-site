@@ -1189,6 +1189,70 @@
   "scripted": true,
   "why_not": ""
  },
+ "P64a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P64b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P64c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P64d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P65a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P65b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P65c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P65d": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P66a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P66b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P66c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P67a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P67b": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P67c": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P68a": {
+  "scripted": true,
+  "why_not": ""
+ },
+ "P68b": {
+  "scripted": true,
+  "why_not": ""
+ },
  "S01a": {
   "scripted": true,
   "why_not": ""
@@ -1231,7 +1295,7 @@
  },
  "S02i": {
   "scripted": false,
-  "why_not": "Solid Edge 2026: MultiEdgeFlanges.Add has no bend-transition argument, and none of the 4,239 types in the readable type libraries names a transition. Unblock: a setting that selects and keeps the requested transition."
+  "why_not": "Solid Edge 2026: MultiEdgeFlanges.Add has no bend-transition argument, and neither Flange Options, Gage Properties nor Flat Pattern Treatments has such a setting."
  },
  "S03a": {
   "scripted": true,
