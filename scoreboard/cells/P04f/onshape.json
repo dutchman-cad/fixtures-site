@@ -13,19 +13,22 @@
  "matches": true,
  "wrong_bodies": null,
  "stopped": true,
- "first_stop": null,
+ "first_stop": {
+  "kind": "native feature",
+  "index": 3
+ },
  "reason": {
-  "code": "unclassified",
-  "owner": "unclassified",
-  "title": "Not classified yet",
-  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+  "code": "source-feature-suppressed",
+  "owner": "builder",
+  "title": "Requested feature is suppressed",
+  "explain": "The recipe asks for a feature suppressed in the source, so this stop is a recipe issue rather than a converter fault.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P04f-onshape",
  "downloads": [],
- "generated": "2026-12-26T02:31:21+00:00",
- "measured_at": "2026-12-26T02:27:43.203630Z",
+ "generated": "2026-12-26T11:00:11+00:00",
+ "measured_at": "2026-12-26T10:42:32.974763Z",
  "dutchman": "0.6.5",
  "solidcraft": "0.52.0"
 }
