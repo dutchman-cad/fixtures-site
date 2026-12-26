@@ -18,17 +18,17 @@
   "index": null
  },
  "reason": {
-  "code": "model-check-fails",
-  "owner": "cadmpeg decode",
-  "title": "Read model fails its checks",
-  "explain": "cadmpeg read the file, but its model of it fails internal consistency checks.",
+  "code": "unclassified",
+  "owner": "unclassified",
+  "title": "Not classified yet",
+  "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
   "text": null
  },
  "others": [],
  "page": "https://progress.dutchmancad.xyz/scoreboard/#c-P10a-freecad",
  "downloads": [],
- "generated": "2026-12-26T10:00:40+00:00",
- "measured_at": "2026-12-26T02:27:43.203630Z",
- "dutchman": "0.6.5",
+ "generated": "2026-12-26T20:31:17+00:00",
+ "measured_at": "2026-12-26T20:13:21.533239Z",
+ "dutchman": "0.6.6 (0 of 2348 files; the rest carried from an earlier release)",
  "solidcraft": "0.52.0"
 }
