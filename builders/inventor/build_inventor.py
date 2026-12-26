@@ -16,7 +16,7 @@ import zlib
 # Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 # output folder. An existing folder is never reused, cleared or overwritten.
 SCRIPT_NAME = "build_inventor"
-BUILDER_VERSION = "2026.12.22.1"
+BUILDER_VERSION = "2026.12.26.1"
 RECIPE_SECONDS = 120
 # Discord's limit for a message with a file on a free account, and what the contributor page takes for one builder zip.
 DISCORD_LIMIT_BYTES = 10 * 1024 * 1024
@@ -1752,7 +1752,24 @@ class Builder:
                 method = params["method"]
                 if method == "face":
                     faces = self.objects([self.select(s) for s in params["faces"]])
-                    value = guarded_call('self.features().SplitFeatures.SplitFaces', self.features().SplitFeatures.SplitFaces, self.split_path(tool), False, faces)
+                    sketch_tool = isinstance(params["tool"], str) and params["tool"] not in self.surfaces
+                    unhandled_sketch = False
+                    if sketch_tool and self.legacy():
+                        curves = self.sketch_curves(tool)
+                        if curves.Count == 1 and curves.Item(1).Type == 83896064:
+                            # Inventor 2016 refuses a sketch as the split tool; a plane through the line splits the same face.
+                            tool = self.cd.WorkPlanes.AddByLinePlaneAndAngle(typed_object(curves.Item(1), "SketchLine"), faces.Item(1), "90 deg")
+                            tool.Visible = False
+                        else:
+                            unhandled_sketch = True
+                    if not self.legacy():
+                        tool = self.split_path(tool)
+                    try:
+                        value = guarded_call('self.features().SplitFeatures.SplitFaces', self.features().SplitFeatures.SplitFaces, tool, False, faces)
+                    except Exception as exc:
+                        if unhandled_sketch:
+                            raise RuntimeError("A sketch split tool that is not one straight line has no verified Inventor 2016 path") from exc
+                        raise
                 else:
                     solids = [b for b in items(self.cd.SurfaceBodies) if b.IsSolid]
                     if len(solids) != 1:

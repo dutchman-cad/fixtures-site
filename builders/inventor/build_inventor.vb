@@ -103,7 +103,7 @@ Private outputRoot As String
 ' Every run writes to a NEW folder <script name>-Inventor-<builder version> (then -2, -3, ...) inside the
 ' output folder. An existing folder is never reused, cleared or overwritten.
 Private Const ScriptName As String = "build_inventor"
-Private Const BuilderVersion As String = "2026.12.22.1"
+Private Const BuilderVersion As String = "2026.12.26.1"
 Private planes As Dictionary(Of String, Object)
 ' Sketch points created so far in the current sketch, and projected lines (2016-2021 connect new geometry to them).
 Private joints As New List(Of Object)()
@@ -3685,7 +3685,18 @@ Sub BuildOpCore(o As Object)
                         For Each selector As Object In app_specific_parameters("faces")
                             faces.Add(SelectGeometry(selector))
                         Next
-                        If TypeOf app_specific_parameters("tool") Is String AndAlso Not surfaceNames.Contains(CStr(app_specific_parameters("tool"))) Then
+                        Dim unhandledSketch As Boolean = False
+                        If Legacy() AndAlso TypeOf app_specific_parameters("tool") Is String AndAlso Not surfaceNames.Contains(CStr(app_specific_parameters("tool"))) Then
+                            Dim curves As Object = SketchCurves(splitTool)
+                            If curves.Count = 1 AndAlso curves.Item(1).Type = 83896064 Then
+                                ' Inventor 2016 refuses a sketch as the split tool; a plane through the line splits the same face.
+                                splitTool = cd.WorkPlanes.AddByLinePlaneAndAngle(curves.Item(1), faces(0), "90 deg")
+                                splitTool.Visible = False
+                            Else
+                                unhandledSketch = True
+                            End If
+                        End If
+                        If Not Legacy() AndAlso TypeOf app_specific_parameters("tool") Is String AndAlso Not surfaceNames.Contains(CStr(app_specific_parameters("tool"))) Then
                             ' SplitFaces refuses a sketch as its tool and takes a path along its first drawn line.
                             Dim splitSketch As Object = splitTool
                             splitTool = Nothing
@@ -3696,7 +3707,12 @@ Sub BuildOpCore(o As Object)
                             Next
                             If splitTool Is Nothing Then Throw New Exception("the split sketch has no drawn line")
                         End If
-                        result = f.SplitFeatures.SplitFaces(splitTool, False, Collection(faces))
+                        Try
+                            result = f.SplitFeatures.SplitFaces(splitTool, False, Collection(faces))
+                        Catch ex As Exception
+                            If unhandledSketch Then Throw New InvalidOperationException("A sketch split tool that is not one straight line has no verified Inventor 2016 path", ex)
+                            Throw
+                        End Try
                     Else
                         Dim solids As New List(Of Object)()
                         For splitIndex As Integer = 1 To cd.SurfaceBodies.Count
