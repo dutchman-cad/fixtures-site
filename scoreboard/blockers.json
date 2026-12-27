@@ -211,6 +211,12 @@
    "title": "Every feature rebuilt, shape differs",
    "explain": "All features rebuilt, yet the written shape differs from the original; the cause is not traced yet."
   },
+  "sheet-metal-unsupported": {
+   "code": "sheet-metal-unsupported",
+   "owner": "Dutchman mapping",
+   "title": "Sheet-metal profile not supported",
+   "explain": "A sheet-metal flange whose profile is native, not sketch lines and arcs, is not mapped yet."
+  },
   "sketch-plane-unsupported": {
    "code": "sketch-plane-unsupported",
    "owner": "Dutchman mapping",
@@ -424,7 +430,7 @@
      "owner": "unclassified",
      "title": "Not classified yet",
      "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
-     "cells": 139,
+     "cells": 133,
      "examples": [
       {
        "recipe": "P04f",
@@ -459,7 +465,7 @@
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
      "explain": "The feature points at a face or edge that cadmpeg does not resolve to the model yet.",
-     "cells": 11,
+     "cells": 15,
      "examples": [
       {
        "recipe": "F08a",
@@ -750,6 +756,26 @@
     },
     {
      "rank": 13,
+     "code": "sheet-metal-unsupported",
+     "owner": "Dutchman mapping",
+     "title": "Sheet-metal profile not supported",
+     "explain": "A sheet-metal flange whose profile is native, not sketch lines and arcs, is not mapped yet.",
+     "cells": 2,
+     "examples": [
+      {
+       "recipe": "F39a",
+       "cell": "cells/F39a/fusion.json",
+       "page": "#c-F39a-fusion"
+      },
+      {
+       "recipe": "F39b",
+       "cell": "cells/F39b/fusion.json",
+       "page": "#c-F39b-fusion"
+      }
+     ]
+    },
+    {
+     "rank": 14,
      "code": "extrude-unsupported",
      "owner": "Dutchman mapping",
      "title": "Extrude kind not supported",
@@ -764,7 +790,7 @@
      ]
     },
     {
-     "rank": 14,
+     "rank": 15,
      "code": "no-reference-shape",
      "owner": "Dutchman mapping",
      "title": "Original shape cannot be compared",
@@ -779,7 +805,7 @@
      ]
     },
     {
-     "rank": 15,
+     "rank": 16,
      "code": "revolve-to-plane",
      "owner": "Dutchman mapping",
      "title": "Revolve to plane not supported",
@@ -794,7 +820,7 @@
      ]
     },
     {
-     "rank": 16,
+     "rank": 17,
      "code": "revolve-unresolved",
      "owner": "Dutchman mapping",
      "title": "Revolve not resolved",
@@ -809,7 +835,7 @@
      ]
     },
     {
-     "rank": 17,
+     "rank": 18,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -824,7 +850,7 @@
      ]
     },
     {
-     "rank": 18,
+     "rank": 19,
      "code": "shape-differs",
      "owner": "unclassified",
      "title": "Every feature rebuilt, shape differs",
@@ -839,7 +865,7 @@
      ]
     },
     {
-     "rank": 19,
+     "rank": 20,
      "code": "sweep-boundary-unresolved",
      "owner": "Dutchman mapping",
      "title": "Sweep boundary not resolved",
@@ -854,7 +880,7 @@
      ]
     },
     {
-     "rank": 20,
+     "rank": 21,
      "code": "thread-unsupported",
      "owner": "Dutchman mapping",
      "title": "Modeled thread not supported",
@@ -869,7 +895,7 @@
      ]
     },
     {
-     "rank": 21,
+     "rank": 22,
      "code": "undecoded-pattern",
      "owner": "cadmpeg decode",
      "title": "Repeat not decoded",
@@ -1873,7 +1899,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 671
+   "cells": 665
   },
   {
    "code": "native-not-mapped",
@@ -1903,7 +1929,7 @@
   {
    "code": "face-edge-ref",
    "owner": "cadmpeg decode",
-   "cells": 16
+   "cells": 20
   },
   {
    "code": "feature-not-mapped",
@@ -2001,6 +2027,11 @@
    "cells": 2
   },
   {
+   "code": "sheet-metal-unsupported",
+   "owner": "Dutchman mapping",
+   "cells": 2
+  },
+  {
    "code": "extrude-unsupported",
    "owner": "Dutchman mapping",
    "cells": 1
@@ -2046,7 +2077,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-27T04:31:09+00:00",
+ "generated": "2026-12-27T05:36:00+00:00",
  "measured_at": "2026-12-26T22:12:38.987986Z",
  "dutchman": "0.6.6"
 }
