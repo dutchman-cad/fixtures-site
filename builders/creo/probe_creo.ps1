@@ -51,10 +51,10 @@ foreach ($pair in @(@($env:USERNAME, '%USERNAME%'), @($profileLeaf, '%USERNAME%'
 # Any profile folder but Public/Default/All Users (also 8.3 names like JOSEPE~1 and JSON-escaped backslashes), any
 # OneDrive, any home folder but /Users/Shared: a path that names a person.
 # The drive letter is optional (files also carry \Users\<name>\ alone), either slash works.
-$ProfilePattern = '(?:[A-Za-z]:)?[\\/]+(Users|Documents and Settings)[\\/]+(?!(Public|Default|All Users|Shared)([\\/"]|$))[^\\/"<>|:*?\x00\r\n]{2,64}'
-$HomePattern = '/(home|Users)/(?!(Shared|Public)(/|$))[^/\x00"<>|\r\n]{1,64}'
-# A network share (\\server\share): names a company or a PC.
-$UncPattern = '\\\\[A-Za-z0-9._-]{2,}\\'
+$ProfilePattern = '(?:[A-Za-z]:)?[\\/]+(Users|Documents and Settings)[\\/]+(?!(Public|Default|All Users|Shared)(?![^\\/"\x00;<>|:*?\r\n]))[^\\/"<>|:*?\x00\r\n]{2,64}'
+$HomePattern = '/(home|Users)/(?!(Shared|Public)(?![^/\\"\x00;<>|:\r\n]))[^/\x00"<>|\r\n]{1,64}'
+# A network share (\\server\share): names a company or a PC. Not a path on a drive written with doubled backslashes.
+$UncPattern = '\\\\[A-Za-z0-9._-]{2,}\\(?<!(?<![A-Za-z0-9])[A-Za-z]:(?:\\\\[^\\/"<>|:*?\x00\r\n]{1,255})*\\\\[A-Za-z0-9._-]{2,}\\(?=\\))'
 $PersonalPattern = $ProfilePattern + '|OneDrive|' + $HomePattern + '|' + $UncPattern
 
 # A folder whose path names the person (their profile, OneDrive, their user or PC name).
