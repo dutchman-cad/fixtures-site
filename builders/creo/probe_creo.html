@@ -72,7 +72,7 @@ function creoProbe(version) {
     report.checks[name] = row;
     return row.status === 'ok';
   }
-  const BUILDER_CALLS = ["Append", "AssembleComponent", "CopyAndRetrieve", "Create", "CreateAssembly", "CreateComponentPath", "CreateFromFileName", "CreateParam", "CreatePart", "CreateResumeOp", "CreateSuppressOp", "Delete", "Display", "Erase", "ExecuteFeatureOps", "ExportIntf3D", "GetConfigOption", "GetCurrentDirectory", "GetMassProperty", "GetModel", "GetModelFromDescr", "GetParam", "GetPrincipalUnits", "GetUnit", "ListFeaturesByType", "ListItems", "ListParams", "ListSubItems", "ListUnitSystems", "Regenerate", "RetrieveModel", "RunMacro", "Save", "Set", "SetConfigOption", "SetConstraints", "SetPrincipalUnits"];
+  const BUILDER_CALLS = ["AssembleComponent", "CopyAndRetrieve", "Create", "CreateAssembly", "CreateComponentPath", "CreateFromFileName", "CreateParam", "CreatePart", "CreateResumeOp", "CreateSuppressOp", "Delete", "Display", "Erase", "ExecuteFeatureOps", "ExportIntf3D", "GetConfigOption", "GetCurrentDirectory", "GetMassProperty", "GetMassPropertyWithDensity", "GetModel", "GetModelFromDescr", "GetParam", "GetPrincipalUnits", "GetUnit", "ListFeaturesByType", "ListItems", "ListParams", "ListSubItems", "ListUnitSystems", "Regenerate", "RetrieveModel", "RunMacro", "Save", "SetConfigOption", "SetConstraints", "SetPrincipalUnits"];
   const keep = {};
   check('globals', () => ({
     pfcGetCurrentSession: typeof pfcGetCurrentSession, pfcCreate: typeof pfcCreate,
