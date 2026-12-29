@@ -6,6 +6,76 @@
   "/agents.txt": {
    "content-type": "text/plain; charset=utf-8"
   },
+  "/assets/social/builders-alibre.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-catia-3dx.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-catia.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-creo.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-freecad.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-fusion.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-inventor.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-nx.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-onshape.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-solidedge-repro.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-solidedge.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-solidworks-cam.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders-solidworks.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
+  "/assets/social/builders.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
   "/booklet.pdf": {
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"cad-fixture-recipes-v1.98.pdf\"",
