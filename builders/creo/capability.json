@@ -201,7 +201,7 @@
  },
  "A20c": {
   "scripted": false,
-  "why_not": "needs p04a.prt; build it first"
+  "why_not": "a page cannot make the mirrored part file. By hand: make a new assembly a20c in millimeters, assemble p04a.prt at the default position, add a datum plane 20 mm in +X from the plane x = 0, use Mirror Component on p04a.prt with that plane, name the new part p04a-mirrored, and save. Then run this design again: the page checks the file"
  },
  "A21a": {
   "scripted": false,

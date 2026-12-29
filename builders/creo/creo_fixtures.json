@@ -1,6 +1,6 @@
 {
  "app": "Creo",
- "builder": "2026.12.28.4",
+ "builder": "2026.12.29.1",
  "creo_tools": [
   [
    "Planes XY · XZ · YZ (coordinates as written)",
@@ -14396,7 +14396,7 @@
    "uses": [
     "p04a.prt"
    ],
-   "why_not": ""
+   "why_not": "a page cannot make the mirrored part file. By hand: make a new assembly a20c in millimeters, assemble p04a.prt at the default position, add a datum plane 20 mm in +X from the plane x = 0, use Mirror Component on p04a.prt with that plane, name the new part p04a-mirrored, and save. Then run this design again: the page checks the file"
   },
   {
    "expect": {
