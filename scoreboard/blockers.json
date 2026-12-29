@@ -1611,12 +1611,47 @@
   },
   "creo": {
    "name": "Creo",
-   "cells": 46,
+   "cells": 73,
    "full": 5,
-   "stopped": 41,
+   "stopped": 68,
    "blockers": [
     {
      "rank": 1,
+     "code": "unclassified",
+     "owner": "unclassified",
+     "title": "Not classified yet",
+     "explain": "Dutchman gave a reason that this table has no rule for yet; the cell is listed here until someone adds one.",
+     "cells": 27,
+     "examples": [
+      {
+       "recipe": "A11a",
+       "cell": "cells/A11a/creo.json",
+       "page": "#c-A11a-creo"
+      },
+      {
+       "recipe": "A11b",
+       "cell": "cells/A11b/creo.json",
+       "page": "#c-A11b-creo"
+      },
+      {
+       "recipe": "A11c",
+       "cell": "cells/A11c/creo.json",
+       "page": "#c-A11c-creo"
+      },
+      {
+       "recipe": "A14a",
+       "cell": "cells/A14a/creo.json",
+       "page": "#c-A14a-creo"
+      },
+      {
+       "recipe": "A14b",
+       "cell": "cells/A14b/creo.json",
+       "page": "#c-A14b-creo"
+      }
+     ]
+    },
+    {
+     "rank": 2,
      "code": "sketch-plane-unsupported",
      "owner": "Dutchman mapping",
      "title": "Sketch plane or curves unstated",
@@ -1651,7 +1686,7 @@
      ]
     },
     {
-     "rank": 2,
+     "rank": 3,
      "code": "feature-not-mapped",
      "owner": "Dutchman mapping",
      "title": "Feature not mapped yet",
@@ -1681,7 +1716,7 @@
      ]
     },
     {
-     "rank": 3,
+     "rank": 4,
      "code": "face-edge-ref",
      "owner": "cadmpeg decode",
      "title": "Face or edge reference not resolved",
@@ -1706,7 +1741,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 5,
      "code": "chamfer-unresolved",
      "owner": "Dutchman mapping",
      "title": "Chamfer not resolved",
@@ -1726,7 +1761,7 @@
      ]
     },
     {
-     "rank": 5,
+     "rank": 6,
      "code": "native-not-mapped",
      "owner": "cadmpeg decode",
      "title": "Native feature not read",
@@ -1746,7 +1781,7 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 7,
      "code": "no-solids",
      "owner": "cadmpeg decode",
      "title": "No solids or surfaces read",
@@ -1766,7 +1801,7 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 8,
      "code": "sc-replay-position",
      "owner": "SolidCraft",
      "title": "Rebuilt body sits elsewhere",
@@ -2589,7 +2624,7 @@
   {
    "code": "unclassified",
    "owner": "unclassified",
-   "cells": 340
+   "cells": 367
   },
   {
    "code": "face-edge-ref",
@@ -2787,7 +2822,7 @@
    "cells": 1
   }
  ],
- "generated": "2026-12-29T10:19:20+00:00",
- "measured_at": "2026-12-26T22:12:38.987986Z",
+ "generated": "2026-12-29T12:18:59+00:00",
+ "measured_at": "2026-12-29T12:10:35.882235Z",
  "dutchman": "0.6.6"
 }
