@@ -1,6 +1,6 @@
 {
  "app": "Creo",
- "builder": "2026.12.29.2",
+ "builder": "2026.12.30.1",
  "creo_tools": [
   [
    "Planes XY · XZ · YZ (coordinates as written)",
@@ -9465,7 +9465,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -9656,7 +9656,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -9863,7 +9863,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -10068,7 +10068,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -10392,7 +10392,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -11219,7 +11219,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -11432,7 +11432,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -11645,7 +11645,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -12528,7 +12528,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -12730,7 +12730,7 @@
     "p01a.prt",
     "p02a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -16887,7 +16887,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {
@@ -17089,7 +17089,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": "Creo no longer lets a page switch a part off. By hand: run A25a on this page, open gen_a25a.asm, save a copy as a25b, open the copy, suppress p16a.prt, and save. Then run this design again: the page checks the file"
   },
   {
    "expect": {
@@ -17301,7 +17301,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": "Creo no longer lets a page switch a part off. By hand: run A25a on this page, open gen_a25a.asm, save a copy as a25c, open the copy, suppress p02a.prt, and save. Then run this design again: the page checks the file"
   },
   {
    "expect": {
@@ -17515,7 +17515,7 @@
     "p02a.prt",
     "p16a.prt"
    ],
-   "why_not": "trail set cannot make p02a.prt; build these parts by hand first"
+   "why_not": ""
   },
   {
    "expect": {

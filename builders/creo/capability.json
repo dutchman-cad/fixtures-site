@@ -249,11 +249,11 @@
  },
  "A25b": {
   "scripted": false,
-  "why_not": "needs p01a.prt; build it first"
+  "why_not": "Creo no longer lets a page switch a part off. By hand: run A25a on this page, open gen_a25a.asm, save a copy as a25b, open the copy, suppress p16a.prt, and save. Then run this design again: the page checks the file"
  },
  "A25c": {
   "scripted": false,
-  "why_not": "needs p01a.prt; build it first"
+  "why_not": "Creo no longer lets a page switch a part off. By hand: run A25a on this page, open gen_a25a.asm, save a copy as a25c, open the copy, suppress p02a.prt, and save. Then run this design again: the page checks the file"
  },
  "A25d": {
   "scripted": false,
