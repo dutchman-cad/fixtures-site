@@ -21,6 +21,11 @@
    "content-type": "image/png",
    "x-content-type-options": "nosniff"
   },
+  "/assets/social/builders-creo-hand-guides.png": {
+   "cache-control": "public, max-age=86400",
+   "content-type": "image/png",
+   "x-content-type-options": "nosniff"
+  },
   "/assets/social/builders-creo.png": {
    "cache-control": "public, max-age=86400",
    "content-type": "image/png",
@@ -175,6 +180,11 @@
    "cache-control": "no-cache",
    "content-disposition": "attachment; filename=\"creo_recipes.creojs\"",
    "content-type": "text/plain; charset=utf-8",
+   "x-content-type-options": "nosniff"
+  },
+  "/builders/creo/hand-guides/": {
+   "cache-control": "no-cache",
+   "content-type": "text/html; charset=utf-8",
    "x-content-type-options": "nosniff"
   },
   "/builders/creo/pack_creo.ps1": {
@@ -8648,6 +8658,10 @@
   },
   "/builders/creo/README.md": {
    "location": "/builders/creo/",
+   "status": 301
+  },
+  "/builders/creo/hand-guides/README.md": {
+   "location": "/builders/creo/hand-guides/",
    "status": 301
   },
   "/builders/freecad/README.md": {

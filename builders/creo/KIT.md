@@ -146,6 +146,9 @@ Make the part from its `steps` in `creo_fixtures.json` (or the booklet), save it
 name, and run the builder. It opens your file, checks it against the answer key, exports STEP and packs it. A
 `failed` row tells you which number is off. Mix freely: some designs scripted, some by hand.
 
+[The hand guides](https://fixtures.dutchmancad.xyz/builders/creo/hand-guides/) give the steps in Creo 10 for the sheet metal, datum plane, path, blend, thread and
+pattern designs, one short guide per design.
+
 ## Privacy
 
 Nothing in `results.json` or the log is a path or a name. The builder runs only in a folder outside your user
