@@ -1,6 +1,6 @@
 {
  "app": "Creo",
- "builder": "2026.12.30.1",
+ "builder": "2026.12.30.2",
  "creo_tools": [
   [
    "Planes XY · XZ · YZ (coordinates as written)",
@@ -17949,7 +17949,7 @@
    ],
    "scripted": false,
    "step": "r01a.step",
-   "steps": "a: Create DTM1 offset 10 mm from FRONT toward +Z. On DTM1 sketch a fully dimensioned 40 × 30 rectangle centered on the default coordinate system's projection, orientation reference RIGHT, direction Right (40 along X, 30 along Y). Extrude 10 mm away from FRONT toward +Z, new body. Save R01a. b: Start again from a and change ONLY DTM1's offset to 20 mm; save R01b. c: Start again from a and change ONLY the orientation reference to TOP, direction Top; the section turns 90 degrees in the plane; save R01c. Same session and file within each set, one change per save.",
+   "steps": "a: Create DTM1 offset 10 mm from FRONT toward +Z. On DTM1 sketch a fully dimensioned 40 × 30 rectangle centered on the default coordinate system's projection, orientation reference RIGHT, direction Right (40 along X, 30 along Y). Extrude 10 mm away from FRONT toward +Z, new body. Save R01a. b: Start again from a and change ONLY DTM1's offset to 20 mm; save R01b. c: Start again from a and change ONLY the sketch orientation: reference RIGHT, direction Top. Don't redraw or turn the section; save R01c. Same session and file within each set, one change per save.",
    "template": "mmns_part_solid_abs",
    "title": "Sketch on a generated datum plane",
    "why_not": "datum plane and orientation reference edits are made by hand in Creo; the builder records them as controlled saves"
@@ -18004,7 +18004,7 @@
    ],
    "scripted": false,
    "step": "r01b.step",
-   "steps": "a: Create DTM1 offset 10 mm from FRONT toward +Z. On DTM1 sketch a fully dimensioned 40 × 30 rectangle centered on the default coordinate system's projection, orientation reference RIGHT, direction Right (40 along X, 30 along Y). Extrude 10 mm away from FRONT toward +Z, new body. Save R01a. b: Start again from a and change ONLY DTM1's offset to 20 mm; save R01b. c: Start again from a and change ONLY the orientation reference to TOP, direction Top; the section turns 90 degrees in the plane; save R01c. Same session and file within each set, one change per save.",
+   "steps": "a: Create DTM1 offset 10 mm from FRONT toward +Z. On DTM1 sketch a fully dimensioned 40 × 30 rectangle centered on the default coordinate system's projection, orientation reference RIGHT, direction Right (40 along X, 30 along Y). Extrude 10 mm away from FRONT toward +Z, new body. Save R01a. b: Start again from a and change ONLY DTM1's offset to 20 mm; save R01b. c: Start again from a and change ONLY the sketch orientation: reference RIGHT, direction Top. Don't redraw or turn the section; save R01c. Same session and file within each set, one change per save.",
    "template": "mmns_part_solid_abs",
    "title": "Sketch on a generated datum plane",
    "twin_change": "Start again from a and change ONLY DTM1's offset to 20 mm; save R01b.",
@@ -18015,19 +18015,19 @@
    "expect": {
     "bbox": [
      [
-      -15,
       -20,
+      -15,
       10
      ],
      [
-      15,
       20,
+      15,
       20
      ]
     ],
     "size": [
-     30,
      40,
+     30,
      10
     ],
     "volume": 12000
@@ -18048,7 +18048,7 @@
       "new_body": true,
       "offset": 10,
       "offset_from": "FRONT",
-      "orientation_reference": "TOP",
+      "orientation_reference": "RIGHT",
       "rectangle": [
        40,
        30
@@ -18061,10 +18061,10 @@
    ],
    "scripted": false,
    "step": "r01c.step",
-   "steps": "a: Create DTM1 offset 10 mm from FRONT toward +Z. On DTM1 sketch a fully dimensioned 40 × 30 rectangle centered on the default coordinate system's projection, orientation reference RIGHT, direction Right (40 along X, 30 along Y). Extrude 10 mm away from FRONT toward +Z, new body. Save R01a. b: Start again from a and change ONLY DTM1's offset to 20 mm; save R01b. c: Start again from a and change ONLY the orientation reference to TOP, direction Top; the section turns 90 degrees in the plane; save R01c. Same session and file within each set, one change per save.",
+   "steps": "a: Create DTM1 offset 10 mm from FRONT toward +Z. On DTM1 sketch a fully dimensioned 40 × 30 rectangle centered on the default coordinate system's projection, orientation reference RIGHT, direction Right (40 along X, 30 along Y). Extrude 10 mm away from FRONT toward +Z, new body. Save R01a. b: Start again from a and change ONLY DTM1's offset to 20 mm; save R01b. c: Start again from a and change ONLY the sketch orientation: reference RIGHT, direction Top. Don't redraw or turn the section; save R01c. Same session and file within each set, one change per save.",
    "template": "mmns_part_solid_abs",
    "title": "Sketch on a generated datum plane",
-   "twin_change": "Start again from a and change ONLY the orientation reference to TOP, direction Top; the section turns 90 degrees in the plane; save R01c.",
+   "twin_change": "Start again from a and change ONLY the sketch orientation: reference RIGHT, direction Top. Don't redraw or turn the section; save R01c.",
    "twin_of": "R01a",
    "why_not": "datum plane and orientation reference edits are made by hand in Creo; the builder records them as controlled saves"
   },
