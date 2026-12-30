@@ -5667,7 +5667,7 @@
     }
    ],
    "step": "s04a.step",
-   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.How: Hem command, Single type, on the flange top edge.",
+   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8. Reference drawing (PNG)How: Hem command, Single type, on the flange top edge.",
    "template": "mmns_part_sheetmetal_abs",
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "why_not": ""
@@ -5773,7 +5773,7 @@
     "to": 1.5
    },
    "step": "s04b.step",
-   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.How: Hem command, Single type, on the flange top edge.",
+   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8. Reference drawing (PNG)How: Hem command, Single type, on the flange top edge.",
    "template": "mmns_part_sheetmetal_abs",
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "twin_change": "gap 1.5",
@@ -5875,7 +5875,7 @@
     }
    ],
    "step": "s04c.step",
-   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.How: Hem command, Single type, on the flange top edge.",
+   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8. Reference drawing (PNG)How: Hem command, Single type, on the flange top edge.",
    "template": "mmns_part_sheetmetal_abs",
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "twin_change": "type Double, its other values as they come",
@@ -5977,7 +5977,7 @@
     }
    ],
    "step": "s04d.step",
-   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.How: Hem command, Single type, on the flange top edge.",
+   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8. Reference drawing (PNG)How: Hem command, Single type, on the flange top edge.",
    "template": "mmns_part_sheetmetal_abs",
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "twin_change": "type Teardrop, its other values as they come",
@@ -6079,7 +6079,7 @@
     }
    ],
    "step": "s04e.step",
-   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.How: Hem command, Single type, on the flange top edge.",
+   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8. Reference drawing (PNG)How: Hem command, Single type, on the flange top edge.",
    "template": "mmns_part_sheetmetal_abs",
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "twin_change": "type Rolled, its other values as they come",
@@ -6181,7 +6181,7 @@
     }
    ],
    "step": "s04f.step",
-   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.How: Hem command, Single type, on the flange top edge.",
+   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8. Reference drawing (PNG)How: Hem command, Single type, on the flange top edge.",
    "template": "mmns_part_sheetmetal_abs",
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "twin_change": "the same single hem folded toward +Y (flip its direction)",
@@ -6290,7 +6290,7 @@
     "to": 12
    },
    "step": "s04g.step",
-   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.How: Hem command, Single type, on the flange top edge.",
+   "steps": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8. Reference drawing (PNG)How: Hem command, Single type, on the flange top edge.",
    "template": "mmns_part_sheetmetal_abs",
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "twin_change": "the single hem with Length 12",
