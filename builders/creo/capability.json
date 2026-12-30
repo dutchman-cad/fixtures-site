@@ -437,7 +437,7 @@
  },
  "P17b": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write P17b in creo_recipes.creojs, or make p17b.prt by hand from its steps and run the builder again"
+  "why_not": "Creo cannot make this: Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow (booklet, Creo tools)"
  },
  "P17c": {
   "scripted": false,
@@ -445,7 +445,7 @@
  },
  "P17d": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write P17d in creo_recipes.creojs, or make p17d.prt by hand from its steps and run the builder again"
+  "why_not": "Creo cannot make this: Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow (booklet, Creo tools)"
  },
  "P17e": {
   "scripted": false,
@@ -541,11 +541,11 @@
  },
  "S02h": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write S02h in creo_recipes.creojs, or make s02h.prt by hand from its steps and run the builder again"
+  "why_not": "Creo cannot make this: Creo's bend relief starts as Rip, which has no depth, and the recipe changes only the depth, not the type (booklet, Creo tools)"
  },
  "S02i": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write S02i in creo_recipes.creojs, or make s02i.prt by hand from its steps and run the builder again"
+  "why_not": "Creo cannot make this: a wall in Creo has no bend transition setting (booklet, Creo tools)"
  },
  "S03a": {
   "scripted": false,
@@ -589,7 +589,7 @@
  },
  "S04e": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write S04e in creo_recipes.creojs, or make s04e.prt by hand from its steps and run the builder again"
+  "why_not": "Creo cannot make this: none of Creo's hem shapes is a round curl, and the recipe gives no sizes to sketch one (booklet, Creo tools)"
  },
  "S04f": {
   "scripted": false,
@@ -613,7 +613,7 @@
  },
  "S06c": {
   "scripted": false,
-  "why_not": "no Creo.JS function for this design yet: write S06c in creo_recipes.creojs, or make s06c.prt by hand from its steps and run the builder again"
+  "why_not": "Creo cannot make this: Creo's bend relief starts as Rip, which has no width, and the recipe changes only the width, not the type (booklet, Creo tools)"
  },
  "S06d": {
   "scripted": false,

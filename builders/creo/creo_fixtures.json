@@ -1,6 +1,6 @@
 {
  "app": "Creo",
- "builder": "2026.12.30.2",
+ "builder": "2026.12.30.4",
  "creo_tools": [
   [
    "Planes XY · XZ · YZ (coordinates as written)",
@@ -35,6 +35,10 @@
    "Parameters: add a Real Number plate_w = 20, then Relations: the rectangle's width dimension = plate_w, the extrude depth = plate_w / 2"
   ],
   [
+   "Thread (P17)",
+   "Cosmetic Thread, Standard Thread, on the face the recipe names P17b and P17d: Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow"
+  ],
+  [
    "3D sketch (P14)",
    "Datum Points (offset from the coordinate system) at the three points, a Datum Curve Through Points with straight segments, then Sweep a Ø3 circle along it"
   ],
@@ -48,11 +52,15 @@
   ],
   [
    "Face (S01) · Flange (S02, S03) · Hem (S04)",
-   "Planar wall · Flange wall (S03: both edges as one chain in one Flange wall) · Flange wall with a hem shape, gap 1; note which shape"
+   "Planar wall · Flange wall (S03: both edges as one chain in one Flange wall) · Flange wall with a hem shape, gap 1; note which shape S04e: none of Creo's hem shapes is a round curl, and the recipe gives no sizes to sketch one"
   ],
   [
    "Height datum · bend position (S02d/e)",
-   "Flange wall: the height reference on its Shape tab · the wall's position against the edge (Offset tab); note which option"
+   "Flange or Flat wall. S02d: on the Shape tab, \"Height dimension does not include thickness\", with the wall on the plate's upper edge (z = 2) · S02e: on the Bend Position tab, Bend Outside, with the wall on the lower edge (z = 0); note which option S02i: a wall in Creo has no bend transition setting"
+  ],
+  [
+   "Bend relief (S02h, S06)",
+   "Flange or Flat wall, Relief tab, Bend Relief: type Obround for round, Rectangular for straight S02h: Creo's bend relief starts as Rip, which has no depth, and the recipe changes only the depth, not the type · S06c: Creo's bend relief starts as Rip, which has no width, and the recipe changes only the width, not the type"
   ],
   [
    "Corner relief / gap (S03) · Corner Round (S07)",
@@ -3333,6 +3341,7 @@
    "why_not": ""
   },
   {
+   "creo_skip": "Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow",
    "expect": {
     "bbox": [
      [
@@ -3406,7 +3415,7 @@
    "steps": "New design: on XY, circle Ø6.35 centered at (0,0,0), fully constrained; Extrude 20 in +Z. Thread the outside cylindrical face (3.175,0,10): ANSI Unified Screw Threads, size 1/4 inch, designation 1/4-20 UNC, pitch 1.27 mm (20 TPI), class 2A, right hand, full length 20, offset 0, Modeled off (cosmetic). Use the thread feature standard table, not a helix or sweep.How: Fusion: Create → Thread, select the face, choose type, size, designation and class, then set Modeled and Full Length. Inventor: Thread, select the face and its top circular edge, choose ANSI Unified Screw Threads or ISO Metric profile. SolidWorks: Cosmetic Thread for a/c; Thread feature with its metric standard table for b. Solid Edge: Thread on the cylindrical face; Onshape: use the documented native thread command where available. If the application cannot make the requested native feature, skip that variant and say why. Expected geometry: before threading, a is one solid, 3 faces, volume 201.6125π mm³, bbox (−3.175,−3.175,0)…(3.175,3.175,20); b is one solid, 3 faces, volume 180π mm³, bbox (−3,−3,0)…(3,3,20); c is one solid, 7 faces, volume 6000−62.5π mm³, bbox (−10,−15,0)…(10,15,10). Cosmetic threads preserve these values unless the standard table resizes the cylindrical face. Final modeled-thread volume and face count depend on the installed table profile; we check those by hand, including the helical faces and 1 mm pitch. Record the selected table and any resized diameter. Before threading, d/e are one solid, 3 faces, volume 116.45138π mm³, bbox (−2.413,−2.413,0)…(2.413,2.413,20); f has a’s initial geometry. We check d’s final modeled volume and face count by hand against the installed table, including its 0.79375 mm pitch; cosmetic e/f retain 3 faces, subject to table diameter adjustment.",
    "template": "mmns_part_solid_abs",
    "title": "Standard-table inch and metric threads",
-   "why_not": ""
+   "why_not": "Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow"
   },
   {
    "expect": {
@@ -3507,6 +3516,7 @@
    "why_not": ""
   },
   {
+   "creo_skip": "Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow",
    "expect": {
     "bbox": [
      [
@@ -3580,7 +3590,7 @@
    "steps": "New design: on XY, circle Ø6.35 centered at (0,0,0), fully constrained; Extrude 20 in +Z. Thread the outside cylindrical face (3.175,0,10): ANSI Unified Screw Threads, size 1/4 inch, designation 1/4-20 UNC, pitch 1.27 mm (20 TPI), class 2A, right hand, full length 20, offset 0, Modeled off (cosmetic). Use the thread feature standard table, not a helix or sweep.How: Fusion: Create → Thread, select the face, choose type, size, designation and class, then set Modeled and Full Length. Inventor: Thread, select the face and its top circular edge, choose ANSI Unified Screw Threads or ISO Metric profile. SolidWorks: Cosmetic Thread for a/c; Thread feature with its metric standard table for b. Solid Edge: Thread on the cylindrical face; Onshape: use the documented native thread command where available. If the application cannot make the requested native feature, skip that variant and say why. Expected geometry: before threading, a is one solid, 3 faces, volume 201.6125π mm³, bbox (−3.175,−3.175,0)…(3.175,3.175,20); b is one solid, 3 faces, volume 180π mm³, bbox (−3,−3,0)…(3,3,20); c is one solid, 7 faces, volume 6000−62.5π mm³, bbox (−10,−15,0)…(10,15,10). Cosmetic threads preserve these values unless the standard table resizes the cylindrical face. Final modeled-thread volume and face count depend on the installed table profile; we check those by hand, including the helical faces and 1 mm pitch. Record the selected table and any resized diameter. Before threading, d/e are one solid, 3 faces, volume 116.45138π mm³, bbox (−2.413,−2.413,0)…(2.413,2.413,20); f has a’s initial geometry. We check d’s final modeled volume and face count by hand against the installed table, including its 0.79375 mm pitch; cosmetic e/f retain 3 faces, subject to table diameter adjustment.",
    "template": "mmns_part_solid_abs",
    "title": "Standard-table inch and metric threads",
-   "why_not": ""
+   "why_not": "Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow"
   },
   {
    "expect": {
@@ -4646,6 +4656,7 @@
    "why_not": ""
   },
   {
+   "creo_skip": "Creo's bend relief starts as Rip, which has no depth, and the recipe changes only the depth, not the type",
    "expect": {
     "bbox": [
      [
@@ -4737,9 +4748,10 @@
    "title": "S01a + Flange on the top edge along X at y = 60, height 20, angle 90°, flange going up. Fig. 3, 4",
    "twin_change": "change only the bend relief depth to 1 (Bend tab, Relief Depth), shape and width left as they come",
    "twin_of": "S02a",
-   "why_not": ""
+   "why_not": "Creo's bend relief starts as Rip, which has no depth, and the recipe changes only the depth, not the type"
   },
   {
+   "creo_skip": "a wall in Creo has no bend transition setting",
    "expect": {
     "manual": "We check the bend transition by hand.",
     "sheet": {
@@ -4818,7 +4830,7 @@
    "title": "S01a + Flange on the top edge along X at y = 60, height 20, angle 90°, flange going up. Fig. 3, 4",
    "twin_change": "change only the bend transition (Bend tab, Bend Transition) to Arc, bend relief left as it comes. If it already shows Arc, choose Straight Line instead and note which. The folded part may look the same as a: that's fine",
    "twin_of": "S02a",
-   "why_not": ""
+   "why_not": "a wall in Creo has no bend transition setting"
   },
   {
    "builds_on": "S01a",
@@ -5985,6 +5997,7 @@
    "why_not": ""
   },
   {
+   "creo_skip": "none of Creo's hem shapes is a round curl, and the recipe gives no sizes to sketch one",
    "expect": {
     "differs_from": "a",
     "manual": "A rolled hem has values the recipe leaves as they come; we check it by hand.",
@@ -6084,7 +6097,7 @@
    "title": "S02a + single Hem on the flange's free (top) edge, folded toward −Y, gap 1, Length 8.",
    "twin_change": "type Rolled, its other values as they come",
    "twin_of": "S04a",
-   "why_not": ""
+   "why_not": "none of Creo's hem shapes is a round curl, and the recipe gives no sizes to sketch one"
   },
   {
    "expect": {
@@ -6593,6 +6606,7 @@
    "why_not": ""
   },
   {
+   "creo_skip": "Creo's bend relief starts as Rip, which has no width, and the recipe changes only the width, not the type",
    "expect": {
     "manual": "The relief width doesn't change this part's size or volume, so we check the setting in the file by hand.",
     "sheet": {
@@ -6673,7 +6687,7 @@
    "title": "S02a with bend relief shape round, relief width 3.",
    "twin_change": "relief shape back to the default (as S02a has it), width 3 kept",
    "twin_of": "S06a",
-   "why_not": ""
+   "why_not": "Creo's bend relief starts as Rip, which has no width, and the recipe changes only the width, not the type"
   },
   {
    "expect": {

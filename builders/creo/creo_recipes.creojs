@@ -91,11 +91,11 @@ var RECIPES = {
   // P17a: Standard-table inch and metric threads
   // P17a: (ctx) => ctx.notScripted('No standard-table thread creation or thread-length parameter adapter is implemented in this Creo builder'),
   // P17b: Standard-table inch and metric threads
-  // P17b: (ctx) => ctx.notScripted('No standard-table thread creation or thread-length parameter adapter is implemented in this Creo builder'),
+  // P17b: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow"),
   // P17c: Standard-table inch and metric threads
   // P17c: (ctx) => ctx.notScripted('No standard-table thread creation or thread-length parameter adapter is implemented in this Creo builder'),
   // P17d: Standard-table inch and metric threads
-  // P17d: (ctx) => ctx.notScripted('No standard-table thread creation or thread-length parameter adapter is implemented in this Creo builder'),
+  // P17d: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: Creo's thread from the standard table is cosmetic only; a cut thread needs a helical sweep, which the recipe does not allow"),
   // P17e: Standard-table inch and metric threads
   // P17e: (ctx) => ctx.notScripted('No standard-table thread creation or thread-length parameter adapter is implemented in this Creo builder'),
   // P17f: Standard-table inch and metric threads
@@ -121,9 +121,9 @@ var RECIPES = {
   // S02g: change only the flange's width: Width Extents type Offset, Offset 1 is 10 from x = 0 and Offset 2 is 30 from x = 100, so the flange spans x 10…70 Refe
   // S02g: (ctx) => ctx.notScripted('not written yet'),
   // S02h: change only the bend relief depth to 1 (Bend tab, Relief Depth), shape and width left as they come
-  // S02h: (ctx) => ctx.notScripted('not written yet'),
+  // S02h: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: Creo's bend relief starts as Rip, which has no depth, and the recipe changes only the depth, not the type"),
   // S02i: change only the bend transition (Bend tab, Bend Transition) to Arc, bend relief left as it comes. If it already shows Arc, choose Straight Line instea
-  // S02i: (ctx) => ctx.notScripted('not written yet'),
+  // S02i: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: a wall in Creo has no bend transition setting"),
   // S03a: S01a + one Flange feature on the top edges at y = 60 and at x = 100, height 20, bend radius 1, meeting at the corner (100, 60). Fig. 5
   // S03a: (ctx) => ctx.notScripted('not written yet'),
   // S03b: relief shape square Reference drawing (PNG)
@@ -145,7 +145,7 @@ var RECIPES = {
   // S04d: type Teardrop, its other values as they come
   // S04d: (ctx) => ctx.notScripted('not written yet'),
   // S04e: type Rolled, its other values as they come
-  // S04e: (ctx) => ctx.notScripted('not written yet'),
+  // S04e: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: none of Creo's hem shapes is a round curl, and the recipe gives no sizes to sketch one"),
   // S04f: the same single hem folded toward +Y (flip its direction)
   // S04f: (ctx) => ctx.notScripted('not written yet'),
   // S04g: the single hem with Length 12
@@ -157,7 +157,7 @@ var RECIPES = {
   // S06b: straight Reference drawing (PNG)
   // S06b: (ctx) => ctx.notScripted('not written yet'),
   // S06c: relief shape back to the default (as S02a has it), width 3 kept
-  // S06c: (ctx) => ctx.notScripted('not written yet'),
+  // S06c: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: Creo's bend relief starts as Rip, which has no width, and the recipe changes only the width, not the type"),
   // S06d: relief width back to the default (as S02a has it), shape round kept
   // S06d: (ctx) => ctx.notScripted('not written yet'),
   // S07a: S01a + Corner Round R3 on the corner at (100, 60).
@@ -269,7 +269,7 @@ var RECIPES = {
   // A19b: pin turned 30° about X (tilted toward −Y)
   // A19b: (ctx) => ctx.notScripted('not written yet'),
   // A19c: pin turned 45° about Y, with a cone limit of 45° from Z set where the program can
-  // A19c: (ctx) => ctx.notScripted('not written yet'),
+  // A19c: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: Creo's Ball connection has no cone limit"),
   // A20a: A mirrored component.
   // A20a: (ctx) => ctx.notScripted('not written yet'),
   // A20b: mirror plane y = 40 instead (mirror at y = 80, rounded corner at y = 65)
@@ -289,7 +289,7 @@ var RECIPES = {
   // A23a: A linked (external) part.
   // A23a: (ctx) => ctx.notScripted('not written yet'),
   // A23b: break the link on the pin (it becomes a local copy; the block stays linked)
-  // A23b: (ctx) => ctx.notScripted('not written yet'),
+  // A23b: (ctx) => ctx.notScripted("nothing to write: Creo cannot make this: Creo has no embedded copy to break the link to"),
   // A23c: A linked (external) part.
   // A23c: (ctx) => ctx.notScripted('not written yet'),
   // A24a: Inventor, SolidWorks, Solid Edge, Alibre Design, Onshape and Creo onlyA flexible subassembly.

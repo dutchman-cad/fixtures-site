@@ -85,9 +85,9 @@ new mirrored part carries its own name and is matched by position. A suppressed 
 Motion keys (`free`, `dof`, `limits`, `pose`, `probes`) are not read by this builder; they are listed under
 `measured.not_checked`. A10 and earlier assemblies have no key: we check those from the zip.
 
-A design that doesn't match is `failed` with the numbers and is not saved. A twin the booklet's Creo tool table says
-Creo cannot make (A19c, A23b) is `not_scripted` with that reason. Then it blanks personal parameters (`MODELED_BY`, `AUTHOR`,
-`CREATED_BY` and the like), saves, and exports `p01a.stp` next to it.
+A design that doesn't match is `failed` with the numbers and is not saved. A design the booklet's Creo tool table
+says Creo cannot make as written (A19c, A23b, S02h, S02i, S04e, S06c, P17b, P17d) is `not_scripted` with that
+reason. Then it blanks personal parameters (`MODELED_BY`, `AUTHOR`, `CREATED_BY` and the like), saves, and exports `p01a.stp` next to it.
 
 `results.json` rows: <!-- builder-counts -->`{"id": "P01a", "status": "ok" | "failed" | "not_scripted", "error": "<Creo's exact error
 text>", "files": ["p01a.prt", "p01a.step"], "app": "Creo", "version": "10.0.3.0", "build": "", "builder":
